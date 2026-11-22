@@ -317,7 +317,7 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.OrderAttack,
             "OBJETIVO 4: ATACAR AL OTRO IMPERIO\n\n" +
-            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi y click derecho para mandarlas sobre el planeta enemigo" +
+            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi y click derecho para mandarlas sobre el planeta  enemigo" +
             "para ordenar el ataque.\n\n" +
             "Hay una nave defensora esperando. " +
             "Las naves comenzarán a combatir automáticamente " +

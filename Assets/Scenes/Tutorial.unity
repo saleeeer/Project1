@@ -2898,7 +2898,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 756820965}
         m_TargetAssemblyTypeName: FleetSelectorUI, Assembly-CSharp
         m_MethodName: SelectEight
         m_Mode: 1
@@ -4691,7 +4691,7 @@ MonoBehaviour:
   neutralPlanet: {fileID: 930132950}
   enemyPlanet: {fileID: 2121088057}
   startingUnits: 10
-  startingCredits: 100
+  startingCredits: 10000000
   enemyTutorialShipType: 0
   enemyDemoAttackRange: 10
   gameplaySceneName: Level
@@ -4926,7 +4926,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 756820965}
         m_TargetAssemblyTypeName: FleetSelectorUI, Assembly-CSharp
         m_MethodName: SelectOne
         m_Mode: 1
@@ -5503,7 +5503,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 756820965}
         m_TargetAssemblyTypeName: FleetSelectorUI, Assembly-CSharp
         m_MethodName: SelectFour
         m_Mode: 1
