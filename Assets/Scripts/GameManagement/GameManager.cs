@@ -47,12 +47,13 @@ public class GameManager : MonoBehaviour
 
     public List<ShipMovement> allShips = new List<ShipMovement>();
 
+    PlanetData[] cachedScenePlanets;
+
     void Awake()
     {
         Instance = this;
 
-        playerEmpireIndex =
-            PlayerPrefs.GetInt("SelectedEmpire", 0);
+        playerEmpireIndex = PlayerPrefs.GetInt("SelectedEmpire", 0);
 
         InitEmpires();
 
@@ -72,22 +73,47 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    IEnumerable<PlanetData> GetAllPlanets()
+    {
+        if (GalaxyGenerator.Instance != null &&
+            GalaxyGenerator.Instance.allPlanets != null &&
+            GalaxyGenerator.Instance.allPlanets.Count > 0)
+        {
+            return GalaxyGenerator.Instance.allPlanets;
+        }
+
+        if (cachedScenePlanets == null || cachedScenePlanets.Length == 0)
+            cachedScenePlanets = FindObjectsOfType<PlanetData>();
+
+        return cachedScenePlanets;
+    }
+
     // ================= ECONOMÍA =================
 
     void GenerateIncome()
     {
-        PlanetData[] planets =
-            FindObjectsOfType<PlanetData>();
+        Dictionary<int, int> rawIncomeByEmpire = new Dictionary<int, int>();
 
-        foreach (PlanetData p in planets)
+        foreach (PlanetData p in GetAllPlanets())
         {
-            if (p.ownerEmpireIndex == -1)
+            if (p == null || p.ownerEmpireIndex == -1)
                 continue;
 
-            int income =
-                p.GetIncome();
+            if (!rawIncomeByEmpire.ContainsKey(p.ownerEmpireIndex))
+                rawIncomeByEmpire[p.ownerEmpireIndex] = 0;
 
-            empireCredits[p.ownerEmpireIndex] += income;
+            rawIncomeByEmpire[p.ownerEmpireIndex] += p.GetIncome();
+        }
+
+        foreach (var kvp in rawIncomeByEmpire)
+        {
+            int empire = kvp.Key;
+            if (!empireCredits.ContainsKey(empire))
+                continue;
+
+            EmpireStats stats = GetEmpireTotalStats(empire);
+            int finalIncome = Mathf.Max(1, Mathf.RoundToInt(kvp.Value * stats.GetIncomeMultiplier()));
+            empireCredits[empire] += finalIncome;
         }
     }
 
@@ -99,10 +125,7 @@ public class GameManager : MonoBehaviour
         return empireCredits[empireIndex];
     }
 
-    public bool SpendCredits(
-        int empireIndex,
-        int amount
-    )
+    public bool SpendCredits(int empireIndex, int amount)
     {
         if (!empireCredits.ContainsKey(empireIndex))
             return false;
@@ -111,7 +134,6 @@ public class GameManager : MonoBehaviour
             return false;
 
         empireCredits[empireIndex] -= amount;
-
         return true;
     }
 
@@ -133,10 +155,7 @@ public class GameManager : MonoBehaviour
         return 0;
     }
 
-    public void AddCredits(
-        int empire,
-        int amount
-    )
+    public void AddCredits(int empire, int amount)
     {
         if (!empireCredits.ContainsKey(empire))
             return;
@@ -144,18 +163,12 @@ public class GameManager : MonoBehaviour
         empireCredits[empire] += amount;
     }
 
-    public void RemoveCredits(
-        int empire,
-        int amount
-    )
+    public void RemoveCredits(int empire, int amount)
     {
         if (!empireCredits.ContainsKey(empire))
             return;
 
-        empireCredits[empire] -= amount;
-
-        if (empireCredits[empire] < 0)
-            empireCredits[empire] = 0;
+        empireCredits[empire] = Mathf.Max(0, empireCredits[empire] - amount);
     }
 
     // ================= SPAWN CONTROL =================
@@ -165,99 +178,43 @@ public class GameManager : MonoBehaviour
         if (!empireShipCount.ContainsKey(empireIndex))
             return false;
 
-        return empireShipCount[empireIndex] <
-               maxShipsPerEmpire;
-    }
-
-    public void RegisterShip(int empireIndex)
-    {
-        if (!empireShipCount.ContainsKey(empireIndex))
-            empireShipCount[empireIndex] = 0;
-
-        empireShipCount[empireIndex]++;
-    }
-
-    public void UnregisterShip(int empireIndex)
-    {
-        if (!empireShipCount.ContainsKey(empireIndex))
-            return;
-
-        empireShipCount[empireIndex]--;
-
-        empireShipCount[empireIndex] =
-            Mathf.Max(
-                0,
-                empireShipCount[empireIndex]
-            );
+        return empireShipCount[empireIndex] < maxShipsPerEmpire;
     }
 
     // ================= PREFABS =================
 
-    public GameObject GetShipPrefab(
-        ShipType type,
-        int empireIndex
-    )
+    public GameObject GetShipPrefab(ShipType type, int empireIndex)
     {
         switch (empireIndex)
         {
-            // ================= IMPERIO 0 =================
-
             case 0:
-
                 switch (type)
                 {
-                    case ShipType.Fighter:
-                        return empire0FighterPrefab;
-
-                    case ShipType.Bomber:
-                        return empire0BomberPrefab;
-
-                    case ShipType.Commander:
-                        return empire0CommanderPrefab;
+                    case ShipType.Fighter: return empire0FighterPrefab;
+                    case ShipType.Bomber: return empire0BomberPrefab;
+                    case ShipType.Commander: return empire0CommanderPrefab;
                 }
-
                 break;
 
-            // ================= IMPERIO 1 =================
-
             case 1:
-
                 switch (type)
                 {
-                    case ShipType.Fighter:
-                        return empire1FighterPrefab;
-
-                    case ShipType.Bomber:
-                        return empire1BomberPrefab;
-
-                    case ShipType.Commander:
-                        return empire1CommanderPrefab;
+                    case ShipType.Fighter: return empire1FighterPrefab;
+                    case ShipType.Bomber: return empire1BomberPrefab;
+                    case ShipType.Commander: return empire1CommanderPrefab;
                 }
-
                 break;
         }
 
-        Debug.LogError(
-            "No existe un prefab para Empire " +
-            empireIndex +
-            " y ShipType " +
-            type
-        );
-
+        Debug.LogError("No existe un prefab para Empire " + empireIndex + " y ShipType " + type);
         return null;
     }
 
     public ShipType GetAIShipType(int empireIndex)
     {
-        int r =
-            Random.Range(0, 3);
-
-        if (r == 0)
-            return ShipType.Fighter;
-
-        if (r == 1)
-            return ShipType.Bomber;
-
+        int r = Random.Range(0, 3);
+        if (r == 0) return ShipType.Fighter;
+        if (r == 1) return ShipType.Bomber;
         return ShipType.Commander;
     }
 
@@ -265,11 +222,8 @@ public class GameManager : MonoBehaviour
 
     public Color GetEmpireColor(int index)
     {
-        if (index < 0 ||
-            index >= empires.Count)
-        {
+        if (index < 0 || index >= empires.Count)
             return Color.white;
-        }
 
         return empires[index].color;
     }
@@ -278,89 +232,45 @@ public class GameManager : MonoBehaviour
 
     public EmpireStats GetEmpireTotalStats(int index)
     {
-        if (index < 0 ||
-            index >= empires.Count)
-        {
+        if (index < 0 || index >= empires.Count)
             return new EmpireStats();
-        }
 
-        EmpireStats total =
-            new EmpireStats();
+        EmpireStats total = empires[index].stats.Clone();
+        total.ClampMinimums();
 
-        EmpireStats baseStats =
-            empires[index].stats;
-
-        total.power =
-            baseStats.power;
-
-        total.defense =
-            baseStats.defense;
-
-        total.accuracy =
-            baseStats.accuracy;
-
-        total.morale =
-            baseStats.morale;
-
-        total.intelligence =
-            baseStats.intelligence;
-
-        PlanetData[] planets =
-            FindObjectsOfType<PlanetData>();
-
-        foreach (PlanetData planet in planets)
+        foreach (PlanetData planet in GetAllPlanets())
         {
-            if (planet.ownerEmpireIndex != index)
+            if (planet == null || planet.ownerEmpireIndex != index)
                 continue;
 
-            total.power +=
-                planet.statBuff.power;
-
-            total.defense +=
-                planet.statBuff.defense;
-
-            total.accuracy +=
-                planet.statBuff.accuracy;
-
-            total.morale +=
-                planet.statBuff.morale;
-
-            total.intelligence +=
-                planet.statBuff.intelligence;
+            planet.ApplyDynamicModifiers(total);
         }
 
+        total.ClampMinimums();
         return total;
     }
 
-
     public bool IsEmpireAlive(int empireIndex)
     {
-        if (GalaxyGenerator.Instance == null)
-            return false;
-
-        List<PlanetData> planets =
-            GalaxyGenerator.Instance.allPlanets;
-
-        foreach (PlanetData planet in planets)
+        foreach (PlanetData planet in GetAllPlanets())
         {
-            if (planet == null)
-                continue;
+            if (planet != null && planet.ownerEmpireIndex == empireIndex)
+                return true;
+        }
 
-            if (planet.ownerEmpireIndex == empireIndex)
+        foreach (ShipMovement ship in allShips)
+        {
+            if (ship != null && ship.empireIndex == empireIndex)
                 return true;
         }
 
         return false;
     }
 
-
     public EmpireStats GetEmpireBaseStats(int index)
     {
-        if (index < 0 ||
-            index >= empires.Count)
-        {
+        if (index < 0 || index >= empires.Count)
             return null;
-        }
 
         return empires[index].stats;
     }
@@ -369,34 +279,25 @@ public class GameManager : MonoBehaviour
 
     public void RegisterShip(ShipMovement ship)
     {
-        if (!allShips.Contains(ship))
-            allShips.Add(ship);
+        if (ship == null || allShips.Contains(ship))
+            return;
 
-        if (!empireShipCount.ContainsKey(
-            ship.empireIndex))
-        {
+        allShips.Add(ship);
+
+        if (!empireShipCount.ContainsKey(ship.empireIndex))
             empireShipCount[ship.empireIndex] = 0;
-        }
 
         empireShipCount[ship.empireIndex]++;
     }
 
     public void UnregisterShip(ShipMovement ship)
     {
-        allShips.Remove(ship);
-
-        if (!empireShipCount.ContainsKey(
-            ship.empireIndex))
-        {
+        if (ship == null || !allShips.Remove(ship))
             return;
-        }
 
-        empireShipCount[ship.empireIndex]--;
+        if (!empireShipCount.ContainsKey(ship.empireIndex))
+            return;
 
-        empireShipCount[ship.empireIndex] =
-            Mathf.Max(
-                0,
-                empireShipCount[ship.empireIndex]
-            );
+        empireShipCount[ship.empireIndex] = Mathf.Max(0, empireShipCount[ship.empireIndex] - 1);
     }
 }

@@ -23,6 +23,7 @@ public class GalaxyGenerator : MonoBehaviour
     public List<PlanetData> allPlanets = new List<PlanetData>();
 
     List<Vector3> planetPositions = new List<Vector3>();
+    List<PlanetType> availableSpecialTypes = new List<PlanetType>();
 
     public static GalaxyGenerator Instance;
 
@@ -41,6 +42,16 @@ public class GalaxyGenerator : MonoBehaviour
     {
         planetPositions.Clear();
         allPlanets.Clear();
+
+        availableSpecialTypes = new List<PlanetType>
+        {
+            PlanetType.AstraPrime,
+            PlanetType.Valkurion,
+            PlanetType.Novaeon,
+            PlanetType.HeliosIX,
+            PlanetType.Orionis,
+            PlanetType.Dominia
+        };
 
         for (int x = 0; x < gridSize; x++)
         {
@@ -79,18 +90,17 @@ public class GalaxyGenerator : MonoBehaviour
             data = planet.AddComponent<PlanetData>();
 
         data.planetType = GetRandomPlanetType();
-        ApplyPlanetBuffs(data);
         data.SetOwner(-1);
 
         allPlanets.Add(data);
         planetPositions.Add(position);
     }
 
-    // ================= 🔥 NUEVO: ASIGNACIÓN =================
+    // ================= ASIGNACIÓN DE IMPERIOS =================
 
     void AssignStartingEmpires()
     {
-        if (allPlanets == null || allPlanets.Count == 0)
+        if (allPlanets == null || allPlanets.Count == 0 || GameManager.Instance == null)
             return;
 
         int playerEmpire = PlayerPrefs.GetInt("SelectedEmpire", 0);
@@ -98,8 +108,15 @@ public class GalaxyGenerator : MonoBehaviour
 
         List<PlanetData> available = new List<PlanetData>(allPlanets);
 
-        PlanetData playerPlanet = GetRandomFromList(available);
+        // Priorizar planetas neutrales para el inicio para no regalar buffs desde el segundo 0
+        List<PlanetData> neutralCandidates = available.FindAll(p => p.planetType == PlanetType.NeutralPlanet);
+
+        PlanetData playerPlanet = neutralCandidates.Count > 0
+            ? GetRandomFromList(neutralCandidates)
+            : GetRandomFromList(available);
+
         available.Remove(playerPlanet);
+        neutralCandidates.Remove(playerPlanet);
 
         playerPlanet.SetOwner(playerEmpire);
         playerPlanet.units = 15;
@@ -107,11 +124,14 @@ public class GalaxyGenerator : MonoBehaviour
         for (int i = 0; i < empireCount; i++)
         {
             if (i == playerEmpire) continue;
-
             if (available.Count == 0) break;
 
-            PlanetData enemyPlanet = GetRandomFromList(available);
+            PlanetData enemyPlanet = neutralCandidates.Count > 0
+                ? GetRandomFromList(neutralCandidates)
+                : GetRandomFromList(available);
+
             available.Remove(enemyPlanet);
+            neutralCandidates.Remove(enemyPlanet);
 
             enemyPlanet.SetOwner(i);
             enemyPlanet.units = 12;
@@ -122,8 +142,6 @@ public class GalaxyGenerator : MonoBehaviour
             p.SetOwner(-1);
             p.units = Random.Range(0, 5);
         }
-
-        Debug.Log("Spawn de imperios completo (jugador + todos los enemigos + neutrales)");
     }
 
     PlanetData GetRandomFromList(List<PlanetData> list)
@@ -131,72 +149,23 @@ public class GalaxyGenerator : MonoBehaviour
         return list[Random.Range(0, list.Count)];
     }
 
-    
-
-    // ================= BUFFS =================
-
-    void ApplyPlanetBuffs(PlanetData planet)
-    {
-        planet.statBuff = new EmpireStats();
-
-        switch (planet.planetType)
-        {
-            case PlanetType.AstraPrime:
-                planet.statBuff.power = 5;
-                break;
-
-            case PlanetType.Valkurion:
-                planet.statBuff.defense = 5;
-                break;
-
-            case PlanetType.Novaeon:
-                planet.statBuff.accuracy = 5;
-                break;
-
-            case PlanetType.HeliosIX:
-                planet.statBuff.morale = 5;
-                break;
-
-            case PlanetType.Orionis:
-                planet.statBuff.power = 2;
-                planet.statBuff.defense = 2;
-                break;
-
-            case PlanetType.Dominia:
-                planet.statBuff.power = 3;
-                planet.statBuff.morale = 3;
-                break;
-
-            case PlanetType.NeutralPlanet:
-                break;
-        }
-
-    }
-
     PlanetType GetRandomPlanetType()
     {
-        int roll = Random.Range(0, 100);
-
-      
-        if (roll < 60)
+        if (availableSpecialTypes.Count == 0)
             return PlanetType.NeutralPlanet;
 
-        int special = Random.Range(0, 7);
+        int roll = Random.Range(0, 100);
 
-        switch (special)
-        {
-            case 0: return PlanetType.AstraPrime;
-            case 1: return PlanetType.Valkurion;
-            case 2: return PlanetType.Novaeon;
-            case 3: return PlanetType.HeliosIX;
-            case 5: return PlanetType.Orionis;
-            case 6: return PlanetType.Dominia;
-        }
+        if (roll < 55)
+            return PlanetType.NeutralPlanet;
 
-        return PlanetType.NeutralPlanet;
+        int idx = Random.Range(0, availableSpecialTypes.Count);
+        PlanetType chosen = availableSpecialTypes[idx];
+        availableSpecialTypes.RemoveAt(idx);
+        return chosen;
     }
 
-    // ================= EXISTENTE =================
+    // ================= CONEXIONES GARANTIZADAS =================
 
     bool IsTooClose(Vector3 position)
     {
@@ -211,12 +180,55 @@ public class GalaxyGenerator : MonoBehaviour
 
     void ConnectPlanets()
     {
+        if (allPlanets.Count < 2)
+            return;
+
+        // 1. Árbol de expansión mínima (Prim) para asegurar que no queden islas desconectadas
+        HashSet<PlanetData> connected = new HashSet<PlanetData>();
+        connected.Add(allPlanets[0]);
+
+        while (connected.Count < allPlanets.Count)
+        {
+            PlanetData bestA = null;
+            PlanetData bestB = null;
+            float bestDist = Mathf.Infinity;
+
+            foreach (PlanetData a in connected)
+            {
+                foreach (PlanetData b in allPlanets)
+                {
+                    if (connected.Contains(b)) continue;
+
+                    float d = Vector2.Distance(a.transform.position, b.transform.position);
+                    if (d < bestDist)
+                    {
+                        bestDist = d;
+                        bestA = a;
+                        bestB = b;
+                    }
+                }
+            }
+
+            if (bestA != null && bestB != null)
+            {
+                AddBidirectionalNeighbor(bestA, bestB);
+                connected.Add(bestB);
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        // 2. Conexiones adicionales cercanas hasta un máximo de 3 vecinos
         int maxConnections = 3;
 
         foreach (PlanetData a in allPlanets)
         {
-            List<PlanetData> sorted = new List<PlanetData>(allPlanets);
+            if (a.neighbors.Count >= maxConnections)
+                continue;
 
+            List<PlanetData> sorted = new List<PlanetData>(allPlanets);
             sorted.Sort((b, c) =>
             {
                 float distB = Vector2.Distance(a.transform.position, b.transform.position);
@@ -224,26 +236,27 @@ public class GalaxyGenerator : MonoBehaviour
                 return distB.CompareTo(distC);
             });
 
-            int connections = 0;
-
             foreach (PlanetData b in sorted)
             {
                 if (a == b) continue;
+                if (a.neighbors.Count >= maxConnections) break;
+                if (b.neighbors.Count >= maxConnections) continue;
 
                 if (!a.neighbors.Contains(b))
                 {
-                    a.neighbors.Add(b);
-
-                    if (!b.neighbors.Contains(a))
-                        b.neighbors.Add(a);
-
-                    connections++;
-
-                    if (connections >= maxConnections)
-                        break;
+                    AddBidirectionalNeighbor(a, b);
                 }
             }
         }
+    }
+
+    void AddBidirectionalNeighbor(PlanetData a, PlanetData b)
+    {
+        if (!a.neighbors.Contains(b))
+            a.neighbors.Add(b);
+
+        if (!b.neighbors.Contains(a))
+            b.neighbors.Add(a);
     }
 
     // ================= GIZMOS =================

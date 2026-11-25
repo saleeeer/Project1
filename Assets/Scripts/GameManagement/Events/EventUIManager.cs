@@ -20,44 +20,40 @@ public class EventUIManager : MonoBehaviour
     public GameObject choiceButtonPrefab;
 
     StoryEventData currentEvent;
+    bool choiceResolved = false;
+
+    public bool IsEventOpen => eventPanel != null && eventPanel.activeSelf;
 
     void Awake()
     {
         Instance = this;
 
-        eventPanel.SetActive(false);
+        if (eventPanel != null)
+            eventPanel.SetActive(false);
     }
 
     public void ShowEvent(StoryEventData data)
     {
         currentEvent = data;
+        choiceResolved = false;
 
         eventPanel.SetActive(true);
 
         titleText.text = data.eventTitle;
         descriptionText.text = data.description;
-
         resultText.text = "";
 
         ClearChoices();
 
         foreach (EventChoiceData choice in data.choices)
         {
-            GameObject obj =
-                Instantiate(
-                    choiceButtonPrefab,
-                    choicesParent
-                );
+            GameObject obj = Instantiate(choiceButtonPrefab, choicesParent);
 
-            RectTransform rt =
-                obj.GetComponent<RectTransform>();
-
+            RectTransform rt = obj.GetComponent<RectTransform>();
             rt.localScale = Vector3.one;
             rt.sizeDelta = new Vector2(500, 80);
 
-            EventChoiceButton button =
-                obj.GetComponent<EventChoiceButton>();
-
+            EventChoiceButton button = obj.GetComponent<EventChoiceButton>();
             button.Setup(choice);
         }
 
@@ -67,38 +63,38 @@ public class EventUIManager : MonoBehaviour
     void ClearChoices()
     {
         foreach (Transform child in choicesParent)
-        {
             Destroy(child.gameObject);
-        }
+    }
+
+    void DisableChoiceButtons()
+    {
+        foreach (Button btn in choicesParent.GetComponentsInChildren<Button>())
+            btn.interactable = false;
     }
 
     public void ResolveChoice(EventChoiceData choice)
     {
-        if (GameManager.Instance == null)
+        if (choiceResolved || GameManager.Instance == null || choice == null)
             return;
+
+        choiceResolved = true;
+        DisableChoiceButtons();
 
         int player = GameManager.Instance.playerEmpireIndex;
 
-        // Estadísticas BASE (para guardar cambios permanentes)
-        EmpireStats baseStats =
-            GameManager.Instance.GetEmpireBaseStats(player);
-
-        // Estadísticas TOTALES (base + buffs de planetas)
-        EmpireStats totalStats =
-            GameManager.Instance.GetEmpireTotalStats(player);
+        EmpireStats baseStats = GameManager.Instance.GetEmpireBaseStats(player);
+        EmpireStats totalStats = GameManager.Instance.GetEmpireTotalStats(player);
 
         bool success =
             totalStats.power >= choice.requiredPower &&
             totalStats.defense >= choice.requiredDefense &&
+            totalStats.accuracy >= choice.requiredAccuracy &&
             totalStats.intelligence >= choice.requiredIntelligence &&
             totalStats.morale >= choice.requiredMorale;
 
         if (success)
         {
-            GameManager.Instance.AddCredits(
-                player,
-                choice.rewardCredits
-            );
+            GameManager.Instance.AddCredits(player, choice.rewardCredits);
 
             baseStats.power += choice.rewardPower;
             baseStats.defense += choice.rewardDefense;
@@ -110,10 +106,7 @@ public class EventUIManager : MonoBehaviour
         }
         else
         {
-            GameManager.Instance.RemoveCredits(
-                player,
-                choice.penaltyCredits
-            );
+            GameManager.Instance.RemoveCredits(player, choice.penaltyCredits);
 
             baseStats.power -= choice.penaltyPower;
             baseStats.defense -= choice.penaltyDefense;
@@ -124,25 +117,28 @@ public class EventUIManager : MonoBehaviour
             resultText.text = choice.failureMessage;
         }
 
+        baseStats.ClampMinimums();
+
         StartCoroutine(CloseAfterDelay());
     }
 
     IEnumerator CloseAfterDelay()
     {
         yield return new WaitForSecondsRealtime(2f);
-
         CloseEvent();
     }
 
     void CloseEvent()
     {
         eventPanel.SetActive(false);
-
         Time.timeScale = 1f;
+
+        if (StoryEventManager.Instance != null)
+            StoryEventManager.Instance.NotifyEventClosed();
     }
 
     public void HideEvent()
     {
-        gameObject.SetActive(false);
+        CloseEvent();
     }
 }

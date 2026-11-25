@@ -1,3 +1,4 @@
+// ==================== StoryEventManager.cs ====================
 using UnityEngine;
 using UnityEngine.Video;
 using System.Collections;
@@ -19,8 +20,10 @@ public class StoryEventManager : MonoBehaviour
     public VideoClip eventIntroVideo;
 
     bool eventRunning = false;
-
+    bool videoStartedOrFinished = false;
     StoryEventData pendingEvent;
+
+    public bool IsEventRunning => eventRunning;
 
     void Awake()
     {
@@ -33,9 +36,7 @@ public class StoryEventManager : MonoBehaviour
         {
             eventVideoPlayer.playOnAwake = false;
             eventVideoPlayer.isLooping = false;
-
-            eventVideoPlayer.timeUpdateMode =
-                VideoTimeUpdateMode.UnscaledGameTime;
+            eventVideoPlayer.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
         }
     }
 
@@ -54,52 +55,35 @@ public class StoryEventManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.E) && !eventRunning)
         {
-            if (!eventRunning)
-            {
-                TriggerRandomEvent();
-            }
+            TriggerRandomEvent();
         }
+#endif
     }
 
     IEnumerator EventLoop()
     {
         while (true)
         {
-            float wait =
-                Random.Range(
-                    minEventTime,
-                    maxEventTime
-                );
-
+            float wait = Random.Range(minEventTime, maxEventTime);
             yield return new WaitForSeconds(wait);
 
-            if (!eventRunning)
+            if (!eventRunning && Time.timeScale > 0f)
             {
                 TriggerRandomEvent();
             }
         }
     }
 
-    // ================= EVENTO =================
-
     public void TriggerRandomEvent()
     {
-        if (possibleEvents == null ||
-            possibleEvents.Length == 0)
-        {
+        if (possibleEvents == null || possibleEvents.Length == 0 || eventRunning)
             return;
-        }
 
-        int random =
-            Random.Range(
-                0,
-                possibleEvents.Length
-            );
-
-        pendingEvent =
-            possibleEvents[random];
+        int random = Random.Range(0, possibleEvents.Length);
+        pendingEvent = possibleEvents[random];
 
         StartEventIntro();
     }
@@ -107,12 +91,10 @@ public class StoryEventManager : MonoBehaviour
     void StartEventIntro()
     {
         eventRunning = true;
-
+        videoStartedOrFinished = false;
         Time.timeScale = 0f;
 
-        if (eventVideoPanel == null ||
-            eventVideoPlayer == null ||
-            eventIntroVideo == null)
+        if (eventVideoPanel == null || eventVideoPlayer == null || eventIntroVideo == null)
         {
             ShowPendingEvent();
             return;
@@ -121,20 +103,27 @@ public class StoryEventManager : MonoBehaviour
         eventVideoPanel.SetActive(true);
 
         if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.eventVideoSound
-            );
-        }
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.eventVideoSound, true);
 
         eventVideoPlayer.Stop();
-
-        eventVideoPlayer.clip =
-            eventIntroVideo;
-
-        Debug.Log("Preparando video del evento...");
-
+        eventVideoPlayer.clip = eventIntroVideo;
         eventVideoPlayer.Prepare();
+
+        StartCoroutine(VideoPrepareTimeout());
+    }
+
+    IEnumerator VideoPrepareTimeout()
+    {
+        yield return new WaitForSecondsRealtime(4f);
+
+        if (!videoStartedOrFinished && eventRunning)
+        {
+            Debug.LogWarning("Timeout preparando video del evento; mostrando panel directamente.");
+            if (eventVideoPanel != null)
+                eventVideoPanel.SetActive(false);
+
+            ShowPendingEvent();
+        }
     }
 
     void OnVideoPrepared(VideoPlayer vp)
@@ -142,19 +131,18 @@ public class StoryEventManager : MonoBehaviour
         if (vp != eventVideoPlayer)
             return;
 
-        Debug.Log("Video preparado. Reproduciendo...");
-
+        videoStartedOrFinished = true;
         eventVideoPlayer.Play();
     }
 
     void OnVideoStarted(VideoPlayer vp)
     {
-        Debug.Log("Video del evento iniciado correctamente.");
+        videoStartedOrFinished = true;
     }
 
     void OnVideoFinished(VideoPlayer vp)
     {
-        Debug.Log("Video del evento terminado.");
+        videoStartedOrFinished = true;
 
         if (eventVideoPanel != null)
             eventVideoPanel.SetActive(false);
@@ -164,9 +152,8 @@ public class StoryEventManager : MonoBehaviour
 
     void OnVideoError(VideoPlayer vp, string message)
     {
-        Debug.LogError(
-            "Error en VideoPlayer del evento: " + message
-        );
+        videoStartedOrFinished = true;
+        Debug.LogError("Error en VideoPlayer del evento: " + message);
 
         if (eventVideoPanel != null)
             eventVideoPanel.SetActive(false);
@@ -174,59 +161,32 @@ public class StoryEventManager : MonoBehaviour
         ShowPendingEvent();
     }
 
-    // ================= MOSTRAR EVENTO =================
-
     void ShowPendingEvent()
     {
-        if (pendingEvent == null)
+        if (pendingEvent == null || EventUIManager.Instance == null)
         {
             Time.timeScale = 1f;
             eventRunning = false;
             return;
         }
 
-        if (EventUIManager.Instance == null)
-        {
-            Time.timeScale = 1f;
-            eventRunning = false;
-            return;
-        }
-
-        EventUIManager.Instance.ShowEvent(
-            pendingEvent
-        );
-
-        StartCoroutine(WaitUntilClosed());
+        EventUIManager.Instance.ShowEvent(pendingEvent);
     }
 
-    IEnumerator WaitUntilClosed()
+    public void NotifyEventClosed()
     {
-        while (Time.timeScale == 0f)
-        {
-            yield return null;
-        }
-
         eventRunning = false;
         pendingEvent = null;
     }
-
-    // ================= CLEANUP =================
 
     void OnDestroy()
     {
         if (eventVideoPlayer != null)
         {
-            eventVideoPlayer.loopPointReached -=
-                OnVideoFinished;
-
-            eventVideoPlayer.prepareCompleted -=
-                OnVideoPrepared;
-
-            eventVideoPlayer.errorReceived -=
-                OnVideoError;
-
-            eventVideoPlayer.started -=
-                OnVideoStarted;
+            eventVideoPlayer.loopPointReached -= OnVideoFinished;
+            eventVideoPlayer.prepareCompleted -= OnVideoPrepared;
+            eventVideoPlayer.errorReceived -= OnVideoError;
+            eventVideoPlayer.started -= OnVideoStarted;
         }
     }
 }

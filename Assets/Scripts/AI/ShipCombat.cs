@@ -15,6 +15,7 @@ public class ShipCombat : MonoBehaviour
     [Header("Death")]
     public GameObject explosionPrefab;
 
+    float maxHealth;
     float currentHealth;
     float lastAttackTime;
 
@@ -27,18 +28,41 @@ public class ShipCombat : MonoBehaviour
 
     void Awake()
     {
-        movement =
-            GetComponent<ShipMovement>();
+        movement = GetComponent<ShipMovement>();
+        ability = GetComponent<ShipAbility>();
 
-        ability =
-            GetComponent<ShipAbility>();
+        maxHealth = baseHealth;
+        currentHealth = maxHealth;
+    }
 
-        currentHealth =
-            baseHealth;
+    void Start()
+    {
+        SyncMaxHealthWithStats(true);
+    }
+
+    void SyncMaxHealthWithStats(bool fullHeal)
+    {
+        if (movement == null || GameManager.Instance == null)
+            return;
+
+        EmpireStats stats = GameManager.Instance.GetEmpireTotalStats(movement.empireIndex);
+        float healthMultiplier = Mathf.Clamp(0.5f + (stats.defense * 0.25f), 0.5f, 5f);
+        float newMaxHealth = baseHealth * healthMultiplier;
+
+        if (fullHeal)
+        {
+            maxHealth = newMaxHealth;
+            currentHealth = maxHealth;
+        }
+        else if (!Mathf.Approximately(newMaxHealth, maxHealth))
+        {
+            float ratio = maxHealth > 0f ? currentHealth / maxHealth : 1f;
+            maxHealth = newMaxHealth;
+            currentHealth = Mathf.Clamp(maxHealth * ratio, 1f, maxHealth);
+        }
     }
 
     // ================= COMBAT =================
-
 
     public void TryAttack(ShipCombat target)
     {
@@ -53,10 +77,8 @@ public class ShipCombat : MonoBehaviour
         rate *= GetAllyAttackRateMultiplier();
         rate *= GetExternalAttackRateMultiplier();
 
-        // Evitar divisiones por cero o cadencias negativas.
         rate = Mathf.Max(0.01f, rate);
 
-        // Esperar el intervalo de ataque correspondiente.
         if (Time.time - lastAttackTime < 1f / rate)
             return;
 
@@ -64,127 +86,77 @@ public class ShipCombat : MonoBehaviour
 
         float damage = CalculateDamage(target);
 
-        // Mantener las habilidades de ataque especial existentes.
-        if (ability != null &&
-            ability.TrySpecialAttack(target, damage))
-        {
+        if (ability != null && ability.TrySpecialAttack(target, damage))
             return;
-        }
 
-        // Ataque normal: un solo proyectil.
         SpawnBullet(target, damage);
 
-        // El Bomber puede activar aleatoriamente su cadencia rápida.
-        BomberMissileBarrage bomberAbility =
-            GetComponent<BomberMissileBarrage>();
-
+        BomberMissileBarrage bomberAbility = GetComponent<BomberMissileBarrage>();
         if (bomberAbility != null)
             bomberAbility.TryActivateRapidFire();
     }
 
-
-    public void SpawnBullet(
-        ShipCombat target,
-        float damage)
+    public void SpawnBullet(ShipCombat target, float damage)
     {
-        if (bulletPrefab == null ||
-            target == null)
-        {
+        if (bulletPrefab == null || target == null)
             return;
-        }
 
-        Transform spawnPoint =
-            firePoint != null
-            ? firePoint
-            : transform;
+        Transform spawnPoint = firePoint != null ? firePoint : transform;
 
-        Bullet bullet =
-            Instantiate(
-                bulletPrefab,
-                spawnPoint.position,
-                spawnPoint.rotation
-            );
-
-        bullet.Init(
-            target.transform,
-            damage,
-            this
+        Bullet bullet = Instantiate(
+            bulletPrefab,
+            spawnPoint.position,
+            spawnPoint.rotation
         );
+
+        bullet.Init(target.transform, damage, this);
     }
 
-    float CalculateDamage(
-        ShipCombat target)
+    float CalculateDamage(ShipCombat target)
     {
-        if (movement == null ||
-            GameManager.Instance == null)
-        {
+        if (movement == null || GameManager.Instance == null)
             return baseDamage;
-        }
 
         EmpireStats attackerStats =
-            GameManager.Instance
-            .GetEmpireTotalStats(
-                movement.empireIndex
-            );
+            GameManager.Instance.GetEmpireTotalStats(movement.empireIndex);
 
-        EmpireStats defenderStats =
-            GameManager.Instance
-            .GetEmpireTotalStats(
-                target.movement.empireIndex
-            );
+        float damage = baseDamage;
 
-        float damage =
-            baseDamage;
+        // Poder
+        damage *= Mathf.Clamp(0.5f + (attackerStats.power * 0.25f), 0.4f, 5f);
 
-        damage *=
-            attackerStats.power;
+        // Autoestima (multiplicador global)
+        damage *= attackerStats.GetGlobalMultiplier();
 
-        float defenseFactor =
-            1f /
-            Mathf.Max(
-                0.1f,
-                defenderStats.defense
-            );
-
-        damage *=
-            defenseFactor;
-
-        damage *=
-            attackerStats.GetGlobalMultiplier();
-
-        if (ability != null)
+        // Precisión (probabilidad y multiplicador de daño crítico)
+        if (Random.value < attackerStats.GetCritChance())
         {
-            damage *=
-                ability.GetDamageMultiplier();
+            damage *= attackerStats.GetCritDamageMultiplier();
         }
 
-        damage *=
-            GetAllyDamageMultiplier();
+        if (ability != null)
+            damage *= ability.GetDamageMultiplier();
+
+        damage *= GetAllyDamageMultiplier();
 
         return damage;
     }
 
     // ================= DAMAGE =================
 
-    public void TakeDamage(
-        float amount)
+    public void TakeDamage(float amount)
     {
-        if (ability != null &&
-            ability.TryEvadeDamage(amount))
-        {
+        SyncMaxHealthWithStats(false);
+
+        if (ability != null && ability.TryEvadeDamage(amount))
             return;
-        }
 
-        amount *=
-            GetIncomingDamageMultiplier();
+        amount *= GetIncomingDamageMultiplier();
 
-        currentHealth -=
-            amount;
+        currentHealth -= amount;
 
         if (currentHealth <= 0f)
-        {
             Die();
-        }
     }
 
     // ================= ALLY BUFFS =================
@@ -196,39 +168,17 @@ public class ShipCombat : MonoBehaviour
 
         float bestMultiplier = 1f;
 
-        foreach (
-            ShipMovement ship
-            in GameManager.Instance.allShips)
+        foreach (ShipMovement ship in GameManager.Instance.allShips)
         {
-            if (ship == null ||
-                ship == movement)
-            {
+            if (ship == null || ship == movement || ship.empireIndex != movement.empireIndex)
                 continue;
-            }
 
-            if (ship.empireIndex !=
-                movement.empireIndex)
-            {
-                continue;
-            }
-
-            ShipAbility allyAbility =
-                ship.GetComponent<ShipAbility>();
-
+            ShipAbility allyAbility = ship.GetComponent<ShipAbility>();
             if (allyAbility == null)
                 continue;
 
-            float multiplier =
-                allyAbility
-                .GetAllyDamageMultiplier(
-                    transform.position
-                );
-
-            bestMultiplier =
-                Mathf.Max(
-                    bestMultiplier,
-                    multiplier
-                );
+            float multiplier = allyAbility.GetAllyDamageMultiplier(transform.position);
+            bestMultiplier = Mathf.Max(bestMultiplier, multiplier);
         }
 
         return bestMultiplier;
@@ -241,39 +191,17 @@ public class ShipCombat : MonoBehaviour
 
         float bestMultiplier = 1f;
 
-        foreach (
-            ShipMovement ship
-            in GameManager.Instance.allShips)
+        foreach (ShipMovement ship in GameManager.Instance.allShips)
         {
-            if (ship == null ||
-                ship == movement)
-            {
+            if (ship == null || ship == movement || ship.empireIndex != movement.empireIndex)
                 continue;
-            }
 
-            if (ship.empireIndex !=
-                movement.empireIndex)
-            {
-                continue;
-            }
-
-            ShipAbility allyAbility =
-                ship.GetComponent<ShipAbility>();
-
+            ShipAbility allyAbility = ship.GetComponent<ShipAbility>();
             if (allyAbility == null)
                 continue;
 
-            float multiplier =
-                allyAbility
-                .GetAllyAttackRateMultiplier(
-                    transform.position
-                );
-
-            bestMultiplier =
-                Mathf.Max(
-                    bestMultiplier,
-                    multiplier
-                );
+            float multiplier = allyAbility.GetAllyAttackRateMultiplier(transform.position);
+            bestMultiplier = Mathf.Max(bestMultiplier, multiplier);
         }
 
         return bestMultiplier;
@@ -286,39 +214,17 @@ public class ShipCombat : MonoBehaviour
 
         float bestMultiplier = 1f;
 
-        foreach (
-            ShipMovement ship
-            in GameManager.Instance.allShips)
+        foreach (ShipMovement ship in GameManager.Instance.allShips)
         {
-            if (ship == null ||
-                ship == movement)
-            {
+            if (ship == null || ship == movement || ship.empireIndex != movement.empireIndex)
                 continue;
-            }
 
-            if (ship.empireIndex !=
-                movement.empireIndex)
-            {
-                continue;
-            }
-
-            ShipAbility allyAbility =
-                ship.GetComponent<ShipAbility>();
-
+            ShipAbility allyAbility = ship.GetComponent<ShipAbility>();
             if (allyAbility == null)
                 continue;
 
-            float multiplier =
-                allyAbility
-                .GetIncomingDamageMultiplier(
-                    transform.position
-                );
-
-            bestMultiplier =
-                Mathf.Min(
-                    bestMultiplier,
-                    multiplier
-                );
+            float multiplier = allyAbility.GetIncomingDamageMultiplier(transform.position);
+            bestMultiplier = Mathf.Min(bestMultiplier, multiplier);
         }
 
         return bestMultiplier;
@@ -326,28 +232,11 @@ public class ShipCombat : MonoBehaviour
 
     // ================= EMP =================
 
-    public void ApplyEMP(
-        float duration,
-        float speedMultiplier,
-        float attackRateMultiplier)
+    public void ApplyEMP(float duration, float speedMultiplier, float attackRateMultiplier)
     {
-        empEndTime =
-            Mathf.Max(
-                empEndTime,
-                Time.time + duration
-            );
-
-        empSpeedMultiplier =
-            Mathf.Min(
-                empSpeedMultiplier,
-                speedMultiplier
-            );
-
-        empAttackRateMultiplier =
-            Mathf.Min(
-                empAttackRateMultiplier,
-                attackRateMultiplier
-            );
+        empEndTime = Mathf.Max(empEndTime, Time.time + duration);
+        empSpeedMultiplier = Mathf.Min(empSpeedMultiplier, speedMultiplier);
+        empAttackRateMultiplier = Mathf.Min(empAttackRateMultiplier, attackRateMultiplier);
     }
 
     public float GetExternalSpeedMultiplier()
@@ -356,7 +245,6 @@ public class ShipCombat : MonoBehaviour
         {
             empSpeedMultiplier = 1f;
             empAttackRateMultiplier = 1f;
-
             return 1f;
         }
 
@@ -369,7 +257,6 @@ public class ShipCombat : MonoBehaviour
         {
             empSpeedMultiplier = 1f;
             empAttackRateMultiplier = 1f;
-
             return 1f;
         }
 
@@ -381,20 +268,10 @@ public class ShipCombat : MonoBehaviour
     void Die()
     {
         if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.shipDestroyed
-            );
-        }
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.shipDestroyed);
 
         if (explosionPrefab != null)
-        {
-            Instantiate(
-                explosionPrefab,
-                transform.position,
-                Quaternion.identity
-            );
-        }
+            Instantiate(explosionPrefab, transform.position, Quaternion.identity);
 
         Destroy(gameObject);
     }
@@ -403,10 +280,9 @@ public class ShipCombat : MonoBehaviour
 
     public float GetHealthPercent()
     {
-        if (baseHealth <= 0)
+        if (maxHealth <= 0f)
             return 0f;
 
-        return currentHealth /
-               baseHealth;
+        return currentHealth / maxHealth;
     }
 }

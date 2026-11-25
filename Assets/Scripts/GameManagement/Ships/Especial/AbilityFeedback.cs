@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 
@@ -41,6 +40,13 @@ public class AbilityFeedback : MonoBehaviour
         }
     }
 
+    public void SyncOriginalColor(Color color)
+    {
+        originalSpriteColor = color;
+        if (flashCoroutine == null && spriteRenderer != null)
+            spriteRenderer.color = color;
+    }
+
     Vector3 GetAnchorPosition()
     {
         if (effectAnchor != null)
@@ -51,13 +57,8 @@ public class AbilityFeedback : MonoBehaviour
 
     public void SetPersistent(bool active)
     {
-        Debug.Log("[FEEDBACK] SetPersistent llamado: " + active);
-
         if (persistentInstance == null)
-        {
-            Debug.LogWarning("[FEEDBACK] persistentInstance es NULL");
             return;
-        }
 
         persistentInstance.SetActive(active);
     }

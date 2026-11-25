@@ -1,4 +1,4 @@
-
+// ==================== AudioManager.cs ====================
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
@@ -61,7 +61,6 @@ public class AudioManager : MonoBehaviour
         }
 
         Instance = this;
-
         DontDestroyOnLoad(gameObject);
 
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -85,6 +84,9 @@ public class AudioManager : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        activeSFX = 0;
+        lastPlayedTimes.Clear();
+
         switch (scene.name)
         {
             case "Menu":
@@ -111,49 +113,41 @@ public class AudioManager : MonoBehaviour
         musicSource.Play();
     }
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(AudioClip clip, bool bypassLimit = false)
     {
-        if (clip == null)
+        if (clip == null || sfxSource == null)
             return;
 
-        // Evita repetir el mismo sonido demasiado seguido.
-        if (lastPlayedTimes.ContainsKey(clip))
+        if (!bypassLimit)
         {
-            float elapsed = Time.time - lastPlayedTimes[clip];
+            if (lastPlayedTimes.ContainsKey(clip))
+            {
+                float elapsed = Time.unscaledTime - lastPlayedTimes[clip];
+                if (elapsed < abilitySoundCooldown)
+                    return;
+            }
 
-            if (elapsed < abilitySoundCooldown)
+            if (activeSFX >= maxSimultaneousSFX)
                 return;
         }
 
-        // Limita la cantidad de sonidos simultáneos.
-        if (activeSFX >= maxSimultaneousSFX)
-            return;
-
-        lastPlayedTimes[clip] = Time.time;
-
+        lastPlayedTimes[clip] = Time.unscaledTime;
         activeSFX++;
 
-        sfxSource.PlayOneShot(
-            clip,
-            sfxVolumeMultiplier
-        );
-
+        sfxSource.PlayOneShot(clip, sfxVolumeMultiplier);
         StartCoroutine(ReleaseSFXSlot(clip.length));
     }
 
     private System.Collections.IEnumerator ReleaseSFXSlot(float duration)
     {
-        yield return new WaitForSeconds(duration);
-
+        yield return new WaitForSecondsRealtime(duration);
         activeSFX = Mathf.Max(0, activeSFX - 1);
     }
 
     public void SetMusicVolume(float volume)
     {
         musicVolume = volume;
-
         musicSource.volume = volume;
-
         PlayerPrefs.SetFloat("MusicVolume", volume);
         PlayerPrefs.Save();
     }
@@ -161,9 +155,7 @@ public class AudioManager : MonoBehaviour
     public void SetSFXVolume(float volume)
     {
         sfxVolume = volume;
-
         sfxSource.volume = volume;
-
         PlayerPrefs.SetFloat("SFXVolume", volume);
         PlayerPrefs.Save();
     }

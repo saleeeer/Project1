@@ -8,6 +8,7 @@ public class EventChoiceData
     [Header("Required Stats")]
     public float requiredPower = 0f;
     public float requiredDefense = 0f;
+    public float requiredAccuracy = 0f;
     public float requiredIntelligence = 0f;
     public float requiredMorale = 0f;
 
