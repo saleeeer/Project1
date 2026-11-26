@@ -4045,8 +4045,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7e2bb397415121044aa62cfd25e80cf3, type: 2}
   - {fileID: 11400000, guid: 885295ff016783b4088e8e373ff058e3, type: 2}
   - {fileID: 11400000, guid: ee1b9ed183e5bf3468b058e263f85da5, type: 2}
-  minEventTime: 30
-  maxEventTime: 40
+  minEventTime: 40
+  maxEventTime: 60
   eventVideoPanel: {fileID: 834432855}
   eventVideoPlayer: {fileID: 623426774}
   eventIntroVideo: {fileID: 32900000, guid: e9ab64b85dba4b248a9ab3d109bce527, type: 3}

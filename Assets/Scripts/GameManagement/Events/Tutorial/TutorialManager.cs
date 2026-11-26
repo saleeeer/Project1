@@ -13,6 +13,7 @@ public class TutorialManager : MonoBehaviour
         FleetSelection,
         MoveToNeutral,
         CaptureNeutral,
+        ExplainSpecialPlanets,
         OrderAttack,
         Combat,
         Finished
@@ -44,9 +45,6 @@ public class TutorialManager : MonoBehaviour
     int enemyEmpireIndex;
 
     int shipsBeforeSpawn;
-
-    // Detecta cuando el jugador selecciona una opcion
-    // en el selector de flotas.
     int fleetSelectionVersionBefore;
 
     ShipMovement tutorialEnemyShip;
@@ -198,7 +196,7 @@ public class TutorialManager : MonoBehaviour
                 if (neutralPlanet.ownerEmpireIndex ==
                     playerEmpireIndex)
                 {
-                    BeginEnemyStep();
+                    BeginSpecialPlanetsInfoStep();
                 }
 
                 break;
@@ -230,7 +228,7 @@ public class TutorialManager : MonoBehaviour
                         TutorialStep.Finished,
                         "¡Tutorial completado!\n\n" +
                         "Ya sabes construir naves, moverlas, " +
-                        "capturar planetas y combatir contra otro imperio.\n\n" +
+                        "capturar planetas estrategicos y combatir contra otro imperio.\n\n" +
                         "Ahora estas listo para conquistar la galaxia.",
                         true,
                         "Ir a la partida"
@@ -273,7 +271,7 @@ public class TutorialManager : MonoBehaviour
 
         ShowStep(
             TutorialStep.FleetSelection,
-            "OBJETIVO 2: SELECCIONAR EL CANTIDAD DE NAVES DE TU FLOTA\n\n" +
+            "OBJETIVO 2: SELECCIONAR LA CANTIDAD DE NAVES DE TU FLOTA\n\n" +
             "¡Ahora que tenes varias naves, podes elegir cuantas enviar!\n\n" +
             "1. Presiona CTRL para abrir el selector de flotas.\n" +
             "2. Elegi entre enviar 1, 4 u 8 naves.\n\n" +
@@ -292,6 +290,20 @@ public class TutorialManager : MonoBehaviour
             "Las naves viajaran automaticamente y comenzaran " +
             "a capturar el planeta cuando lleguen.",
             false
+        );
+    }
+
+    void BeginSpecialPlanetsInfoStep()
+    {
+        ShowStep(
+            TutorialStep.ExplainSpecialPlanets,
+            "¡PLANETA NEUTRAL CAPTURADO!\n\n" +
+            "Los planetas neutrales dan una mejora leve, pero la clave son los PLANETAS ESPECIALES:\n\n" +
+            "• Dan muchos mas creditos y potenciadores altos.\n" +
+            "• Sus bonificaciones crecen mientras los mantengas.\n" +
+            "• Te permiten superar eventos galacticos dificiles.",
+            true,
+            "Continuar"
         );
     }
 
@@ -316,8 +328,9 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.OrderAttack,
             "OBJETIVO 4: ATACAR AL OTRO IMPERIO\n\n" +
-            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi y click derecho sobre el planeta enemigo " +
-            "para ordenar el ataque.\n\n" +
+            "El enemigo controla un planeta estrategico. " +
+            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi " +
+            "y click derecho sobre el planeta enemigo para ordenar el ataque.\n\n" +
             "Hay una nave defensora esperando. " +
             "Las naves comenzaran a combatir automaticamente " +
             "cuando entren en rango.",
@@ -402,14 +415,9 @@ public class TutorialManager : MonoBehaviour
         tutorialEnemyShip.currentPlanet = enemyPlanet;
         tutorialEnemyShip.targetPlanet = null;
 
-        // Mantener la nave en una posicion fija.
-        // Sigue orbitando, pero con velocidad cero.
         tutorialEnemyShip.orbitSpeed = 0f;
-
         tutorialEnemyShip.path.Clear();
 
-        // Desactivar la IA para evitar que intente
-        // moverse o conquistar otros planetas.
         AIShipController enemyAI =
             enemyObject.GetComponent<AIShipController>();
 
@@ -510,6 +518,10 @@ public class TutorialManager : MonoBehaviour
         if (currentStep == TutorialStep.Intro)
         {
             BeginSpawnStep();
+        }
+        else if (currentStep == TutorialStep.ExplainSpecialPlanets)
+        {
+            BeginEnemyStep();
         }
         else if (currentStep == TutorialStep.Finished)
         {

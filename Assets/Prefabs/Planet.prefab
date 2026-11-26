@@ -235,12 +235,12 @@ MonoBehaviour:
     minDebuffEffect: 0.25
   - planetType: 0
     baseIncome: 1
-    powerMultiplier: 1
-    defenseMultiplier: 1
-    accuracyMultiplier: 1
-    moraleMultiplier: 1
-    intelligenceMultiplier: 1
-    sovereigntyScalingInterval: 3
+    powerMultiplier: 1.15
+    defenseMultiplier: 1.15
+    accuracyMultiplier: 1.15
+    moraleMultiplier: 1.15
+    intelligenceMultiplier: 1.15
+    sovereigntyScalingInterval: 6
     maxSovereigntyStacks: 2
     powerGrowthPerInterval: 0
     defenseGrowthPerInterval: 0

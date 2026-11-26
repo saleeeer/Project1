@@ -106,7 +106,12 @@ public class PlanetData : MonoBehaviour
         new PlanetModifierConfig
         {
             planetType = PlanetType.NeutralPlanet,
-            baseIncome = 1
+            baseIncome = 1,
+            powerMultiplier = 1.15f,
+            defenseMultiplier = 1.15f,
+            accuracyMultiplier = 1.15f,
+            moraleMultiplier = 1.15f,
+            intelligenceMultiplier = 1.15f
         }
     };
 
@@ -180,7 +185,7 @@ public class PlanetData : MonoBehaviour
         HandleMouseInput();
     }
 
-    // ================= CONFIGURACIÓN DESDE INSPECTOR =================
+    // ================= CONFIGURACION DESDE INSPECTOR =================
 
     PlanetModifierConfig GetActiveConfig()
     {
@@ -209,22 +214,24 @@ public class PlanetData : MonoBehaviour
         float duration = Mathf.Max(1f, cfg.debuffMitigationDuration);
         float debuffMitigation = Mathf.Clamp(1f - (ownershipTime / duration), cfg.minDebuffEffect, 1f);
 
-        stats.power *= CalculateStatFactor(cfg.powerMultiplier, cfg.powerGrowthPerInterval, sovereigntyStacks, debuffMitigation);
-        stats.defense *= CalculateStatFactor(cfg.defenseMultiplier, cfg.defenseGrowthPerInterval, sovereigntyStacks, debuffMitigation);
-        stats.accuracy *= CalculateStatFactor(cfg.accuracyMultiplier, cfg.accuracyGrowthPerInterval, sovereigntyStacks, debuffMitigation);
-        stats.morale *= CalculateStatFactor(cfg.moraleMultiplier, cfg.moraleGrowthPerInterval, sovereigntyStacks, debuffMitigation);
-        stats.intelligence *= CalculateStatFactor(cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.power += CalculateStatDelta(cfg.powerMultiplier, cfg.powerGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.defense += CalculateStatDelta(cfg.defenseMultiplier, cfg.defenseGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.accuracy += CalculateStatDelta(cfg.accuracyMultiplier, cfg.accuracyGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.morale += CalculateStatDelta(cfg.moraleMultiplier, cfg.moraleGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.intelligence += CalculateStatDelta(cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerInterval, sovereigntyStacks, debuffMitigation);
     }
 
-    float CalculateStatFactor(float baseMult, float growthPerInterval, float sovereigntyStacks, float debuffMitigation)
+    float CalculateStatDelta(float baseMult, float growthPerInterval, float sovereigntyStacks, float debuffMitigation)
     {
+        // Si es debuff (< 1.0), resta la diferencia suavizada por el tiempo de soberania
         if (baseMult < 1f)
-            return Mathf.Lerp(1f, baseMult, debuffMitigation);
+            return Mathf.Lerp(0f, baseMult - 1f, debuffMitigation);
 
-        return baseMult + (growthPerInterval * sovereigntyStacks);
+        // Si es buff (>= 1.0), suma el exceso sobre 1.0 mas el crecimiento por soberania
+        return (baseMult - 1f) + (growthPerInterval * sovereigntyStacks);
     }
 
-    // ================= SELECCIÓN VISUAL =================
+    // ================= SELECCION VISUAL =================
 
     void HandleSelectionVisual()
     {
