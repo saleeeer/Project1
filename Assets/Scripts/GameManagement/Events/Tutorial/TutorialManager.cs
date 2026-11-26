@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -46,7 +45,7 @@ public class TutorialManager : MonoBehaviour
 
     int shipsBeforeSpawn;
 
-    // Detecta cuándo el jugador selecciona una opción
+    // Detecta cuando el jugador selecciona una opcion
     // en el selector de flotas.
     int fleetSelectionVersionBefore;
 
@@ -88,7 +87,7 @@ public class TutorialManager : MonoBehaviour
             enemyPlanet == null)
         {
             Debug.LogError(
-                "Asigná Player Home, Neutral Planet y Enemy Planet."
+                "Asigna Player Home, Neutral Planet y Enemy Planet."
             );
             yield break;
         }
@@ -98,7 +97,7 @@ public class TutorialManager : MonoBehaviour
         if (playerEmpireIndex < 0 ||
             playerEmpireIndex >= gm.empires.Count)
         {
-            Debug.LogError("El imperio del jugador no es válido.");
+            Debug.LogError("El imperio del jugador no es valido.");
             yield break;
         }
 
@@ -211,11 +210,11 @@ public class TutorialManager : MonoBehaviour
                     ShowStep(
                         TutorialStep.Combat,
                         "¡La flota esta en camino!\n\n" +
-                        "Cuando las naves enemigas estén dentro " +
-                        "del rango de ataque, comenzarán a dispararse " +
+                        "Cuando las naves enemigas esten dentro " +
+                        "del rango de ataque, comenzaran a dispararse " +
                         "automaticamente.\n\n" +
-                        "Destru la nave defensora del otro imperio. " +
-                        "Si necesitás refuerzos, podés construir más " +
+                        "Destrui la nave defensora del otro imperio. " +
+                        "Si necesitas refuerzos, podes construir mas " +
                         "naves y volver a dar la orden de ataque.",
                         false
                     );
@@ -230,7 +229,7 @@ public class TutorialManager : MonoBehaviour
                     ShowStep(
                         TutorialStep.Finished,
                         "¡Tutorial completado!\n\n" +
-                        "Ya sabés construir naves, moverlas, " +
+                        "Ya sabes construir naves, moverlas, " +
                         "capturar planetas y combatir contra otro imperio.\n\n" +
                         "Ahora estas listo para conquistar la galaxia.",
                         true,
@@ -264,7 +263,7 @@ public class TutorialManager : MonoBehaviour
         if (FleetSelectorUI.Instance == null)
         {
             Debug.LogError(
-                "TutorialManager: no se encontró FleetSelectorUI."
+                "TutorialManager: no se encontro FleetSelectorUI."
             );
             return;
         }
@@ -274,7 +273,7 @@ public class TutorialManager : MonoBehaviour
 
         ShowStep(
             TutorialStep.FleetSelection,
-            "OBJETIVO 2: SELECCIONAR EL TAMAÑO DE TU FLOTA\n\n" +
+            "OBJETIVO 2: SELECCIONAR EL CANTIDAD DE NAVES DE TU FLOTA\n\n" +
             "¡Ahora que tenes varias naves, podes elegir cuantas enviar!\n\n" +
             "1. Presiona CTRL para abrir el selector de flotas.\n" +
             "2. Elegi entre enviar 1, 4 u 8 naves.\n\n" +
@@ -302,8 +301,8 @@ public class TutorialManager : MonoBehaviour
         {
             ShowStep(
                 TutorialStep.Finished,
-                "No se pudo crear la nave enemiga de práctica.\n\n" +
-                "Revisa que los prefabs de ambos imperios estén " +
+                "No se pudo crear la nave enemiga de practica.\n\n" +
+                "Revisa que los prefabs de ambos imperios esten " +
                 "asignados en el GameManager.",
                 true,
                 "Ir a la partida"
@@ -317,10 +316,10 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.OrderAttack,
             "OBJETIVO 4: ATACAR AL OTRO IMPERIO\n\n" +
-            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi y click derecho para mandarlas sobre el planeta  enemigo" +
+            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi y click derecho sobre el planeta enemigo " +
             "para ordenar el ataque.\n\n" +
             "Hay una nave defensora esperando. " +
-            "Las naves comenzarán a combatir automáticamente " +
+            "Las naves comenzaran a combatir automaticamente " +
             "cuando entren en rango.",
             false
         );
@@ -335,7 +334,7 @@ public class TutorialManager : MonoBehaviour
             enemyPlanet == null)
         {
             Debug.LogError(
-                "TutorialManager: no se pudieron conectar los planetas. Revisá las referencias."
+                "TutorialManager: no se pudieron conectar los planetas. Revisa las referencias."
             );
             return;
         }
@@ -359,7 +358,7 @@ public class TutorialManager : MonoBehaviour
         );
     }
 
-    // ================= ENEMIGO DE PRÁCTICA =================
+    // ================= ENEMIGO DE PRACTICA =================
 
     bool SpawnTutorialEnemy()
     {
@@ -372,7 +371,7 @@ public class TutorialManager : MonoBehaviour
         if (prefab == null)
         {
             Debug.LogError(
-                "TutorialManager: no se encontró el prefab enemigo."
+                "TutorialManager: no se encontro el prefab enemigo."
             );
 
             return false;
@@ -403,7 +402,7 @@ public class TutorialManager : MonoBehaviour
         tutorialEnemyShip.currentPlanet = enemyPlanet;
         tutorialEnemyShip.targetPlanet = null;
 
-        // Mantener la nave en una posición fija.
+        // Mantener la nave en una posicion fija.
         // Sigue orbitando, pero con velocidad cero.
         tutorialEnemyShip.orbitSpeed = 0f;
 

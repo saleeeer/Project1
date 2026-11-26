@@ -136,25 +136,132 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   planetType: 0
+  planetConfigs:
+  - planetType: 1
+    baseIncome: 5
+    powerMultiplier: 2
+    defenseMultiplier: 1
+    accuracyMultiplier: 1
+    moraleMultiplier: 1
+    intelligenceMultiplier: 1
+    sovereigntyScalingInterval: 6
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 1
+    defenseGrowthPerInterval: 0
+    accuracyGrowthPerInterval: 0
+    moraleGrowthPerInterval: 0
+    intelligenceGrowthPerInterval: 0
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
+  - planetType: 2
+    baseIncome: 4
+    powerMultiplier: 1
+    defenseMultiplier: 1.5
+    accuracyMultiplier: 1
+    moraleMultiplier: 1
+    intelligenceMultiplier: 1
+    sovereigntyScalingInterval: 6
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 0
+    defenseGrowthPerInterval: 1
+    accuracyGrowthPerInterval: 0
+    moraleGrowthPerInterval: 0
+    intelligenceGrowthPerInterval: 0
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
+  - planetType: 3
+    baseIncome: 3
+    powerMultiplier: 0.65
+    defenseMultiplier: 1
+    accuracyMultiplier: 1.5
+    moraleMultiplier: 1
+    intelligenceMultiplier: 1
+    sovereigntyScalingInterval: 6
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 0
+    defenseGrowthPerInterval: 0
+    accuracyGrowthPerInterval: 1
+    moraleGrowthPerInterval: 0
+    intelligenceGrowthPerInterval: 0
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
+  - planetType: 4
+    baseIncome: 2
+    powerMultiplier: 1
+    defenseMultiplier: 0.7
+    accuracyMultiplier: 1
+    moraleMultiplier: 1
+    intelligenceMultiplier: 1.5
+    sovereigntyScalingInterval: 6
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 0
+    defenseGrowthPerInterval: 0
+    accuracyGrowthPerInterval: 0
+    moraleGrowthPerInterval: 0
+    intelligenceGrowthPerInterval: 1
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
+  - planetType: 5
+    baseIncome: 1
+    powerMultiplier: 1
+    defenseMultiplier: 1
+    accuracyMultiplier: 1
+    moraleMultiplier: 1.5
+    intelligenceMultiplier: 0.7
+    sovereigntyScalingInterval: 6
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 0
+    defenseGrowthPerInterval: 0
+    accuracyGrowthPerInterval: 0
+    moraleGrowthPerInterval: 1
+    intelligenceGrowthPerInterval: 0
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
+  - planetType: 6
+    baseIncome: 1
+    powerMultiplier: 1.4
+    defenseMultiplier: 1
+    accuracyMultiplier: 0.7
+    moraleMultiplier: 0.5
+    intelligenceMultiplier: 1.4
+    sovereigntyScalingInterval: 6
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 0.5
+    defenseGrowthPerInterval: 0
+    accuracyGrowthPerInterval: 0
+    moraleGrowthPerInterval: 0
+    intelligenceGrowthPerInterval: 0.5
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
+  - planetType: 0
+    baseIncome: 1
+    powerMultiplier: 1
+    defenseMultiplier: 1
+    accuracyMultiplier: 1
+    moraleMultiplier: 1
+    intelligenceMultiplier: 1
+    sovereigntyScalingInterval: 3
+    maxSovereigntyStacks: 2
+    powerGrowthPerInterval: 0
+    defenseGrowthPerInterval: 0
+    accuracyGrowthPerInterval: 0
+    moraleGrowthPerInterval: 0
+    intelligenceGrowthPerInterval: 0
+    debuffMitigationDuration: 120
+    minDebuffEffect: 0.25
   baseIncome: 1
   neighbors: []
   ownerEmpireIndex: -1
+  ownershipTime: 0
   units: 0
   maxUnits: 20
   spawnInterval: 1
   sendInterval: 2
   minUnitsToSend: 3
-  statBuff:
-    power: 0
-    defense: 0
-    accuracy: 0
-    morale: 0
-    intelligence: 0
   astraPrimeSprite: {fileID: 21300000, guid: 73f754b910879b94599e3101ef9066a2, type: 3}
   valkurionSprite: {fileID: 21300000, guid: de64e8cab89009f47a465319168a822f, type: 3}
   novaeonSprite: {fileID: 21300000, guid: 63388433039159a4abe0aa4e69b47020, type: 3}
   heliosIXSprite: {fileID: 21300000, guid: 9cfd2d94b9d4d5a44864b1a4a920c6c3, type: 3}
-  calystrumSprite: {fileID: 0}
   orionisSprite: {fileID: 21300000, guid: 27c779c52658ed2459630fbc94d413c9, type: 3}
   dominiaSprite: {fileID: 21300000, guid: 76670aefa26a5f041be12b5ee8b5303d, type: 3}
   SpriteneutralPlanetSprite: {fileID: 21300000, guid: f1176db6c42d21b479a38da84fe2ead2, type: 3}

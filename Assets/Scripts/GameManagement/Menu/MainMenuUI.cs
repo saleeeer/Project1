@@ -14,7 +14,7 @@ public class MainMenuUI : MonoBehaviour
 
     [Header("Canvas")]
     public GameObject currentCanvas;
-    public GameObject selectionCanvas;
+    public GameObject DifficultyCanvas;
     public GameObject OptionCanvas;
 
     GameObject nextCanvas;
@@ -34,7 +34,7 @@ public class MainMenuUI : MonoBehaviour
                 AudioManager.Instance.buttonClick
             );
         }
-        PlayVideo(SelectionCanvas_1, selectionCanvas);
+        PlayVideo(SelectionCanvas_1, DifficultyCanvas);
     }
 
     public void PlayOptions()

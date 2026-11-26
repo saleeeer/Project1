@@ -19,10 +19,11 @@ MonoBehaviour:
 '
   choices:
   - choiceText: Usarlo
-    requiredPower: 5
-    requiredDefense: 6
-    requiredIntelligence: 4
-    requiredMorale: 1
+    requiredPower: 0
+    requiredDefense: 2
+    requiredAccuracy: 0
+    requiredIntelligence: 3
+    requiredMorale: 0
     rewardCredits: 40
     rewardPower: 1
     rewardDefense: 3
@@ -33,13 +34,14 @@ MonoBehaviour:
     penaltyPower: 0
     penaltyDefense: 0
     penaltyAccuracy: 0
-    penaltyMorale: 11
-    penaltyIntelligence: 14
+    penaltyMorale: 4
+    penaltyIntelligence: 3
     successMessage: El tesoro a aumentado la moral de tu ejercito
     failureMessage: La avaricia a condenado a parte de tu civilizacion
   - choiceText: Destruir
-    requiredPower: 14
-    requiredDefense: 12
+    requiredPower: 2
+    requiredDefense: 0
+    requiredAccuracy: 3
     requiredIntelligence: 0
     requiredMorale: 0
     rewardCredits: 11
@@ -49,8 +51,8 @@ MonoBehaviour:
     rewardMorale: 12
     rewardIntelligence: 5
     penaltyCredits: 0
-    penaltyPower: 7
-    penaltyDefense: 5
+    penaltyPower: 3
+    penaltyDefense: 4
     penaltyAccuracy: 4
     penaltyMorale: 0
     penaltyIntelligence: 0

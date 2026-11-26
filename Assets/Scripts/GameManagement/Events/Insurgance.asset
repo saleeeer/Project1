@@ -16,40 +16,42 @@ MonoBehaviour:
   description: Un grupo se puso rebelde en uno de tus planetas.
   choices:
   - choiceText: Aplastarla
-    requiredPower: 13
+    requiredPower: 3
     requiredDefense: 0
+    requiredAccuracy: 0
     requiredIntelligence: 0
-    requiredMorale: 11
-    rewardCredits: 17
+    requiredMorale: 2
+    rewardCredits: 20
     rewardPower: 3
     rewardDefense: 2
     rewardAccuracy: 1
     rewardMorale: 1
     rewardIntelligence: 0
     penaltyCredits: 20
-    penaltyPower: 12
-    penaltyDefense: 5
-    penaltyAccuracy: 3
-    penaltyMorale: 7
+    penaltyPower: 0.64
+    penaltyDefense: 0.94
+    penaltyAccuracy: 0.7
+    penaltyMorale: 1.14
     penaltyIntelligence: 0
     successMessage: La has aplastado.
     failureMessage: Derrotan a tus tropas.
   - choiceText: Negociar
     requiredPower: 0
     requiredDefense: 0
-    requiredIntelligence: 14
-    requiredMorale: 13
+    requiredAccuracy: 0
+    requiredIntelligence: 3
+    requiredMorale: 0
     rewardCredits: 40
     rewardPower: 2
     rewardDefense: 2
     rewardAccuracy: 2
     rewardMorale: 1
-    rewardIntelligence: 4
+    rewardIntelligence: 2.12
     penaltyCredits: 32
-    penaltyPower: 11
-    penaltyDefense: 5
-    penaltyAccuracy: 3
-    penaltyMorale: 6
-    penaltyIntelligence: 12
+    penaltyPower: 2
+    penaltyDefense: 1.71
+    penaltyAccuracy: 1
+    penaltyMorale: 2
+    penaltyIntelligence: 1
     successMessage: Funciono, reino la paz
     failureMessage: Su rebelion continua......

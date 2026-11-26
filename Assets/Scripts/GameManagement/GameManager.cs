@@ -1,6 +1,21 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+[System.Serializable]
+public class DifficultySettings
+{
+    public GameDifficulty difficulty;
+
+    [Tooltip("Multiplica el tiempo entre generación de unidades de la IA (menor = spawnea más rápido).")]
+    public float aiSpawnIntervalMultiplier = 1f;
+
+    [Tooltip("Multiplica el intervalo entre envíos de flota de la IA (menor = ataca más seguido).")]
+    public float aiSendIntervalMultiplier = 1f;
+
+    [Tooltip("Multiplica el tamaño máximo de flota que envía la IA por oleada.")]
+    public float aiFleetSizeMultiplier = 1f;
+}
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -10,6 +25,33 @@ public class GameManager : MonoBehaviour
 
     [Header("Player")]
     public int playerEmpireIndex;
+
+    [Header("Difficulty")]
+    public GameDifficulty currentDifficulty = GameDifficulty.Normal;
+    public List<DifficultySettings> difficultyConfigs = new List<DifficultySettings>()
+    {
+        new DifficultySettings
+        {
+            difficulty = GameDifficulty.Easy,
+            aiSpawnIntervalMultiplier = 1.5f,
+            aiSendIntervalMultiplier = 1.6f,
+            aiFleetSizeMultiplier = 0.7f
+        },
+        new DifficultySettings
+        {
+            difficulty = GameDifficulty.Normal,
+            aiSpawnIntervalMultiplier = 1.0f,
+            aiSendIntervalMultiplier = 1.0f,
+            aiFleetSizeMultiplier = 1.0f
+        },
+        new DifficultySettings
+        {
+            difficulty = GameDifficulty.Hard,
+            aiSpawnIntervalMultiplier = 0.6f,
+            aiSendIntervalMultiplier = 0.55f,
+            aiFleetSizeMultiplier = 1.3f
+        }
+    };
 
     [Header("Selection")]
     public PlanetData selectedPlanet;
@@ -54,6 +96,7 @@ public class GameManager : MonoBehaviour
         Instance = this;
 
         playerEmpireIndex = PlayerPrefs.GetInt("SelectedEmpire", 0);
+        currentDifficulty = (GameDifficulty)PlayerPrefs.GetInt("SelectedDifficulty", (int)GameDifficulty.Normal);
 
         InitEmpires();
 
@@ -62,6 +105,33 @@ public class GameManager : MonoBehaviour
             incomeInterval,
             incomeInterval
         );
+    }
+
+    public DifficultySettings GetActiveDifficulty()
+    {
+        foreach (var cfg in difficultyConfigs)
+        {
+            if (cfg != null && cfg.difficulty == currentDifficulty)
+                return cfg;
+        }
+
+        return new DifficultySettings { difficulty = currentDifficulty };
+    }
+
+    public float GetAISpawnIntervalMultiplier()
+    {
+        return Mathf.Max(0.1f, GetActiveDifficulty().aiSpawnIntervalMultiplier);
+    }
+
+    public float GetAISendIntervalMultiplier()
+    {
+        return Mathf.Max(0.1f, GetActiveDifficulty().aiSendIntervalMultiplier);
+    }
+
+    public int GetAIMaxFleetSize()
+    {
+        float mult = Mathf.Max(0.1f, GetActiveDifficulty().aiFleetSizeMultiplier);
+        return Mathf.Max(1, Mathf.RoundToInt(maxFleetSize * mult));
     }
 
     void InitEmpires()

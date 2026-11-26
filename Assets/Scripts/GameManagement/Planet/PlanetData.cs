@@ -10,22 +10,25 @@ public class PlanetModifierConfig
     [Header("Economy")]
     public int baseIncome = 1;
 
-    [Header("Stat Multipliers (1 = sin cambio)")]
+    [Header("Stat Multipliers")]
     public float powerMultiplier = 1f;
     public float defenseMultiplier = 1f;
     public float accuracyMultiplier = 1f;
     public float moraleMultiplier = 1f;
     public float intelligenceMultiplier = 1f;
 
-    [Header("Time Scaling (Bonus por cada 60s de posesión)")]
-    public float powerGrowthPerMinute = 0f;
-    public float defenseGrowthPerMinute = 0f;
-    public float accuracyGrowthPerMinute = 0f;
-    public float moraleGrowthPerMinute = 0f;
-    public float intelligenceGrowthPerMinute = 0f;
+    [Header("Sovereignty Time Scaling")]
+    public float sovereigntyScalingInterval = 60f;
+    public float maxSovereigntyStacks = 2f;
 
-    [Header("Debuff Mitigation (Segundos para mitigar debuffs)")]
-    [Tooltip("Tiempo en segundos para que los multiplicadores menores a 1 se reduzcan al mínimo.")]
+    [Header("Bonus per Interval")]
+    public float powerGrowthPerInterval = 0f;
+    public float defenseGrowthPerInterval = 0f;
+    public float accuracyGrowthPerInterval = 0f;
+    public float moraleGrowthPerInterval = 0f;
+    public float intelligenceGrowthPerInterval = 0f;
+
+    [Header("Debuff Mitigation")]
     public float debuffMitigationDuration = 120f;
     [Range(0f, 1f)]
     public float minDebuffEffect = 0.25f;
@@ -44,49 +47,61 @@ public class PlanetData : MonoBehaviour
             planetType = PlanetType.AstraPrime,
             baseIncome = 5,
             powerMultiplier = 2.0f,
-            powerGrowthPerMinute = 1.0f
+            sovereigntyScalingInterval = 60f,
+            maxSovereigntyStacks = 2f,
+            powerGrowthPerInterval = 1.0f
         },
         new PlanetModifierConfig
         {
             planetType = PlanetType.Valkurion,
             baseIncome = 4,
             defenseMultiplier = 1.5f,
-            defenseGrowthPerMinute = 1.0f
+            sovereigntyScalingInterval = 60f,
+            maxSovereigntyStacks = 2f,
+            defenseGrowthPerInterval = 1.0f
         },
         new PlanetModifierConfig
         {
             planetType = PlanetType.Novaeon,
             baseIncome = 3,
             accuracyMultiplier = 1.5f,
-            accuracyGrowthPerMinute = 1.0f,
-            powerMultiplier = 0.65f // Debuff de poder
+            sovereigntyScalingInterval = 60f,
+            maxSovereigntyStacks = 2f,
+            accuracyGrowthPerInterval = 1.0f,
+            powerMultiplier = 0.65f
         },
         new PlanetModifierConfig
         {
             planetType = PlanetType.HeliosIX,
             baseIncome = 2,
             intelligenceMultiplier = 1.5f,
-            intelligenceGrowthPerMinute = 1.0f,
-            defenseMultiplier = 0.70f // Debuff de aguante
+            sovereigntyScalingInterval = 60f,
+            maxSovereigntyStacks = 2f,
+            intelligenceGrowthPerInterval = 1.0f,
+            defenseMultiplier = 0.70f
         },
         new PlanetModifierConfig
         {
             planetType = PlanetType.Orionis,
             baseIncome = 1,
             moraleMultiplier = 1.5f,
-            moraleGrowthPerMinute = 1.0f,
-            intelligenceMultiplier = 0.70f // Debuff de inteligencia
+            sovereigntyScalingInterval = 60f,
+            maxSovereigntyStacks = 2f,
+            moraleGrowthPerInterval = 1.0f,
+            intelligenceMultiplier = 0.70f
         },
         new PlanetModifierConfig
         {
             planetType = PlanetType.Dominia,
             baseIncome = 1,
             powerMultiplier = 1.4f,
-            powerGrowthPerMinute = 0.5f,
             intelligenceMultiplier = 1.4f,
-            intelligenceGrowthPerMinute = 0.5f,
-            moraleMultiplier = 0.50f,   // Gran debuff en autoestima
-            accuracyMultiplier = 0.70f  // Debuff en precisión
+            sovereigntyScalingInterval = 60f,
+            maxSovereigntyStacks = 2f,
+            powerGrowthPerInterval = 0.5f,
+            intelligenceGrowthPerInterval = 0.5f,
+            moraleMultiplier = 0.50f,
+            accuracyMultiplier = 0.70f
         },
         new PlanetModifierConfig
         {
@@ -95,7 +110,7 @@ public class PlanetData : MonoBehaviour
         }
     };
 
-    [Header("Economy")]
+    [HideInInspector]
     public int baseIncome = 1;
 
     [Header("Connections")]
@@ -187,27 +202,26 @@ public class PlanetData : MonoBehaviour
         if (cfg == null)
             return;
 
-        float minutesOwned = Mathf.Clamp(ownershipTime / 60f, 0f, 2f);
+        float interval = Mathf.Max(1f, cfg.sovereigntyScalingInterval);
+        float maxStacks = Mathf.Max(0f, cfg.maxSovereigntyStacks);
+        float sovereigntyStacks = Mathf.Clamp(ownershipTime / interval, 0f, maxStacks);
+
         float duration = Mathf.Max(1f, cfg.debuffMitigationDuration);
         float debuffMitigation = Mathf.Clamp(1f - (ownershipTime / duration), cfg.minDebuffEffect, 1f);
 
-        stats.power *= CalculateStatFactor(cfg.powerMultiplier, cfg.powerGrowthPerMinute, minutesOwned, debuffMitigation);
-        stats.defense *= CalculateStatFactor(cfg.defenseMultiplier, cfg.defenseGrowthPerMinute, minutesOwned, debuffMitigation);
-        stats.accuracy *= CalculateStatFactor(cfg.accuracyMultiplier, cfg.accuracyGrowthPerMinute, minutesOwned, debuffMitigation);
-        stats.morale *= CalculateStatFactor(cfg.moraleMultiplier, cfg.moraleGrowthPerMinute, minutesOwned, debuffMitigation);
-        stats.intelligence *= CalculateStatFactor(cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerMinute, minutesOwned, debuffMitigation);
+        stats.power *= CalculateStatFactor(cfg.powerMultiplier, cfg.powerGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.defense *= CalculateStatFactor(cfg.defenseMultiplier, cfg.defenseGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.accuracy *= CalculateStatFactor(cfg.accuracyMultiplier, cfg.accuracyGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.morale *= CalculateStatFactor(cfg.moraleMultiplier, cfg.moraleGrowthPerInterval, sovereigntyStacks, debuffMitigation);
+        stats.intelligence *= CalculateStatFactor(cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerInterval, sovereigntyStacks, debuffMitigation);
     }
 
-    float CalculateStatFactor(float baseMult, float growthPerMinute, float minutesOwned, float debuffMitigation)
+    float CalculateStatFactor(float baseMult, float growthPerInterval, float sovereigntyStacks, float debuffMitigation)
     {
-        // Si es un debuff (multiplicador menor a 1), se va suavizando acercándose a 1 con el tiempo
         if (baseMult < 1f)
-        {
             return Mathf.Lerp(1f, baseMult, debuffMitigation);
-        }
 
-        // Si es un buff o neutro (>= 1), suma el crecimiento por tiempo de posesión
-        return baseMult + (growthPerMinute * minutesOwned);
+        return baseMult + (growthPerInterval * sovereigntyStacks);
     }
 
     // ================= SELECCIÓN VISUAL =================
@@ -321,12 +335,19 @@ public class PlanetData : MonoBehaviour
     }
 
     // ================= PRODUCTION =================
-
     IEnumerator ProductionRoutine()
     {
         while (true)
         {
-            yield return new WaitForSeconds(spawnInterval);
+            bool isAIPlanet = GameManager.Instance != null &&
+                              ownerEmpireIndex != -1 &&
+                              ownerEmpireIndex != GameManager.Instance.playerEmpireIndex;
+
+            float currentSpawnInterval = isAIPlanet
+                ? spawnInterval * GameManager.Instance.GetAISpawnIntervalMultiplier()
+                : spawnInterval;
+
+            yield return new WaitForSeconds(Mathf.Max(0.1f, currentSpawnInterval));
 
             if (ownerEmpireIndex == -1)
                 continue;
@@ -340,9 +361,11 @@ public class PlanetData : MonoBehaviour
             if (ownerEmpireIndex == GameManager.Instance.playerEmpireIndex)
                 continue;
 
-            sendTimer += spawnInterval;
+            sendTimer += currentSpawnInterval;
 
-            if (sendTimer >= sendInterval)
+            float currentSendInterval = sendInterval * GameManager.Instance.GetAISendIntervalMultiplier();
+
+            if (sendTimer >= currentSendInterval)
             {
                 sendTimer = 0f;
                 TrySendFleet();
@@ -452,8 +475,7 @@ public class PlanetData : MonoBehaviour
             return;
         }
 
-        // ================= IA =================
-        int amount = Mathf.Min(units, gm.maxFleetSize);
+        int amount = Mathf.Min(units, gm.GetAIMaxFleetSize());
         int spawned = 0;
 
         for (int i = 0; i < amount; i++)

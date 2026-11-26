@@ -12,12 +12,20 @@ public class EmpireSelectionUI : MonoBehaviour
 
     int selectedEmpire;
 
+    bool isStarting = false;
+
     public void SelectEmpire(int empireIndex)
     {
+        if (isStarting)
+            return;
+
+        isStarting = true;
+
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.buttonClick
+                AudioManager.Instance.buttonClick,
+                true
             );
         }
 
@@ -26,10 +34,13 @@ public class EmpireSelectionUI : MonoBehaviour
         PlayerPrefs.SetInt("SelectedEmpire", empireIndex);
         PlayerPrefs.Save();
 
-        // Evitar suscripciones duplicadas.
-        videoPlayer.loopPointReached -= OnVideoFinished;
+        if (videoPanel == null || videoPlayer == null || transitionVideo == null)
+        {
+            SceneManager.LoadScene("Level");
+            return;
+        }
 
-        // Escuchar únicamente la transición de selección.
+        videoPlayer.loopPointReached -= OnVideoFinished;
         videoPlayer.loopPointReached += OnVideoFinished;
 
         videoPanel.SetActive(true);
