@@ -3439,7 +3439,7 @@ VideoPlayer:
   m_AspectRatio: 2
   m_DataSource: 0
   m_TimeUpdateMode: 2
-  m_PlaybackSpeed: 1.5
+  m_PlaybackSpeed: 2
   m_AudioOutputMode: 2
   m_TargetAudioSources: []
   m_DirectAudioVolumes: []
@@ -5290,6 +5290,7 @@ MonoBehaviour:
   videoPanel: {fileID: 1769450603}
   videoPlayer: {fileID: 702541412}
   transitionVideo: {fileID: 32900000, guid: 299b156554b71b944b057223784c75cb, type: 3}
+  selectionCanvas: {fileID: 0}
 --- !u!114 &1149873272
 MonoBehaviour:
   m_ObjectHideFlags: 0

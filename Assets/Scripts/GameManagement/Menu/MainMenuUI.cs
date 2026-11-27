@@ -21,31 +21,23 @@ public class MainMenuUI : MonoBehaviour
 
     void Start()
     {
-        videoPanel.SetActive(false);
+        if (videoPanel != null)
+            videoPanel.SetActive(false);
 
-        videoPlayer.loopPointReached += OnVideoFinished;
+        if (videoPlayer != null)
+        {
+            videoPlayer.loopPointReached -= OnVideoFinished;
+            videoPlayer.loopPointReached += OnVideoFinished;
+        }
     }
 
     public void PlayMenu()
     {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.buttonClick
-            );
-        }
         PlayVideo(SelectionCanvas_1, DifficultyCanvas);
     }
 
     public void PlayOptions()
     {
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.buttonClick
-            );
-        }
-
         PlayVideo(MenuCanvas, OptionCanvas);
     }
 
@@ -69,11 +61,14 @@ public class MainMenuUI : MonoBehaviour
 
     void OnVideoFinished(VideoPlayer vp)
     {
+        if (nextCanvas == null)
+            return;
+
         if (currentCanvas != null)
             currentCanvas.SetActive(false);
 
-        if (nextCanvas != null)
-            nextCanvas.SetActive(true);
+        nextCanvas.SetActive(true);
+        nextCanvas = null;
     }
 
     public void ExitGame()
@@ -86,7 +81,12 @@ public class MainMenuUI : MonoBehaviour
         }
 
         Debug.Log("Cerrando juego...");
-
         Application.Quit();
+    }
+
+    void OnDestroy()
+    {
+        if (videoPlayer != null)
+            videoPlayer.loopPointReached -= OnVideoFinished;
     }
 }

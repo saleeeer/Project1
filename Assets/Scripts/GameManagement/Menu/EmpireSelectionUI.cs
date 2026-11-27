@@ -1,4 +1,4 @@
-
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
@@ -10,9 +10,12 @@ public class EmpireSelectionUI : MonoBehaviour
     public VideoPlayer videoPlayer;
     public VideoClip transitionVideo;
 
-    int selectedEmpire;
+    [Header("Optional Canvas to Hide")]
+    public GameObject selectionCanvas;
 
+    int selectedEmpire;
     bool isStarting = false;
+    AsyncOperation preloadOperation;
 
     public void SelectEmpire(int empireIndex)
     {
@@ -40,29 +43,50 @@ public class EmpireSelectionUI : MonoBehaviour
             return;
         }
 
+        // Empezar a precargar Level en segundo plano mientras corre el video
+        StartCoroutine(PreloadLevelScene());
+
         videoPlayer.loopPointReached -= OnVideoFinished;
         videoPlayer.loopPointReached += OnVideoFinished;
 
         videoPanel.SetActive(true);
+
+        if (selectionCanvas != null)
+            selectionCanvas.SetActive(false);
 
         videoPlayer.Stop();
         videoPlayer.clip = transitionVideo;
         videoPlayer.Play();
     }
 
+    IEnumerator PreloadLevelScene()
+    {
+        preloadOperation = SceneManager.LoadSceneAsync("Level");
+        if (preloadOperation != null)
+        {
+            preloadOperation.allowSceneActivation = false;
+            while (preloadOperation.progress < 0.9f)
+                yield return null;
+        }
+    }
+
     void OnVideoFinished(VideoPlayer vp)
     {
-        // Dejar de escuchar antes de cambiar de escena.
-        videoPlayer.loopPointReached -= OnVideoFinished;
+        if (videoPlayer != null)
+        {
+            videoPlayer.loopPointReached -= OnVideoFinished;
+            videoPlayer.Pause(); // Mantiene el ultimo frame visible sin parpadeo
+        }
 
-        SceneManager.LoadScene("Level");
+        if (preloadOperation != null)
+            preloadOperation.allowSceneActivation = true;
+        else
+            SceneManager.LoadScene("Level");
     }
 
     void OnDestroy()
     {
         if (videoPlayer != null)
-        {
             videoPlayer.loopPointReached -= OnVideoFinished;
-        }
     }
 }
