@@ -1869,6 +1869,7 @@ GameObject:
   - component: {fileID: 438179461}
   - component: {fileID: 438179463}
   - component: {fileID: 438179462}
+  - component: {fileID: 438179464}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -1933,6 +1934,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 438179460}
   m_CullTransparentMesh: 1
+--- !u!114 &438179464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438179460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f0118992ddec2846b0bbe7d8aca38cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  amplitude: 6
+  frequency: 1.5
+  rotationAmplitude: 0.28
 --- !u!1 &480866019
 GameObject:
   m_ObjectHideFlags: 0
@@ -5223,6 +5239,7 @@ MonoBehaviour:
   buttonClick: {fileID: 8300000, guid: d231cd6d0a9b9034caeca965afabfdfb, type: 3}
   shipSpawn: {fileID: 8300000, guid: 61231d94acc77044db957cb38635f79b, type: 3}
   shipDestroyed: {fileID: 8300000, guid: e8cf546474c88404e8b640830dec8d43, type: 3}
+  defaultShoot: {fileID: 8300000, guid: 7625594c976a7e04398aae51d071a731, type: 3}
   planetCaptured: {fileID: 8300000, guid: 694dea765e2ae0740bacbb86292e0078, type: 3}
   overdriveSound: {fileID: 8300000, guid: 7b242c2896c860347af2eb168ac19019, type: 3}
   evadeSound: {fileID: 8300000, guid: 03a44e23eb9fda1488858dcb6769b2dd, type: 3}
@@ -5233,6 +5250,8 @@ MonoBehaviour:
   victorySound: {fileID: 8300000, guid: b1b0b29fe459b3541b7ea0ba07762e82, type: 3}
   defeatSound: {fileID: 8300000, guid: e58b4b952b633b649925dc50e335b8c3, type: 3}
   eventVideoSound: {fileID: 8300000, guid: 344d2f5a2d72f2140aa4d3390de9133e, type: 3}
+  eventFail: {fileID: 8300000, guid: 01fbd6a3e0438f44886a9267df593443, type: 3}
+  eventSuccess: {fileID: 8300000, guid: 8ed34be733a252e42ae36b906eb07601, type: 3}
   maxSimultaneousSFX: 4
   sfxVolumeMultiplier: 0.7
   abilitySoundCooldown: 0.5
@@ -5390,6 +5409,7 @@ GameObject:
   - component: {fileID: 1154757596}
   - component: {fileID: 1154757595}
   - component: {fileID: 1154757594}
+  - component: {fileID: 1154757598}
   m_Layer: 0
   m_Name: Fondo
   m_TagString: Untagged
@@ -5482,6 +5502,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1154757598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1154757593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f0118992ddec2846b0bbe7d8aca38cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  amplitude: 12
+  frequency: 1.5
+  rotationAmplitude: 1.2
 --- !u!1 &1223530236
 GameObject:
   m_ObjectHideFlags: 0

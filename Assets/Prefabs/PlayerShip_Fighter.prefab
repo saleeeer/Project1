@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -5803167263839452437}
   - component: {fileID: -4548499013200262932}
   - component: {fileID: -5844843072821870488}
+  - component: {fileID: 2659156686358781333}
   m_Layer: 0
   m_Name: PlayerShip_Fighter
   m_TagString: Untagged
@@ -129,6 +130,7 @@ MonoBehaviour:
   attackRange: 90
   bulletPrefab: {fileID: -28086653702286906, guid: 9d1485c2d151dfc429c7686bb4933e63, type: 3}
   firePoint: {fileID: 0}
+  customShootSound: {fileID: 0}
   explosionPrefab: {fileID: 630356623249911478, guid: 91e0888fed94995498546e71db88ae99, type: 3}
 --- !u!114 &-5844843072821870488
 MonoBehaviour:
@@ -145,9 +147,25 @@ MonoBehaviour:
   speedMultiplier: 1.35
   attackRateMultiplier: 1.2
   damageMultiplier: 1.15
-  activationChance: 0.259
-  overdriveColor: {r: 1, g: 0.97407734, b: 0, a: 1}
+  activationChance: 0.296
+  overdriveColor: {r: 1, g: 0.9725491, b: 0, a: 1}
   overdriveAlpha: 1
+--- !u!114 &2659156686358781333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4912607222141858788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4142ea2673af8334abd41fa1496853c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  oneShotPrefab: {fileID: 0}
+  persistentPrefab: {fileID: 0}
+  effectAnchor: {fileID: 0}
+  spriteRenderer: {fileID: 4314488078900066055}
 --- !u!1 &7335127511500774236
 GameObject:
   m_ObjectHideFlags: 0

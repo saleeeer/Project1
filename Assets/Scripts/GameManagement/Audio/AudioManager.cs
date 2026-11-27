@@ -1,4 +1,3 @@
-// ==================== AudioManager.cs ====================
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
@@ -19,6 +18,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip buttonClick;
     public AudioClip shipSpawn;
     public AudioClip shipDestroyed;
+    public AudioClip defaultShoot;
     public AudioClip planetCaptured;
     public AudioClip overdriveSound;
     public AudioClip evadeSound;
@@ -29,6 +29,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip victorySound;
     public AudioClip defeatSound;
     public AudioClip eventVideoSound;
+    public AudioClip eventFail;
+    public AudioClip eventSuccess;
 
     [Header("SFX Control")]
     [Range(1, 10)]

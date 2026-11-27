@@ -11,6 +11,7 @@ public class ShipCombat : MonoBehaviour
     [Header("Bullet")]
     public Bullet bulletPrefab;
     public Transform firePoint;
+    public AudioClip customShootSound;
 
     [Header("Death")]
     public GameObject explosionPrefab;
@@ -110,6 +111,15 @@ public class ShipCombat : MonoBehaviour
         );
 
         bullet.Init(target.transform, damage, this);
+
+        if (AudioManager.Instance != null)
+        {
+            AudioClip clipToPlay = customShootSound != null
+                ? customShootSound
+                : AudioManager.Instance.defaultShoot;
+
+            AudioManager.Instance.PlaySFX(clipToPlay);
+        }
     }
 
     float CalculateDamage(ShipCombat target)
@@ -128,7 +138,7 @@ public class ShipCombat : MonoBehaviour
         // Autoestima (multiplicador global)
         damage *= attackerStats.GetGlobalMultiplier();
 
-        // Precisión (probabilidad y multiplicador de daño crítico)
+        // Precision (probabilidad y multiplicador de dano critico)
         if (Random.value < attackerStats.GetCritChance())
         {
             damage *= attackerStats.GetCritDamageMultiplier();

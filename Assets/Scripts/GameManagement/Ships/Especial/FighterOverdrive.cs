@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class FighterOverdrive : ShipAbility
@@ -13,7 +12,7 @@ public class FighterOverdrive : ShipAbility
     public float activationChance = 0.30f;
 
     [Header("Sprite Feedback")]
-    public Color overdriveColor = Color.cyan;
+    public Color overdriveColor = Color.yellow;
 
     [Range(0f, 1f)]
     public float overdriveAlpha = 1f;
@@ -39,34 +38,48 @@ public class FighterOverdrive : ShipAbility
 
         if (inCombat && !wasInCombat)
         {
-            overdriveActive = Random.value < activationChance;
-
-            if (overdriveActive)
+            if (Random.value < activationChance)
             {
-                if (AudioManager.Instance != null)
-                {
-                    AudioManager.Instance.PlaySFX(
-                        AudioManager.Instance.overdriveSound
-                    );
-                }
+                ActivateOverdrive();
             }
         }
-
-        if (!inCombat)
+        else if (!inCombat && overdriveActive)
         {
-            overdriveActive = false;
-        }
-
-        if (inCombat != wasInCombat && feedback != null)
-        {
-            feedback.SetSpriteFeedback(
-                inCombat && overdriveActive,
-                overdriveColor,
-                overdriveAlpha
-            );
+            DeactivateOverdrive();
         }
 
         wasInCombat = inCombat;
+    }
+
+    void ActivateOverdrive()
+    {
+        overdriveActive = true;
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySFX(
+                AudioManager.Instance.overdriveSound
+            );
+        }
+
+        if (feedback != null)
+        {
+            feedback.SetSpriteFeedback(
+                true,
+                overdriveColor,
+                overdriveAlpha <= 0f ? 1f : overdriveAlpha
+            );
+        }
+    }
+
+    void DeactivateOverdrive()
+    {
+        overdriveActive = false;
+
+        if (feedback != null)
+        {
+            feedback.SetSpriteFeedback(false, overdriveColor, 1f);
+        }
     }
 
     public override float GetSpeedMultiplier()

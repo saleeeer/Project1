@@ -19,6 +19,9 @@ public class EventUIManager : MonoBehaviour
     public Transform choicesParent;
     public GameObject choiceButtonPrefab;
 
+    [Header("Feedback")]
+    public EventFeedbackUI eventFeedback;
+
     StoryEventData currentEvent;
     bool choiceResolved = false;
 
@@ -27,6 +30,9 @@ public class EventUIManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
+
+        if (eventFeedback == null)
+            eventFeedback = GetComponent<EventFeedbackUI>();
 
         if (eventPanel != null)
             eventPanel.SetActive(false);
@@ -103,6 +109,9 @@ public class EventUIManager : MonoBehaviour
             baseStats.intelligence += choice.rewardIntelligence;
 
             resultText.text = choice.successMessage;
+
+            if (eventFeedback != null)
+                eventFeedback.PlaySuccessFeedback();
         }
         else
         {
@@ -115,6 +124,9 @@ public class EventUIManager : MonoBehaviour
             baseStats.intelligence -= choice.penaltyIntelligence;
 
             resultText.text = choice.failureMessage;
+
+            if (eventFeedback != null)
+                eventFeedback.PlayFailFeedback();
         }
 
         baseStats.ClampMinimums();
