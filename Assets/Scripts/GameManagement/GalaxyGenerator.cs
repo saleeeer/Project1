@@ -96,7 +96,7 @@ public class GalaxyGenerator : MonoBehaviour
         planetPositions.Add(position);
     }
 
-    // ================= ASIGNACIÓN DE IMPERIOS =================
+    // ================= ASIGNACION DE IMPERIOS =================
 
     void AssignStartingEmpires()
     {
@@ -104,49 +104,166 @@ public class GalaxyGenerator : MonoBehaviour
             return;
 
         int playerEmpire = PlayerPrefs.GetInt("SelectedEmpire", 0);
-        int empireCount = GameManager.Instance.empires.Count;
+        int empireCount = Mathf.Min(GameManager.Instance.empires.Count, allPlanets.Count);
 
-        List<PlanetData> available = new List<PlanetData>(allPlanets);
+        if (empireCount <= 0)
+            return;
 
-        // Priorizar planetas neutrales para el inicio para no regalar buffs desde el segundo 0
-        List<PlanetData> neutralCandidates = available.FindAll(p => p.planetType == PlanetType.NeutralPlanet);
+        // Priorizar planetas neutrales para el inicio si hay suficientes
+        List<PlanetData> neutralCandidates = allPlanets.FindAll(p => p.planetType == PlanetType.NeutralPlanet);
+        List<PlanetData> candidatePool = neutralCandidates.Count >= empireCount
+            ? new List<PlanetData>(neutralCandidates)
+            : new List<PlanetData>(allPlanets);
 
-        PlanetData playerPlanet = neutralCandidates.Count > 0
-            ? GetRandomFromList(neutralCandidates)
-            : GetRandomFromList(available);
+        List<PlanetData> chosenHomes = SelectFarthestPlanets(candidatePool, empireCount);
 
-        available.Remove(playerPlanet);
-        neutralCandidates.Remove(playerPlanet);
-
+        // Asignar el primer planeta encontrado al jugador y el mas lejano a los rivales
+        PlanetData playerPlanet = chosenHomes[0];
         playerPlanet.SetOwner(playerEmpire);
         playerPlanet.units = 15;
+        SpawnStartingFighter(playerPlanet, playerEmpire, true);
 
+        int homeIdx = 1;
         for (int i = 0; i < empireCount; i++)
         {
             if (i == playerEmpire) continue;
-            if (available.Count == 0) break;
+            if (homeIdx >= chosenHomes.Count) break;
 
-            PlanetData enemyPlanet = neutralCandidates.Count > 0
-                ? GetRandomFromList(neutralCandidates)
-                : GetRandomFromList(available);
-
-            available.Remove(enemyPlanet);
-            neutralCandidates.Remove(enemyPlanet);
+            PlanetData enemyPlanet = chosenHomes[homeIdx];
+            homeIdx++;
 
             enemyPlanet.SetOwner(i);
             enemyPlanet.units = 12;
+            SpawnStartingFighter(enemyPlanet, i, false);
         }
 
-        foreach (PlanetData p in available)
+        HashSet<PlanetData> assignedSet = new HashSet<PlanetData>(chosenHomes);
+        foreach (PlanetData p in allPlanets)
         {
+            if (assignedSet.Contains(p))
+                continue;
+
             p.SetOwner(-1);
             p.units = Random.Range(0, 5);
         }
     }
 
-    PlanetData GetRandomFromList(List<PlanetData> list)
+    List<PlanetData> SelectFarthestPlanets(List<PlanetData> pool, int count)
     {
-        return list[Random.Range(0, list.Count)];
+        List<PlanetData> selected = new List<PlanetData>();
+
+        if (pool == null || pool.Count == 0 || count <= 0)
+            return selected;
+
+        if (pool.Count == 1 || count == 1)
+        {
+            selected.Add(pool[Random.Range(0, pool.Count)]);
+            return selected;
+        }
+
+        // 1. Buscar el par de planetas mas lejano entre si en toda la galaxia
+        PlanetData bestA = pool[0];
+        PlanetData bestB = pool[1];
+        float maxPairDist = -1f;
+
+        for (int i = 0; i < pool.Count; i++)
+        {
+            for (int j = i + 1; j < pool.Count; j++)
+            {
+                float dist = Vector2.SqrMagnitude(pool[i].transform.position - pool[j].transform.position);
+                if (dist > maxPairDist)
+                {
+                    maxPairDist = dist;
+                    bestA = pool[i];
+                    bestB = pool[j];
+                }
+            }
+        }
+
+        // Aleatorizar cual de los dos extremos le toca al jugador para variar las partidas
+        if (Random.value < 0.5f)
+        {
+            selected.Add(bestA);
+            selected.Add(bestB);
+        }
+        else
+        {
+            selected.Add(bestB);
+            selected.Add(bestA);
+        }
+
+        // 2. Si hay mas de 2 imperios, elegir siempre el planeta mas alejado del imperio mas cercano
+        while (selected.Count < count && selected.Count < pool.Count)
+        {
+            PlanetData nextFarthest = null;
+            float bestMinDist = -1f;
+
+            foreach (PlanetData candidate in pool)
+            {
+                if (selected.Contains(candidate))
+                    continue;
+
+                float minDistToSelected = float.MaxValue;
+                foreach (PlanetData home in selected)
+                {
+                    float d = Vector2.SqrMagnitude(candidate.transform.position - home.transform.position);
+                    if (d < minDistToSelected)
+                        minDistToSelected = d;
+                }
+
+                if (minDistToSelected > bestMinDist)
+                {
+                    bestMinDist = minDistToSelected;
+                    nextFarthest = candidate;
+                }
+            }
+
+            if (nextFarthest != null)
+                selected.Add(nextFarthest);
+            else
+                break;
+        }
+
+        return selected;
+    }
+
+    void SpawnStartingFighter(PlanetData homePlanet, int empireIndex, bool isPlayer)
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm == null || homePlanet == null)
+            return;
+
+        GameObject prefab = gm.GetShipPrefab(ShipType.Fighter, empireIndex);
+        if (prefab == null)
+            return;
+
+        Vector2 offset = Random.insideUnitCircle.normalized * 2f;
+
+        GameObject ship = Instantiate(
+            prefab,
+            homePlanet.transform.position + (Vector3)offset,
+            Quaternion.identity
+        );
+
+        ShipMovement movement = ship.GetComponent<ShipMovement>();
+        if (movement != null)
+        {
+            movement.currentPlanet = homePlanet;
+            movement.empireIndex = empireIndex;
+            movement.isPlayerControlled = isPlayer;
+        }
+
+        if (!isPlayer && ship.GetComponent<AIShipController>() == null)
+            ship.AddComponent<AIShipController>();
+
+        Color empireColor = gm.GetEmpireColor(empireIndex);
+
+        foreach (SpriteRenderer sr in ship.GetComponentsInChildren<SpriteRenderer>())
+            sr.color = empireColor;
+
+        AbilityFeedback feedback = ship.GetComponent<AbilityFeedback>();
+        if (feedback != null)
+            feedback.SyncOriginalColor(empireColor);
     }
 
     PlanetType GetRandomPlanetType()
@@ -183,7 +300,7 @@ public class GalaxyGenerator : MonoBehaviour
         if (allPlanets.Count < 2)
             return;
 
-        // 1. Árbol de expansión mínima (Prim) para asegurar que no queden islas desconectadas
+        // 1. Arbol de expansion minima (Prim) para asegurar que no queden islas desconectadas
         HashSet<PlanetData> connected = new HashSet<PlanetData>();
         connected.Add(allPlanets[0]);
 
@@ -220,7 +337,7 @@ public class GalaxyGenerator : MonoBehaviour
             }
         }
 
-        // 2. Conexiones adicionales cercanas hasta un máximo de 3 vecinos
+        // 2. Conexiones adicionales cercanas hasta un maximo de 3 vecinos
         int maxConnections = 3;
 
         foreach (PlanetData a in allPlanets)

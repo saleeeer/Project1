@@ -14,6 +14,9 @@ public class TutorialManager : MonoBehaviour
         MoveToNeutral,
         CaptureNeutral,
         ExplainSpecialPlanets,
+        TutorialEventIntro,
+        TutorialEventActive,
+        TutorialEventOutcome,
         OrderAttack,
         Combat,
         Finished
@@ -29,6 +32,10 @@ public class TutorialManager : MonoBehaviour
     public PlanetData playerHome;
     public PlanetData neutralPlanet;
     public PlanetData enemyPlanet;
+
+    [Header("Tutorial Event")]
+    [Tooltip("Evento que se disparara en el tutorial. Si queda vacio, usa el primero de StoryEventManager.")]
+    public StoryEventData tutorialEvent;
 
     [Header("Tutorial Setup")]
     public int startingUnits = 20;
@@ -49,6 +56,7 @@ public class TutorialManager : MonoBehaviour
 
     ShipMovement tutorialEnemyShip;
     bool enemySpawned = false;
+    bool lastEventSucceeded = false;
 
     TutorialStep currentStep;
 
@@ -100,6 +108,15 @@ public class TutorialManager : MonoBehaviour
         }
 
         enemyEmpireIndex = playerEmpireIndex == 0 ? 1 : 0;
+
+        if (StoryEventManager.Instance != null)
+            StoryEventManager.Instance.autoTriggerEvents = false;
+
+        if (EventUIManager.Instance != null)
+        {
+            EventUIManager.Instance.OnEventResolved += HandleTutorialEventResolved;
+            EventUIManager.Instance.OnEventClosed += HandleTutorialEventClosed;
+        }
 
         SetupScenario();
 
@@ -305,6 +322,87 @@ public class TutorialManager : MonoBehaviour
             true,
             "Continuar"
         );
+    }
+
+    void BeginTutorialEventIntroStep()
+    {
+        ShowStep(
+            TutorialStep.TutorialEventIntro,
+            "EVENTOS GALACTICOS\n\n" +
+            "En partida aparecen eventos que te obligan a elegir una opcion.\n" +
+            "Cada opcion pide estadisticas minimas: si cumplis ganas premios; si no, sufris penalizaciones.",
+            true,
+            "Iniciar evento"
+        );
+    }
+
+    void LaunchTutorialEvent()
+    {
+        StoryEventData eventToTrigger = tutorialEvent;
+
+        if (eventToTrigger == null &&
+            StoryEventManager.Instance != null &&
+            StoryEventManager.Instance.possibleEvents != null &&
+            StoryEventManager.Instance.possibleEvents.Length > 0)
+        {
+            eventToTrigger = StoryEventManager.Instance.possibleEvents[0];
+        }
+
+        if (StoryEventManager.Instance == null || eventToTrigger == null)
+        {
+            Debug.LogWarning("TutorialManager: no hay evento configurado; saltando al combate.");
+            BeginEnemyStep();
+            return;
+        }
+
+        currentStep = TutorialStep.TutorialEventActive;
+        lastEventSucceeded = false;
+
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(false);
+
+        if (!StoryEventManager.Instance.TriggerSpecificEvent(eventToTrigger))
+        {
+            if (tutorialPanel != null)
+                tutorialPanel.SetActive(true);
+
+            BeginEnemyStep();
+        }
+    }
+
+    void HandleTutorialEventResolved(bool success)
+    {
+        if (currentStep != TutorialStep.TutorialEventActive)
+            return;
+
+        lastEventSucceeded = success;
+    }
+
+    void HandleTutorialEventClosed()
+    {
+        if (currentStep != TutorialStep.TutorialEventActive)
+            return;
+
+        if (lastEventSucceeded)
+        {
+            ShowStep(
+                TutorialStep.TutorialEventOutcome,
+                "¡EVENTO SUPERADO!\n\n" +
+                "Cumpliste los requisitos y ganaste recompensas para tu imperio.",
+                true,
+                "Continuar"
+            );
+        }
+        else
+        {
+            ShowStep(
+                TutorialStep.TutorialEventOutcome,
+                "¡FALLASTE EL EVENTO!\n\n" +
+                "No alcanzaste las estadisticas minimas y sufriste una penalizacion. Conquista planetas especiales para hacerte mas fuerte.",
+                true,
+                "Continuar"
+            );
+        }
     }
 
     void BeginEnemyStep()
@@ -521,6 +619,14 @@ public class TutorialManager : MonoBehaviour
         }
         else if (currentStep == TutorialStep.ExplainSpecialPlanets)
         {
+            BeginTutorialEventIntroStep();
+        }
+        else if (currentStep == TutorialStep.TutorialEventIntro)
+        {
+            LaunchTutorialEvent();
+        }
+        else if (currentStep == TutorialStep.TutorialEventOutcome)
+        {
             BeginEnemyStep();
         }
         else if (currentStep == TutorialStep.Finished)
@@ -533,5 +639,11 @@ public class TutorialManager : MonoBehaviour
     {
         if (actionButton != null)
             actionButton.onClick.RemoveListener(OnActionButtonPressed);
+
+        if (EventUIManager.Instance != null)
+        {
+            EventUIManager.Instance.OnEventResolved -= HandleTutorialEventResolved;
+            EventUIManager.Instance.OnEventClosed -= HandleTutorialEventClosed;
+        }
     }
 }

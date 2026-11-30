@@ -1,4 +1,3 @@
-// ==================== StoryEventManager.cs ====================
 using UnityEngine;
 using UnityEngine.Video;
 using System.Collections;
@@ -11,6 +10,7 @@ public class StoryEventManager : MonoBehaviour
     public StoryEventData[] possibleEvents;
 
     [Header("Random Timing")]
+    public bool autoTriggerEvents = true;
     public float minEventTime = 20f;
     public float maxEventTime = 40f;
 
@@ -56,7 +56,7 @@ public class StoryEventManager : MonoBehaviour
     void Update()
     {
 #if UNITY_EDITOR
-        if (Input.GetKeyDown(KeyCode.E) && !eventRunning)
+        if (Input.GetKeyDown(KeyCode.E) && !eventRunning && autoTriggerEvents)
         {
             TriggerRandomEvent();
         }
@@ -70,7 +70,7 @@ public class StoryEventManager : MonoBehaviour
             float wait = Random.Range(minEventTime, maxEventTime);
             yield return new WaitForSeconds(wait);
 
-            if (!eventRunning && Time.timeScale > 0f)
+            if (autoTriggerEvents && !eventRunning && Time.timeScale > 0f)
             {
                 TriggerRandomEvent();
             }
@@ -86,6 +86,16 @@ public class StoryEventManager : MonoBehaviour
         pendingEvent = possibleEvents[random];
 
         StartEventIntro();
+    }
+
+    public bool TriggerSpecificEvent(StoryEventData eventData)
+    {
+        if (eventData == null || eventRunning)
+            return false;
+
+        pendingEvent = eventData;
+        StartEventIntro();
+        return true;
     }
 
     void StartEventIntro()

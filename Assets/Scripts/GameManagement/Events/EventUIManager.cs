@@ -1,11 +1,15 @@
 using UnityEngine;
 using TMPro;
 using UnityEngine.UI;
+using System;
 using System.Collections;
 
 public class EventUIManager : MonoBehaviour
 {
     public static EventUIManager Instance;
+
+    public event Action<bool> OnEventResolved;
+    public event Action OnEventClosed;
 
     [Header("Panel")]
     public GameObject eventPanel;
@@ -130,6 +134,7 @@ public class EventUIManager : MonoBehaviour
         }
 
         baseStats.ClampMinimums();
+        OnEventResolved?.Invoke(success);
 
         StartCoroutine(CloseAfterDelay());
     }
@@ -147,6 +152,8 @@ public class EventUIManager : MonoBehaviour
 
         if (StoryEventManager.Instance != null)
             StoryEventManager.Instance.NotifyEventClosed();
+
+        OnEventClosed?.Invoke();
     }
 
     public void HideEvent()
