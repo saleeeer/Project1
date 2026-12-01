@@ -23,9 +23,7 @@ public class EventUIManager : MonoBehaviour
     public Transform choicesParent;
     public GameObject choiceButtonPrefab;
 
-    [Header("Feedback")]
-    public EventFeedbackUI eventFeedback;
-
+    EventFeedbackUI eventFeedback;
     StoryEventData currentEvent;
     bool choiceResolved = false;
 
@@ -34,9 +32,7 @@ public class EventUIManager : MonoBehaviour
     void Awake()
     {
         Instance = this;
-
-        if (eventFeedback == null)
-            eventFeedback = GetComponent<EventFeedbackUI>();
+        eventFeedback = GetComponent<EventFeedbackUI>();
 
         if (eventPanel != null)
             eventPanel.SetActive(false);
