@@ -148,6 +148,8 @@ public class PlanetData : MonoBehaviour
 
     bool isSelected = false;
 
+    public bool CanBeTargeted => isTutorialVisible && interactionEnabled;
+
     [Header("Visuals")]
     public Sprite astraPrimeSprite;
     public Sprite valkurionSprite;

@@ -10,6 +10,7 @@ public class TutorialManager : MonoBehaviour
     {
         Intro,
         SpawnShip,
+        ExplainShipTypes,
         FleetSelection,
         MoveToNeutral,
         CaptureNeutral,
@@ -176,7 +177,7 @@ public class TutorialManager : MonoBehaviour
 
                 if (CountPlayerShips() >= shipsBeforeSpawn + 8)
                 {
-                    BeginFleetSelectionStep();
+                    BeginShipTypesStep();
                 }
 
                 break;
@@ -270,6 +271,19 @@ public class TutorialManager : MonoBehaviour
             "Necesitas construir 8 naves para continuar.\n\n" +
             "Recorda que necesitas unidades disponibles y creditos.",
             false
+        );
+    }
+
+    void BeginShipTypesStep()
+    {
+        ShowStep(
+            TutorialStep.ExplainShipTypes,
+            "TIPOS DE NAVES Y CUANDO USARLAS\n\n" +
+            "• CAZA: Barata, rapida y precisa pero fragil. Ideal para explorar temprano y atacar en numero.\n" +
+            "• BOMBARDERO: Gran poder destructivo y resistencia media. Perfecto para romper defensas pesadas.\n" +
+            "• COMANDO: Nave capital con muchisima vida y habilidades de apoyo. Usala para liderar asaltos grandes.",
+            true,
+            "Continuar"
         );
     }
 
@@ -616,6 +630,10 @@ public class TutorialManager : MonoBehaviour
         if (currentStep == TutorialStep.Intro)
         {
             BeginSpawnStep();
+        }
+        else if (currentStep == TutorialStep.ExplainShipTypes)
+        {
+            BeginFleetSelectionStep();
         }
         else if (currentStep == TutorialStep.ExplainSpecialPlanets)
         {
