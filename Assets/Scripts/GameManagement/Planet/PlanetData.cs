@@ -39,7 +39,7 @@ public class PlanetData : MonoBehaviour
     [Header("Type")]
     public PlanetType planetType;
 
-    [Header("Planet Stats Config (Editable en Prefab)")]
+    [Header("Planet Stats Config")]
     public List<PlanetModifierConfig> planetConfigs = new List<PlanetModifierConfig>()
     {
         new PlanetModifierConfig
@@ -660,6 +660,88 @@ public class PlanetData : MonoBehaviour
         }
     }
 
+    // ================= LECTURA PARA UI / TOOLTIP =================
+
+    public bool IsSpecialPlanet()
+    {
+        return planetType != PlanetType.NeutralPlanet;
+    }
+
+    public string GetDisplayName()
+    {
+        switch (planetType)
+        {
+            case PlanetType.AstraPrime: return "ASTRA PRIME";
+            case PlanetType.Valkurion: return "VALKURION";
+            case PlanetType.Novaeon: return "NOVAEON";
+            case PlanetType.HeliosIX: return "HELIOS IX";
+            case PlanetType.Orionis: return "ORIONIS";
+            case PlanetType.Dominia: return "DOMINIA";
+            default: return "PLANETA NEUTRAL";
+        }
+    }
+
+    public string GetTooltipDescription(bool isOwnedByPlayer)
+    {
+        PlanetModifierConfig cfg = GetActiveConfig();
+        if (cfg == null)
+            return "";
+
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+
+        sb.AppendLine($"Ingresos: +{cfg.baseIncome} creditos");
+
+        float interval = Mathf.Max(1f, cfg.sovereigntyScalingInterval);
+        float maxStacks = Mathf.Max(0f, cfg.maxSovereigntyStacks);
+        float stacks = isOwnedByPlayer ? Mathf.Clamp(ownershipTime / interval, 0f, maxStacks) : 0f;
+
+        float duration = Mathf.Max(1f, cfg.debuffMitigationDuration);
+        float mitigation = isOwnedByPlayer ? Mathf.Clamp(1f - (ownershipTime / duration), cfg.minDebuffEffect, 1f) : 1f;
+
+        AppendStatLine(sb, "Poder", cfg.powerMultiplier, cfg.powerGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
+        AppendStatLine(sb, "Defensa", cfg.defenseMultiplier, cfg.defenseGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
+        AppendStatLine(sb, "Precision", cfg.accuracyMultiplier, cfg.accuracyGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
+        AppendStatLine(sb, "Inteligencia", cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
+        AppendStatLine(sb, "Moral", cfg.moraleMultiplier, cfg.moraleGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
+
+        if (isOwnedByPlayer && stacks > 0.05f)
+        {
+            int percent = Mathf.RoundToInt((stacks / Mathf.Max(0.01f, maxStacks)) * 100f);
+            sb.Append($"Soberania activa: {percent}%");
+        }
+        else if (!isOwnedByPlayer)
+        {
+            sb.Append("Bono crece mientras lo controles");
+        }
+
+        return sb.ToString().TrimEnd();
+    }
+
+    void AppendStatLine(
+        System.Text.StringBuilder sb,
+        string statName,
+        float baseMult,
+        float growthPerInterval,
+        float stacks,
+        float mitigation,
+        bool isOwnedByPlayer)
+    {
+        if (Mathf.Approximately(baseMult, 1f) && Mathf.Approximately(growthPerInterval, 0f))
+            return;
+
+        float delta = CalculateStatDelta(baseMult, growthPerInterval, stacks, mitigation);
+        string sign = delta >= 0f ? "+" : "";
+
+        if (!isOwnedByPlayer && growthPerInterval > 0f)
+        {
+            sb.AppendLine($"{statName}: {sign}{delta:0.0} (crece hasta +{((baseMult - 1f) + growthPerInterval * GetActiveConfig().maxSovereigntyStacks):0.0})");
+        }
+        else
+        {
+            sb.AppendLine($"{statName}: {sign}{delta:0.0}");
+        }
+    }
+
     void HandleMouseInput()
     {
         if (!interactionEnabled || !isTutorialVisible)
@@ -718,5 +800,7 @@ public class PlanetData : MonoBehaviour
 
             origin.SendFleet(this);
         }
+
+
     }
 }
