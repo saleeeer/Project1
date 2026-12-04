@@ -370,4 +370,114 @@ public class GameManager : MonoBehaviour
 
         empireShipCount[ship.empireIndex] = Mathf.Max(0, empireShipCount[ship.empireIndex] - 1);
     }
+
+    // ================= EVENT SCALING & CONSEQUENCES =================
+
+    public int GetEmpirePlanetCount(int empireIndex)
+    {
+        int count = 0;
+
+        foreach (PlanetData planet in GetAllPlanets())
+        {
+            if (planet != null && planet.ownerEmpireIndex == empireIndex)
+                count++;
+        }
+
+        return count;
+    }
+
+    public PlanetData RebelRandomEmpirePlanet(int empireIndex)
+    {
+        List<PlanetData> candidates = new List<PlanetData>();
+        List<PlanetData> specialCandidates = new List<PlanetData>();
+
+        foreach (PlanetData planet in GetAllPlanets())
+        {
+            if (planet == null || planet.ownerEmpireIndex != empireIndex)
+                continue;
+
+            candidates.Add(planet);
+
+            if (planet.IsSpecialPlanet())
+                specialCandidates.Add(planet);
+        }
+
+        // Nunca deja al jugador sin su ultimo planeta
+        if (candidates.Count <= 1)
+            return null;
+
+        // Prioriza rebelar un planeta especial si tiene alguno; si no, cualquiera de los suyos
+        List<PlanetData> pool = specialCandidates.Count > 0 ? specialCandidates : candidates;
+        PlanetData chosen = pool[Random.Range(0, pool.Count)];
+
+        if (selectedOriginPlanet == chosen)
+            selectedOriginPlanet = null;
+
+        if (selectedPlanet == chosen)
+            selectedPlanet = null;
+
+        chosen.SetOwner(-1);
+        return chosen;
+    }
+
+    public int DestroyEmpireShipsPercent(int empireIndex, float percent)
+    {
+        if (percent <= 0f)
+            return 0;
+
+        List<ShipMovement> empireShips = new List<ShipMovement>();
+
+        for (int i = 0; i < allShips.Count; i++)
+        {
+            ShipMovement s = allShips[i];
+            if (s != null && s.empireIndex == empireIndex)
+                empireShips.Add(s);
+        }
+
+        if (empireShips.Count == 0)
+            return 0;
+
+        int toDestroy = Mathf.Max(1, Mathf.RoundToInt(empireShips.Count * Mathf.Clamp01(percent)));
+        toDestroy = Mathf.Min(toDestroy, empireShips.Count);
+
+        int destroyed = 0;
+
+        for (int i = 0; i < toDestroy; i++)
+        {
+            int idx = Random.Range(0, empireShips.Count);
+            ShipMovement targetShip = empireShips[idx];
+            empireShips.RemoveAt(idx);
+
+            if (targetShip == null)
+                continue;
+
+            UnregisterShip(targetShip);
+            Destroy(targetShip.gameObject);
+            destroyed++;
+        }
+
+        if (destroyed > 0 && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.shipDestroyed, true);
+
+        return destroyed;
+    }
+
+    public int ResetEmpireSovereignty(int empireIndex)
+    {
+        int affected = 0;
+
+        foreach (PlanetData planet in GetAllPlanets())
+        {
+            if (planet == null || planet.ownerEmpireIndex != empireIndex)
+                continue;
+
+            if (planet.ownershipTime > 0f)
+            {
+                planet.ownershipTime = 0f;
+                affected++;
+            }
+        }
+
+        return affected;
+    }
 }

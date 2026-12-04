@@ -143,6 +143,9 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
         if (isNewTarget)
         {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.tooltipOpen, true);
+
             if (openRoutine != null)
                 StopCoroutine(openRoutine);
 

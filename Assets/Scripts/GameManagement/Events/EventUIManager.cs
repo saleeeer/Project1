@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine.UI;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 
 public class EventUIManager : MonoBehaviour
 {
@@ -75,6 +76,20 @@ public class EventUIManager : MonoBehaviour
         rect.localPosition += deltaPosition;
     }
 
+    public float GetChoiceRequirementMultiplier(EventChoiceData choice)
+    {
+        if (choice == null || !choice.scaleWithEmpireSize || GameManager.Instance == null)
+            return 1f;
+
+        int player = GameManager.Instance.playerEmpireIndex;
+        int planetCount = GameManager.Instance.GetEmpirePlanetCount(player);
+        int extraPlanets = Mathf.Max(0, planetCount - 1);
+
+        // Crece suave (+8% por planeta extra) y tiene un techo de 1.75x para que siempre sea ganable
+        float growth = Mathf.Min(choice.requirementGrowthPerPlanet, 0.08f);
+        return Mathf.Min(1.75f, 1f + (extraPlanets * growth));
+    }
+
     public void ShowEvent(StoryEventData data)
     {
         currentEvent = data;
@@ -130,8 +145,6 @@ public class EventUIManager : MonoBehaviour
             elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            // Fase 1 (0 -> 0.35): linea vertical fina en el centro
-            // Fase 2 (0.35 -> 1.0): despliegue horizontal del medio hacia afuera
             float multX;
             float multY;
 
@@ -234,21 +247,24 @@ public class EventUIManager : MonoBehaviour
         choiceResolved = true;
         DisableChoiceButtons();
 
-        int player = GameManager.Instance.playerEmpireIndex;
+        GameManager gm = GameManager.Instance;
+        int player = gm.playerEmpireIndex;
 
-        EmpireStats baseStats = GameManager.Instance.GetEmpireBaseStats(player);
-        EmpireStats totalStats = GameManager.Instance.GetEmpireTotalStats(player);
+        EmpireStats baseStats = gm.GetEmpireBaseStats(player);
+        EmpireStats totalStats = gm.GetEmpireTotalStats(player);
+
+        float reqMult = GetChoiceRequirementMultiplier(choice);
 
         bool success =
-            totalStats.power >= choice.requiredPower &&
-            totalStats.defense >= choice.requiredDefense &&
-            totalStats.accuracy >= choice.requiredAccuracy &&
-            totalStats.intelligence >= choice.requiredIntelligence &&
-            totalStats.morale >= choice.requiredMorale;
+            totalStats.power >= choice.requiredPower * reqMult &&
+            totalStats.defense >= choice.requiredDefense * reqMult &&
+            totalStats.accuracy >= choice.requiredAccuracy * reqMult &&
+            totalStats.intelligence >= choice.requiredIntelligence * reqMult &&
+            totalStats.morale >= choice.requiredMorale * reqMult;
 
         if (success)
         {
-            GameManager.Instance.AddCredits(player, choice.rewardCredits);
+            gm.AddCredits(player, choice.rewardCredits);
 
             baseStats.power += choice.rewardPower;
             baseStats.defense += choice.rewardDefense;
@@ -263,15 +279,54 @@ public class EventUIManager : MonoBehaviour
         }
         else
         {
-            GameManager.Instance.RemoveCredits(player, choice.penaltyCredits);
+            List<string> consequences = new List<string>();
 
+            // 1. Perdida de creditos
+            int currentCredits = gm.GetCredits(player);
+            int percentCreditsLoss = Mathf.RoundToInt(currentCredits * Mathf.Clamp01(choice.penaltyCreditsPercent));
+            int totalCreditsLoss = choice.penaltyCredits + percentCreditsLoss;
+
+            if (totalCreditsLoss > 0)
+            {
+                gm.RemoveCredits(player, totalCreditsLoss);
+                consequences.Add($"-{totalCreditsLoss} CR");
+            }
+
+            // 2. Perdida de estadisticas base
             baseStats.power -= choice.penaltyPower;
             baseStats.defense -= choice.penaltyDefense;
             baseStats.accuracy -= choice.penaltyAccuracy;
             baseStats.morale -= choice.penaltyMorale;
             baseStats.intelligence -= choice.penaltyIntelligence;
 
-            resultText.text = choice.failureMessage;
+            // 3. Rebelion de planeta
+            if (choice.loseRandomPlanetOnFail)
+            {
+                PlanetData rebelled = gm.RebelRandomEmpirePlanet(player);
+                if (rebelled != null)
+                    consequences.Add($"-{rebelled.GetDisplayName()}");
+            }
+
+            // 4. Destruccion de naves
+            if (choice.destroyShipsPercentOnFail > 0f)
+            {
+                int lostShips = gm.DestroyEmpireShipsPercent(player, choice.destroyShipsPercentOnFail);
+                if (lostShips > 0)
+                    consequences.Add($"-{lostShips} Naves");
+            }
+
+            // 5. Reinicio de soberania
+            if (choice.resetSovereigntyOnFail)
+            {
+                int resetPlanets = gm.ResetEmpireSovereignty(player);
+                if (resetPlanets > 0)
+                    consequences.Add("-Soberania");
+            }
+
+            if (consequences.Count > 0)
+                resultText.text = $"{choice.failureMessage}\n<size=80%>{string.Join(", ", consequences)}</size>";
+            else
+                resultText.text = choice.failureMessage;
 
             if (eventFeedback != null)
                 eventFeedback.PlayFailFeedback();
@@ -285,7 +340,7 @@ public class EventUIManager : MonoBehaviour
 
     IEnumerator CloseAfterDelay()
     {
-        yield return new WaitForSecondsRealtime(2f);
+        yield return new WaitForSecondsRealtime(2.4f);
         CloseEvent();
     }
 

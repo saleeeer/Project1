@@ -16,6 +16,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("SFX Clips")]
     public AudioClip buttonClick;
+    public AudioClip tooltipOpen;
     public AudioClip shipSpawn;
     public AudioClip shipDestroyed;
     public AudioClip defaultShoot;
@@ -113,6 +114,12 @@ public class AudioManager : MonoBehaviour
         musicSource.clip = clip;
         musicSource.loop = true;
         musicSource.Play();
+    }
+
+    public void StopMusic()
+    {
+        if (musicSource != null && musicSource.isPlaying)
+            musicSource.Stop();
     }
 
     public void PlaySFX(AudioClip clip, bool bypassLimit = false)

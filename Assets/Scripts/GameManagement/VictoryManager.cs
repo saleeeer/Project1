@@ -115,12 +115,12 @@ public class VictoryManager : MonoBehaviour
     {
         gameEnded = true;
 
-        StopGameplayMusic();
-
         if (AudioManager.Instance != null)
         {
+            AudioManager.Instance.StopMusic();
             AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.victorySound
+                AudioManager.Instance.victorySound,
+                true
             );
         }
 
@@ -137,12 +137,12 @@ public class VictoryManager : MonoBehaviour
     {
         gameEnded = true;
 
-        StopGameplayMusic();
-
         if (AudioManager.Instance != null)
         {
+            AudioManager.Instance.StopMusic();
             AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.defeatSound
+                AudioManager.Instance.defeatSound,
+                true
             );
         }
 
@@ -152,19 +152,6 @@ public class VictoryManager : MonoBehaviour
         {
             defeatPanel.SetActive(true);
             StartCoroutine(AnimateDefeatPanel());
-        }
-    }
-
-    void StopGameplayMusic()
-    {
-        if (AudioManager.Instance == null)
-            return;
-
-        AudioSource[] sources = AudioManager.Instance.GetComponentsInChildren<AudioSource>();
-        for (int i = 0; i < sources.Length; i++)
-        {
-            if (sources[i] != null && sources[i].loop && sources[i].isPlaying)
-                sources[i].Stop();
         }
     }
 
@@ -184,7 +171,6 @@ public class VictoryManager : MonoBehaviour
             elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            // Ease-out con leve overshoot triunfal (0.72 -> 1.04 -> 1.0)
             float scaleMult;
             if (t < 0.75f)
             {
@@ -229,7 +215,6 @@ public class VictoryManager : MonoBehaviour
             elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
-            // Descenso pesado + sacudida de fallo de sistema que se va calmando
             float ease = 1f - Mathf.Pow(1f - t, 3f);
             float scaleMult = Mathf.Lerp(1.12f, 1f, ease);
 
@@ -243,7 +228,6 @@ public class VictoryManager : MonoBehaviour
                 rect.anchoredPosition = defeatBasePos + new Vector2(shakeX, shakeY);
             }
 
-            // Parpadeo de perdida de senal en el primer tramo
             if (t < 0.55f)
             {
                 float flicker = Mathf.Sin(t * 80f) > -0.2f ? 0.9f : 0.25f;

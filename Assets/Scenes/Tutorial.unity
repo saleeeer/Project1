@@ -5386,12 +5386,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panelToShake: {fileID: 1005861785}
-  shakeDuration: 0.3
-  shakeMagnitude: 25
-  shakeFrequency: 65
+  shakeDuration: 5.49
+  shakeMagnitude: 2.62
+  shakeFrequency: 24.8
   flashOverlay: {fileID: 830275965}
-  maxFlashAlpha: 0.45
-  flashFadeDuration: 0.5
+  maxFlashAlpha: 0.091
+  flashFadeDuration: 2
   successColor: {r: 0.1, g: 1, b: 0.25, a: 1}
   failColor: {r: 1, g: 0.08, b: 0.08, a: 1}
 --- !u!1 &1371890459

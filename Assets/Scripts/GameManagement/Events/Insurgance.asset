@@ -16,42 +16,54 @@ MonoBehaviour:
   description: Un grupo se puso rebelde en uno de tus planetas.
   choices:
   - choiceText: Aplastarla
-    requiredPower: 3
+    requiredPower: 2.8
     requiredDefense: 0
     requiredAccuracy: 0
     requiredIntelligence: 0
-    requiredMorale: 2
-    rewardCredits: 20
-    rewardPower: 3
-    rewardDefense: 2
-    rewardAccuracy: 1
-    rewardMorale: 1
+    requiredMorale: 0
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.25
+    rewardCredits: 30
+    rewardPower: 1
+    rewardDefense: 1
+    rewardAccuracy: 0.5
+    rewardMorale: 0
     rewardIntelligence: 0
-    penaltyCredits: 20
-    penaltyPower: 0.64
-    penaltyDefense: 0.94
-    penaltyAccuracy: 0.7
-    penaltyMorale: 1.14
+    penaltyCredits: 25
+    penaltyCreditsPercent: 0.1
+    penaltyPower: 1
+    penaltyDefense: 0.5
+    penaltyAccuracy: 0
+    penaltyMorale: 1
     penaltyIntelligence: 0
+    loseRandomPlanetOnFail: 1
+    destroyShipsPercentOnFail: 0.2
+    resetSovereigntyOnFail: 0
     successMessage: La has aplastado.
     failureMessage: Derrotan a tus tropas.
   - choiceText: Negociar
     requiredPower: 0
     requiredDefense: 0
     requiredAccuracy: 0
-    requiredIntelligence: 3
+    requiredIntelligence: 2.6
     requiredMorale: 0
-    rewardCredits: 40
-    rewardPower: 2
-    rewardDefense: 2
-    rewardAccuracy: 2
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 50
+    rewardPower: 0
+    rewardDefense: 0.5
+    rewardAccuracy: 0
     rewardMorale: 1
-    rewardIntelligence: 2.12
-    penaltyCredits: 32
-    penaltyPower: 2
-    penaltyDefense: 1.71
-    penaltyAccuracy: 1
-    penaltyMorale: 2
-    penaltyIntelligence: 1
+    rewardIntelligence: 1
+    penaltyCredits: 40
+    penaltyCreditsPercent: 0.15
+    penaltyPower: 0
+    penaltyDefense: 0.5
+    penaltyAccuracy: 0
+    penaltyMorale: 1
+    penaltyIntelligence: 0.5
+    loseRandomPlanetOnFail: 1
+    destroyShipsPercentOnFail: 0
+    resetSovereigntyOnFail: 0
     successMessage: Funciono, reino la paz
     failureMessage: Su rebelion continua......

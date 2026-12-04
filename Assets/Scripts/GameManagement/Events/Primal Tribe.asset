@@ -16,42 +16,54 @@ MonoBehaviour:
   description: Una tribu antigua fue encontrada en uno de tus planetas.
   choices:
   - choiceText: Robarle
-    requiredPower: 2
+    requiredPower: 2.5
     requiredDefense: 0
-    requiredAccuracy: 2
+    requiredAccuracy: 0
     requiredIntelligence: 0
     requiredMorale: 0
-    rewardCredits: 100
-    rewardPower: 3
-    rewardDefense: 4
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 130
+    rewardPower: 1.2
+    rewardDefense: 0.5
     rewardAccuracy: 1
     rewardMorale: 2
     rewardIntelligence: 0
     penaltyCredits: 0
-    penaltyPower: 3
-    penaltyDefense: 2
-    penaltyAccuracy: 1
-    penaltyMorale: 1
+    penaltyCreditsPercent: 0.15
+    penaltyPower: 1.5
+    penaltyDefense: 0.5
+    penaltyAccuracy: 0
+    penaltyMorale: 0.5
     penaltyIntelligence: 0
+    loseRandomPlanetOnFail: 0
+    destroyShipsPercentOnFail: 0.25
+    resetSovereigntyOnFail: 0
     successMessage: Has robado los recursos
     failureMessage: Tu intento es aplastado, fallaste.
   - choiceText: Trabajar junto a ellos
     requiredPower: 0
     requiredDefense: 0
     requiredAccuracy: 0
-    requiredIntelligence: 2
-    requiredMorale: 3
-    rewardCredits: 20
-    rewardPower: 3
-    rewardDefense: 1
+    requiredIntelligence: 0
+    requiredMorale: 2.2
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 35
+    rewardPower: 0
+    rewardDefense: 0
     rewardAccuracy: 0
-    rewardMorale: 5
-    rewardIntelligence: 4
-    penaltyCredits: 10
-    penaltyPower: 2
-    penaltyDefense: 1
-    penaltyAccuracy: 1
-    penaltyMorale: 3
-    penaltyIntelligence: 2
+    rewardMorale: 1.2
+    rewardIntelligence: 1.2
+    penaltyCredits: 15
+    penaltyCreditsPercent: 0.1
+    penaltyPower: 0
+    penaltyDefense: 0.5
+    penaltyAccuracy: 0
+    penaltyMorale: 1
+    penaltyIntelligence: 0.5
+    loseRandomPlanetOnFail: 0
+    destroyShipsPercentOnFail: 0
+    resetSovereigntyOnFail: 1
     successMessage: Estan contentos de trabajar contigo.
     failureMessage: Te traicionaron.
