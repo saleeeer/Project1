@@ -42,6 +42,9 @@ MonoBehaviour:
     loseRandomPlanetOnFail: 0
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 1
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 11400000, guid: 93e1ef16888859e43828ce9e55747559, type: 2}
+    followUpDelay: 25
     successMessage: El tesoro a aumentado la moral de tu ejercito
     failureMessage: La avaricia a condenado a parte de tu civilizacion
   - choiceText: Destruir
@@ -68,6 +71,9 @@ MonoBehaviour:
     loseRandomPlanetOnFail: 0
     destroyShipsPercentOnFail: 0.25
     resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 25
     successMessage: Destruiste el artefacto
     failureMessage: 'La destruccion de este libero a una entidad maligna que azota
       tu ejercito

@@ -22,6 +22,7 @@ public class StoryEventManager : MonoBehaviour
     bool eventRunning = false;
     bool videoStartedOrFinished = false;
     StoryEventData pendingEvent;
+    PlanetData pendingTargetPlanet;
 
     public bool IsEventRunning => eventRunning;
 
@@ -84,18 +85,40 @@ public class StoryEventManager : MonoBehaviour
 
         int random = Random.Range(0, possibleEvents.Length);
         pendingEvent = possibleEvents[random];
+        pendingTargetPlanet = null;
 
         StartEventIntro();
     }
 
-    public bool TriggerSpecificEvent(StoryEventData eventData)
+    public bool TriggerSpecificEvent(StoryEventData eventData, PlanetData preferredTargetPlanet = null)
     {
         if (eventData == null || eventRunning)
             return false;
 
         pendingEvent = eventData;
+        pendingTargetPlanet = preferredTargetPlanet;
         StartEventIntro();
         return true;
+    }
+
+    public void ScheduleFollowUpEvent(StoryEventData nextEvent, float delay, PlanetData targetPlanet = null)
+    {
+        if (nextEvent == null)
+            return;
+
+        StartCoroutine(FollowUpRoutine(nextEvent, Mathf.Max(1f, delay), targetPlanet));
+    }
+
+    IEnumerator FollowUpRoutine(StoryEventData nextEvent, float delay, PlanetData targetPlanet)
+    {
+        yield return new WaitForSeconds(delay);
+
+        // Si en ese momento hay otro evento abierto o el juego esta pausado, espera libremente
+        while (eventRunning || Time.timeScale <= 0f)
+            yield return null;
+
+        if (!eventRunning)
+            TriggerSpecificEvent(nextEvent, targetPlanet);
     }
 
     void StartEventIntro()
@@ -180,13 +203,14 @@ public class StoryEventManager : MonoBehaviour
             return;
         }
 
-        EventUIManager.Instance.ShowEvent(pendingEvent);
+        EventUIManager.Instance.ShowEvent(pendingEvent, pendingTargetPlanet);
     }
 
     public void NotifyEventClosed()
     {
         eventRunning = false;
         pendingEvent = null;
+        pendingTargetPlanet = null;
     }
 
     void OnDestroy()

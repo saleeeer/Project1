@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 310ffd4cfbe15914fb9a7c0c9d00aca4, type: 3}
+  m_Name: Insurgance_2
+  m_EditorClassIdentifier: 
+  eventTitle: La resistencia vuelve....
+  description: La resistencia se a vuelto a armar en {PLANET}
+  choices:
+  - choiceText: 'Hacer un ejemplo de ellos '
+    requiredPower: 2.5
+    requiredDefense: 0
+    requiredAccuracy: 0
+    requiredIntelligence: 0
+    requiredMorale: 0
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 0
+    rewardPower: 1.2
+    rewardDefense: 0
+    rewardAccuracy: 0
+    rewardMorale: 0.5
+    rewardIntelligence: 0
+    penaltyCredits: 30
+    penaltyCreditsPercent: 0.15
+    penaltyPower: 1.5
+    penaltyDefense: 0.5
+    penaltyAccuracy: 0
+    penaltyMorale: 1.5
+    penaltyIntelligence: 0
+    loseRandomPlanetOnFail: 1
+    destroyShipsPercentOnFail: 0.2
+    resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 0
+    successMessage: Con eso aprenderan
+    failureMessage: has mostrado debilidad
+  - choiceText: Buscar la paz
+    requiredPower: 0
+    requiredDefense: 0
+    requiredAccuracy: 0
+    requiredIntelligence: 2.5
+    requiredMorale: 1.5
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 100
+    rewardPower: 0
+    rewardDefense: 0
+    rewardAccuracy: 0
+    rewardMorale: 1.5
+    rewardIntelligence: 2
+    penaltyCredits: 30
+    penaltyCreditsPercent: 0.15
+    penaltyPower: 0
+    penaltyDefense: 0.5
+    penaltyAccuracy: 0
+    penaltyMorale: 1.5
+    penaltyIntelligence: 1.5
+    loseRandomPlanetOnFail: 1
+    destroyShipsPercentOnFail: 0.2
+    resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 0
+    successMessage: Han detenido su acometida
+    failureMessage: mostraste debilidad

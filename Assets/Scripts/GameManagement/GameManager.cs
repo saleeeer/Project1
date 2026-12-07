@@ -386,6 +386,49 @@ public class GameManager : MonoBehaviour
         return count;
     }
 
+    public PlanetData GetEventTargetPlanet(int empireIndex)
+    {
+        List<PlanetData> allOwned = new List<PlanetData>();
+        List<PlanetData> specialOwned = new List<PlanetData>();
+
+        foreach (PlanetData planet in GetAllPlanets())
+        {
+            if (planet == null || planet.ownerEmpireIndex != empireIndex)
+                continue;
+
+            allOwned.Add(planet);
+
+            if (planet.IsSpecialPlanet())
+                specialOwned.Add(planet);
+        }
+
+        if (allOwned.Count == 0)
+            return null;
+
+        List<PlanetData> pool = specialOwned.Count > 0 ? specialOwned : allOwned;
+        return pool[Random.Range(0, pool.Count)];
+    }
+
+    public PlanetData RebelSpecificEmpirePlanet(int empireIndex, PlanetData targetPlanet)
+    {
+        if (GetEmpirePlanetCount(empireIndex) <= 1)
+            return null;
+
+        if (targetPlanet != null && targetPlanet.ownerEmpireIndex == empireIndex)
+        {
+            if (selectedOriginPlanet == targetPlanet)
+                selectedOriginPlanet = null;
+
+            if (selectedPlanet == targetPlanet)
+                selectedPlanet = null;
+
+            targetPlanet.SetOwner(-1);
+            return targetPlanet;
+        }
+
+        return RebelRandomEmpirePlanet(empireIndex);
+    }
+
     public PlanetData RebelRandomEmpirePlanet(int empireIndex)
     {
         List<PlanetData> candidates = new List<PlanetData>();
@@ -402,11 +445,9 @@ public class GameManager : MonoBehaviour
                 specialCandidates.Add(planet);
         }
 
-        // Nunca deja al jugador sin su ultimo planeta
         if (candidates.Count <= 1)
             return null;
 
-        // Prioriza rebelar un planeta especial si tiene alguno; si no, cualquiera de los suyos
         List<PlanetData> pool = specialCandidates.Count > 0 ? specialCandidates : candidates;
         PlanetData chosen = pool[Random.Range(0, pool.Count)];
 

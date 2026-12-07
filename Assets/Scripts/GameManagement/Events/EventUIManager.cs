@@ -4,6 +4,7 @@ using UnityEngine.UI;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 public class EventUIManager : MonoBehaviour
 {
@@ -20,6 +21,10 @@ public class EventUIManager : MonoBehaviour
     public bool enableFlicker = true;
     public bool enableTextReveal = true;
 
+    [Header("Map Context Highlight")]
+    public bool pulseTargetPlanet = true;
+    public Color targetHighlightColor = new Color(0.22f, 0.74f, 0.97f, 1f);
+
     [Header("Texts")]
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI descriptionText;
@@ -31,14 +36,17 @@ public class EventUIManager : MonoBehaviour
 
     EventFeedbackUI eventFeedback;
     StoryEventData currentEvent;
+    PlanetData currentTargetPlanet;
     bool choiceResolved = false;
 
     RectTransform panelRect;
     CanvasGroup canvasGroup;
     Vector3 baseScale = Vector3.one;
     Coroutine openRoutine;
+    Coroutine planetPulseRoutine;
 
     public bool IsEventOpen => eventPanel != null && eventPanel.activeSelf;
+    public PlanetData CurrentTargetPlanet => currentTargetPlanet;
 
     void Awake()
     {
@@ -85,20 +93,46 @@ public class EventUIManager : MonoBehaviour
         int planetCount = GameManager.Instance.GetEmpirePlanetCount(player);
         int extraPlanets = Mathf.Max(0, planetCount - 1);
 
-        // Crece suave (+8% por planeta extra) y tiene un techo de 1.75x para que siempre sea ganable
         float growth = Mathf.Min(choice.requirementGrowthPerPlanet, 0.08f);
         return Mathf.Min(1.75f, 1f + (extraPlanets * growth));
     }
 
-    public void ShowEvent(StoryEventData data)
+    public string FormatEventText(string rawText)
+    {
+        if (string.IsNullOrEmpty(rawText) || currentTargetPlanet == null)
+            return rawText;
+
+        string coloredName = $"<color=#38BDF8>{currentTargetPlanet.GetDisplayName()}</color>";
+        string formatted = rawText.Replace("{PLANET}", coloredName);
+
+        formatted = Regex.Replace(formatted, @"uno de tus planetas", coloredName, RegexOptions.IgnoreCase);
+        formatted = Regex.Replace(formatted, @"tu planeta", coloredName, RegexOptions.IgnoreCase);
+
+        return formatted;
+    }
+
+    public void ShowEvent(StoryEventData data, PlanetData preferredTargetPlanet = null)
     {
         currentEvent = data;
         choiceResolved = false;
 
+        if (GameManager.Instance != null)
+        {
+            int player = GameManager.Instance.playerEmpireIndex;
+            if (preferredTargetPlanet != null && preferredTargetPlanet.ownerEmpireIndex == player)
+                currentTargetPlanet = preferredTargetPlanet;
+            else
+                currentTargetPlanet = GameManager.Instance.GetEventTargetPlanet(player);
+        }
+        else
+        {
+            currentTargetPlanet = null;
+        }
+
         eventPanel.SetActive(true);
 
-        titleText.text = data.eventTitle;
-        descriptionText.text = data.description;
+        titleText.text = FormatEventText(data.eventTitle);
+        descriptionText.text = FormatEventText(data.description);
         resultText.text = "";
 
         ClearChoices();
@@ -121,6 +155,53 @@ public class EventUIManager : MonoBehaviour
             StopCoroutine(openRoutine);
 
         openRoutine = StartCoroutine(PlayHorizontalVirtualScreenOpen());
+
+        StartTargetPlanetPulse();
+    }
+
+    void StartTargetPlanetPulse()
+    {
+        StopTargetPlanetPulse();
+
+        if (pulseTargetPlanet && currentTargetPlanet != null)
+            planetPulseRoutine = StartCoroutine(PulsePlanetRoutine(currentTargetPlanet));
+    }
+
+    void StopTargetPlanetPulse()
+    {
+        if (planetPulseRoutine != null)
+        {
+            StopCoroutine(planetPulseRoutine);
+            planetPulseRoutine = null;
+        }
+    }
+
+    IEnumerator PulsePlanetRoutine(PlanetData planet)
+    {
+        Transform t = planet.transform;
+        Vector3 originalScale = t.localScale;
+        SpriteRenderer sr = planet.GetComponent<SpriteRenderer>();
+        Color originalColor = sr != null ? sr.color : Color.white;
+
+        float elapsed = 0f;
+        while (IsEventOpen && planet != null)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float wave = (Mathf.Sin(elapsed * 6f) + 1f) * 0.5f;
+
+            t.localScale = originalScale * Mathf.Lerp(1f, 1.22f, wave);
+
+            if (sr != null)
+                sr.color = Color.Lerp(originalColor, targetHighlightColor, wave * 0.75f);
+
+            yield return null;
+        }
+
+        if (t != null)
+            t.localScale = originalScale;
+
+        if (sr != null)
+            sr.color = planet != null && planet.ownerEmpireIndex == -1 ? Color.white : originalColor;
     }
 
     IEnumerator PlayHorizontalVirtualScreenOpen()
@@ -272,10 +353,13 @@ public class EventUIManager : MonoBehaviour
             baseStats.morale += choice.rewardMorale;
             baseStats.intelligence += choice.rewardIntelligence;
 
-            resultText.text = choice.successMessage;
+            resultText.text = FormatEventText(choice.successMessage);
 
             if (eventFeedback != null)
                 eventFeedback.PlaySuccessFeedback();
+
+            if (choice.nextEventOnSuccess != null && StoryEventManager.Instance != null)
+                StoryEventManager.Instance.ScheduleFollowUpEvent(choice.nextEventOnSuccess, choice.followUpDelay, currentTargetPlanet);
         }
         else
         {
@@ -299,10 +383,10 @@ public class EventUIManager : MonoBehaviour
             baseStats.morale -= choice.penaltyMorale;
             baseStats.intelligence -= choice.penaltyIntelligence;
 
-            // 3. Rebelion de planeta
+            // 3. Rebelion del planeta objetivo del evento
             if (choice.loseRandomPlanetOnFail)
             {
-                PlanetData rebelled = gm.RebelRandomEmpirePlanet(player);
+                PlanetData rebelled = gm.RebelSpecificEmpirePlanet(player, currentTargetPlanet);
                 if (rebelled != null)
                     consequences.Add($"-{rebelled.GetDisplayName()}");
             }
@@ -323,13 +407,18 @@ public class EventUIManager : MonoBehaviour
                     consequences.Add("-Soberania");
             }
 
+            string formattedFail = FormatEventText(choice.failureMessage);
+
             if (consequences.Count > 0)
-                resultText.text = $"{choice.failureMessage}\n<size=80%>{string.Join(", ", consequences)}</size>";
+                resultText.text = $"{formattedFail}\n<size=80%>{string.Join(", ", consequences)}</size>";
             else
-                resultText.text = choice.failureMessage;
+                resultText.text = formattedFail;
 
             if (eventFeedback != null)
                 eventFeedback.PlayFailFeedback();
+
+            if (choice.nextEventOnFail != null && StoryEventManager.Instance != null)
+                StoryEventManager.Instance.ScheduleFollowUpEvent(choice.nextEventOnFail, choice.followUpDelay, currentTargetPlanet);
         }
 
         baseStats.ClampMinimums();
@@ -346,6 +435,8 @@ public class EventUIManager : MonoBehaviour
 
     void CloseEvent()
     {
+        StopTargetPlanetPulse();
+
         if (openRoutine != null)
         {
             StopCoroutine(openRoutine);

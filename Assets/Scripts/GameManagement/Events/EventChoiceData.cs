@@ -14,9 +14,8 @@ public class EventChoiceData
 
     [Header("Dynamic Scaling")]
     public bool scaleWithEmpireSize = true;
-
     [Range(0f, 1f)]
-    public float requirementGrowthPerPlanet = 0.2f;
+    public float requirementGrowthPerPlanet = 0.08f;
 
     [Header("Success Rewards")]
     public int rewardCredits = 0;
@@ -29,7 +28,6 @@ public class EventChoiceData
 
     [Header("Failure Stat & Credit Penalties")]
     public int penaltyCredits = 0;
-
     [Range(0f, 1f)]
     public float penaltyCreditsPercent = 0f;
 
@@ -41,10 +39,14 @@ public class EventChoiceData
 
     [Header("Failure Map Consequences (Late Game Danger)")]
     public bool loseRandomPlanetOnFail = false;
-
     [Range(0f, 1f)]
     public float destroyShipsPercentOnFail = 0f;
     public bool resetSovereigntyOnFail = false;
+
+    [Header("Chain / Follow-Up Events")]
+    public StoryEventData nextEventOnSuccess;
+    public StoryEventData nextEventOnFail;
+    public float followUpDelay = 25f;
 
     [TextArea]
     public string successMessage;

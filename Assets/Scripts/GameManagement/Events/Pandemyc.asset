@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 310ffd4cfbe15914fb9a7c0c9d00aca4, type: 3}
+  m_Name: Pandemyc
+  m_EditorClassIdentifier: 
+  eventTitle: Pandemia Planetaria
+  description: el tesoro libero un enfermedad en {PLANET} y sus habitantes se estan
+    infectando
+  choices:
+  - choiceText: Matar a los infectados
+    requiredPower: 1.5
+    requiredDefense: 0
+    requiredAccuracy: 0.5
+    requiredIntelligence: 0
+    requiredMorale: 0
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 0
+    rewardPower: 2
+    rewardDefense: 0
+    rewardAccuracy: 1.5
+    rewardMorale: 0
+    rewardIntelligence: 0
+    penaltyCredits: 0
+    penaltyCreditsPercent: 0
+    penaltyPower: 1.5
+    penaltyDefense: 1
+    penaltyAccuracy: 0.5
+    penaltyMorale: 0
+    penaltyIntelligence: 0
+    loseRandomPlanetOnFail: 1
+    destroyShipsPercentOnFail: 0
+    resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 0
+    successMessage: Has salvado a los habitantes restantes
+    failureMessage: Tu ejercito es destruido por los infectados
+  - choiceText: Buscar una cura
+    requiredPower: 0
+    requiredDefense: 0
+    requiredAccuracy: 0
+    requiredIntelligence: 1.5
+    requiredMorale: 1
+    scaleWithEmpireSize: 1
+    requirementGrowthPerPlanet: 0.2
+    rewardCredits: 100
+    rewardPower: 0
+    rewardDefense: 0
+    rewardAccuracy: 0
+    rewardMorale: 1.5
+    rewardIntelligence: 2.5
+    penaltyCredits: 30
+    penaltyCreditsPercent: 0.1
+    penaltyPower: 0
+    penaltyDefense: 0
+    penaltyAccuracy: 1.5
+    penaltyMorale: 0.5
+    penaltyIntelligence: 0.5
+    loseRandomPlanetOnFail: 1
+    destroyShipsPercentOnFail: 0
+    resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 0
+    successMessage: Encontraste la salvacion
+    failureMessage: Has fallado....

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Insurgance
   m_EditorClassIdentifier: 
   eventTitle: Insurgencia
-  description: Un grupo se puso rebelde en uno de tus planetas.
+  description: Un grupo se puso rebelde en {PLANET}
   choices:
   - choiceText: Aplastarla
     requiredPower: 2.8
@@ -39,6 +39,9 @@ MonoBehaviour:
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0.2
     resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 11400000, guid: 8add810a39a5b72468ccf3ddc8f41f7b, type: 2}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 25
     successMessage: La has aplastado.
     failureMessage: Derrotan a tus tropas.
   - choiceText: Negociar
@@ -65,5 +68,8 @@ MonoBehaviour:
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 25
     successMessage: Funciono, reino la paz
     failureMessage: Su rebelion continua......

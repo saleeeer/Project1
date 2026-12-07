@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Primal Tribe
   m_EditorClassIdentifier: 
   eventTitle: Tribu Desconocida
-  description: Una tribu antigua fue encontrada en uno de tus planetas.
+  description: Una tribu antigua fue encontrada en {PLANET}
   choices:
   - choiceText: Robarle
     requiredPower: 2.5
@@ -30,7 +30,7 @@ MonoBehaviour:
     rewardMorale: 2
     rewardIntelligence: 0
     penaltyCredits: 0
-    penaltyCreditsPercent: 0.15
+    penaltyCreditsPercent: 0
     penaltyPower: 1.5
     penaltyDefense: 0.5
     penaltyAccuracy: 0
@@ -39,6 +39,9 @@ MonoBehaviour:
     loseRandomPlanetOnFail: 0
     destroyShipsPercentOnFail: 0.25
     resetSovereigntyOnFail: 0
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 25
     successMessage: Has robado los recursos
     failureMessage: Tu intento es aplastado, fallaste.
   - choiceText: Trabajar junto a ellos
@@ -65,5 +68,8 @@ MonoBehaviour:
     loseRandomPlanetOnFail: 0
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 1
+    nextEventOnSuccess: {fileID: 0}
+    nextEventOnFail: {fileID: 0}
+    followUpDelay: 25
     successMessage: Estan contentos de trabajar contigo.
     failureMessage: Te traicionaron.
