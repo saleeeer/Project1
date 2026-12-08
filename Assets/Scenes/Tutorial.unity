@@ -361,11 +361,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 817479469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 97, y: -331.7}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 97, y: 63}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &199152679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -757,6 +757,7 @@ MonoBehaviour:
   randomOffset: 2.72
   minPlanetDistance: 10
   connectionDistance: 12
+  maxConnectionsPerPlanet: 4
   allPlanets: []
 --- !u!4 &233988301
 Transform:
@@ -4292,14 +4293,17 @@ MonoBehaviour:
     aiSpawnIntervalMultiplier: 1.5
     aiSendIntervalMultiplier: 1.6
     aiFleetSizeMultiplier: 0.7
+    aiIncomeMultiplier: 0.75
   - difficulty: 1
     aiSpawnIntervalMultiplier: 1
     aiSendIntervalMultiplier: 1
     aiFleetSizeMultiplier: 1
+    aiIncomeMultiplier: 1
   - difficulty: 2
     aiSpawnIntervalMultiplier: 0.6
     aiSendIntervalMultiplier: 0.55
     aiFleetSizeMultiplier: 1.3
+    aiIncomeMultiplier: 1.8
   selectedPlanet: {fileID: 0}
   maxFleetSize: 5
   maxShipsPerEmpire: 60
@@ -4349,10 +4353,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   autoConnectByDistance: 1
   maxAutoConnectDistance: 12
-  drawStarlanes: 1
-  idleLaneColor: {r: 0.45, g: 0.65, b: 0.9, a: 0.14}
-  selectedLaneColor: {r: 0.55, g: 0.9, b: 1, a: 0.48}
-  laneWidth: 0.04
 --- !u!1 &1077524987
 GameObject:
   m_ObjectHideFlags: 0
@@ -6110,11 +6110,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 817479469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 49, y: -331.7}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 47, y: 62}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &1512653471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8960,11 +8960,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 817479469}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 152, y: -332.40002}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 151, y: 63}
   m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &2136745674
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -6,14 +6,17 @@ public class DifficultySettings
 {
     public GameDifficulty difficulty;
 
-    [Tooltip("Multiplica el tiempo entre generación de unidades de la IA (menor = spawnea más rápido).")]
+    [Tooltip("Multiplica el tiempo entre generación de unidades de la IA (menor = spawnea más rápido)")]
     public float aiSpawnIntervalMultiplier = 1f;
 
-    [Tooltip("Multiplica el intervalo entre envíos de flota de la IA (menor = ataca más seguido).")]
+    [Tooltip("Multiplica el intervalo entre envíos de flota de la IA")]
     public float aiSendIntervalMultiplier = 1f;
 
-    [Tooltip("Multiplica el tamaño máximo de flota que envía la IA por oleada.")]
+    [Tooltip("Multiplica el tamaño máximo de flota que envía la IA por oleada")]
     public float aiFleetSizeMultiplier = 1f;
+
+    [Tooltip("Multiplica los créditos que gana la IA por ciclo de ingresos")]
+    public float aiIncomeMultiplier = 1f;
 }
 
 public class GameManager : MonoBehaviour
@@ -35,21 +38,24 @@ public class GameManager : MonoBehaviour
             difficulty = GameDifficulty.Easy,
             aiSpawnIntervalMultiplier = 1.5f,
             aiSendIntervalMultiplier = 1.6f,
-            aiFleetSizeMultiplier = 0.7f
+            aiFleetSizeMultiplier = 0.7f,
+            aiIncomeMultiplier = 0.75f
         },
         new DifficultySettings
         {
             difficulty = GameDifficulty.Normal,
             aiSpawnIntervalMultiplier = 1.0f,
             aiSendIntervalMultiplier = 1.0f,
-            aiFleetSizeMultiplier = 1.0f
+            aiFleetSizeMultiplier = 1.0f,
+            aiIncomeMultiplier = 1.0f
         },
         new DifficultySettings
         {
             difficulty = GameDifficulty.Hard,
             aiSpawnIntervalMultiplier = 0.6f,
             aiSendIntervalMultiplier = 0.55f,
-            aiFleetSizeMultiplier = 1.3f
+            aiFleetSizeMultiplier = 1.3f,
+            aiIncomeMultiplier = 1.8f
         }
     };
 
@@ -134,6 +140,11 @@ public class GameManager : MonoBehaviour
         return Mathf.Max(1, Mathf.RoundToInt(maxFleetSize * mult));
     }
 
+    public float GetAIIncomeMultiplier()
+    {
+        return Mathf.Max(0.1f, GetActiveDifficulty().aiIncomeMultiplier);
+    }
+
     void InitEmpires()
     {
         for (int i = 0; i < empires.Count; i++)
@@ -182,7 +193,11 @@ public class GameManager : MonoBehaviour
                 continue;
 
             EmpireStats stats = GetEmpireTotalStats(empire);
-            int finalIncome = Mathf.Max(1, Mathf.RoundToInt(kvp.Value * stats.GetIncomeMultiplier()));
+            float diffMult = (empire != playerEmpireIndex)
+                ? GetAIIncomeMultiplier()
+                : 1f;
+
+            int finalIncome = Mathf.Max(1, Mathf.RoundToInt(kvp.Value * stats.GetIncomeMultiplier() * diffMult));
             empireCredits[empire] += finalIncome;
         }
     }
