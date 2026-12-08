@@ -288,7 +288,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 99, y: -330.90002}
+  m_AnchoredPosition: {x: 96, y: -330.90002}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &199152679
@@ -311,7 +311,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 15
+  m_text: 30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -2960,6 +2960,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   creditsText: {fileID: 1238694472}
+  gainColor: {r: 0.3, g: 1, b: 0.55, a: 1}
+  spendColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  punchScale: 1.22
+  animDuration: 0.32
+  showFloatingDelta: 1
+  popupOffset: {x: 0, y: -28}
+  popupFloatDistance: 24
 --- !u!114 &817479466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4026,6 +4033,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1052138309}
   - component: {fileID: 1052138308}
+  - component: {fileID: 1052138310}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -4079,7 +4087,7 @@ MonoBehaviour:
     aiFleetSizeMultiplier: 1.3
   selectedPlanet: {fileID: 0}
   maxFleetSize: 5
-  maxShipsPerEmpire: 100
+  maxShipsPerEmpire: 60
   incomeInterval: 5
   selectedShipType: 0
   empire0FighterPrefab: {fileID: 4912607222141858788, guid: 4e24e797b5c8f814bbe9170973baf304, type: 3}
@@ -4090,11 +4098,11 @@ MonoBehaviour:
   empire1CommanderPrefab: {fileID: 8197212717312797383, guid: b9312ce62f0625f46b04e83038522b0d, type: 3}
   shipCosts:
   - shipType: 0
-    cost: 5
-  - shipType: 1
     cost: 15
-  - shipType: 2
+  - shipType: 1
     cost: 30
+  - shipType: 2
+    cost: 60
   selectedOriginPlanet: {fileID: 0}
   allShips: []
 --- !u!4 &1052138309
@@ -4112,6 +4120,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1052138310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1052138307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e603b36eb05addf48aad4c734257e0fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  autoConnectByDistance: 1
+  maxAutoConnectDistance: 12
+  drawStarlanes: 1
+  idleLaneColor: {r: 0.45, g: 0.65, b: 0.9, a: 0.14}
+  selectedLaneColor: {r: 0.55, g: 0.9, b: 1, a: 0.48}
+  laneWidth: 0.04
 --- !u!1 &1077524987
 GameObject:
   m_ObjectHideFlags: 0
@@ -5730,7 +5756,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 48, y: -330.1}
+  m_AnchoredPosition: {x: 40, y: -330.1}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1512653471
@@ -5753,7 +5779,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 5
+  m_text: 15
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -9315,7 +9341,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 30
+  m_text: 60
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}

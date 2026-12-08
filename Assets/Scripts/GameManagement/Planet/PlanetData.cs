@@ -453,11 +453,20 @@ public class PlanetData : MonoBehaviour
             return;
 
         GameManager gm = GameManager.Instance;
-        if (gm == null)
+        if (gm == null || ownerEmpireIndex == -1)
             return;
 
-        if (neighbors == null || !neighbors.Contains(target))
+        List<PlanetData> route = StarlaneNetwork.Instance != null
+            ? StarlaneNetwork.Instance.FindPath(this, target, ownerEmpireIndex)
+            : (neighbors != null && neighbors.Contains(target) ? new List<PlanetData> { target } : null);
+
+        if (route == null || route.Count == 0)
+        {
+            if (ownerEmpireIndex == gm.playerEmpireIndex && AudioManager.Instance != null)
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.buttonClick, true, 0.6f);
+
             return;
+        }
 
         // ================= JUGADOR =================
         if (ownerEmpireIndex == gm.playerEmpireIndex)
@@ -485,18 +494,13 @@ public class PlanetData : MonoBehaviour
                     break;
             }
 
-            if (sent > 0)
-            {
-                Color orderColor = gm.GetEmpireColor(ownerEmpireIndex);
-                GameplayFeedbackEffects.SpawnFleetOrderLine(transform.position, target.transform.position, orderColor);
-
-                if (AudioManager.Instance != null)
-                    AudioManager.Instance.PlaySFX(AudioManager.Instance.buttonClick, true, 1.15f);
-            }
+            if (sent > 0 && AudioManager.Instance != null)
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.buttonClick, true, 1.15f);
 
             return;
         }
 
+        PlanetData immediateTarget = route[0];
         int amount = Mathf.Min(units, gm.GetAIMaxFleetSize());
         int spawned = 0;
 
@@ -505,16 +509,10 @@ public class PlanetData : MonoBehaviour
             if (!gm.CanSpawnShip(ownerEmpireIndex))
                 break;
 
-            if (SpawnShip(target))
+            if (SpawnShip(immediateTarget))
                 spawned++;
             else
                 break;
-        }
-
-        if (spawned > 0)
-        {
-            Color orderColor = gm.GetEmpireColor(ownerEmpireIndex);
-            GameplayFeedbackEffects.SpawnFleetOrderLine(transform.position, target.transform.position, orderColor);
         }
 
         units -= spawned;

@@ -5,7 +5,6 @@ public class GameplayFeedbackEffects : MonoBehaviour
 {
     static GameplayFeedbackEffects instance;
     static Material lineMat;
-    static Sprite solidLineSprite;
 
     static GameplayFeedbackEffects EnsureInstance()
     {
@@ -15,21 +14,6 @@ public class GameplayFeedbackEffects : MonoBehaviour
             instance = go.AddComponent<GameplayFeedbackEffects>();
         }
         return instance;
-    }
-
-    static Sprite GetSolidLineSprite()
-    {
-        if (solidLineSprite == null)
-        {
-            Texture2D tex = Texture2D.whiteTexture;
-            solidLineSprite = Sprite.Create(
-                tex,
-                new Rect(0, 0, tex.width, tex.height),
-                new Vector2(0f, 0.5f),
-                tex.width
-            );
-        }
-        return solidLineSprite;
     }
 
     static Material GetLineMaterial()
@@ -43,61 +27,7 @@ public class GameplayFeedbackEffects : MonoBehaviour
         return lineMat;
     }
 
-    // ================= 1. LINEA RECTA SOLIDA DE ENVIO DE FLOTA =================
-
-    public static void SpawnFleetOrderLine(Vector3 origin, Vector3 target, Color color)
-    {
-        EnsureInstance().StartCoroutine(FleetOrderLineRoutine(origin, target, color));
-    }
-
-    static IEnumerator FleetOrderLineRoutine(Vector3 origin, Vector3 target, Color color)
-    {
-        Vector3 delta = target - origin;
-        float totalDist = delta.magnitude;
-        if (totalDist < 0.5f)
-            yield break;
-
-        Vector3 dir = delta / totalDist;
-        float edgeOffset = Mathf.Min(1.15f, totalDist * 0.25f);
-        Vector3 startEdge = origin + dir * edgeOffset;
-        Vector3 endEdge = target - dir * edgeOffset;
-
-        float lineLength = Vector3.Distance(startEdge, endEdge);
-        if (lineLength <= 0.05f)
-            yield break;
-
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-
-        GameObject lineObj = new GameObject("FleetOrderLine");
-        lineObj.transform.position = startEdge;
-        lineObj.transform.rotation = Quaternion.Euler(0f, 0f, angle);
-
-        SpriteRenderer sr = lineObj.AddComponent<SpriteRenderer>();
-        sr.sprite = GetSolidLineSprite();
-        sr.sortingOrder = 5;
-
-        float duration = 0.45f;
-        float elapsed = 0f;
-        float thickness = 0.055f;
-
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / duration);
-            float ease = 1f - Mathf.Pow(1f - t, 2f);
-
-            lineObj.transform.localScale = new Vector3(lineLength * ease, thickness, 1f);
-
-            float alpha = Mathf.Sin(t * Mathf.PI) * 0.85f;
-            sr.color = new Color(color.r, color.g, color.b, alpha);
-
-            yield return null;
-        }
-
-        Destroy(lineObj);
-    }
-
-    // ================= 2. ONDA EXPANSIVA DE CONQUISTA + REBOTE =================
+    // ================= 1. ONDA EXPANSIVA DE CONQUISTA + REBOTE =================
 
     public static void SpawnPlanetConquestWave(PlanetData planet, Color empireColor)
     {
@@ -168,7 +98,7 @@ public class GameplayFeedbackEffects : MonoBehaviour
         Destroy(ringObj);
     }
 
-    // ================= 3. EXPLOSION RAPIDA AL DESTRUIR NAVE =================
+    // ================= 2. EXPLOSION RAPIDA AL DESTRUIR NAVE =================
 
     public static void SpawnExplosionBurst(Vector3 position, Color color)
     {

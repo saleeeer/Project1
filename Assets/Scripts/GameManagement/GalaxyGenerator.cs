@@ -18,6 +18,7 @@ public class GalaxyGenerator : MonoBehaviour
 
     [Header("Connections")]
     public float connectionDistance = 12f;
+    public int maxConnectionsPerPlanet = 4;
 
     [Header("Planet List (For AI)")]
     public List<PlanetData> allPlanets = new List<PlanetData>();
@@ -78,6 +79,9 @@ public class GalaxyGenerator : MonoBehaviour
         }
 
         ConnectPlanets();
+
+        if (StarlaneNetwork.Instance != null)
+            StarlaneNetwork.Instance.BuildNetwork();
     }
 
     void SpawnPlanet(Vector3 position)
@@ -109,7 +113,6 @@ public class GalaxyGenerator : MonoBehaviour
         if (empireCount <= 0)
             return;
 
-        // Priorizar planetas neutrales para el inicio si hay suficientes
         List<PlanetData> neutralCandidates = allPlanets.FindAll(p => p.planetType == PlanetType.NeutralPlanet);
         List<PlanetData> candidatePool = neutralCandidates.Count >= empireCount
             ? new List<PlanetData>(neutralCandidates)
@@ -117,7 +120,6 @@ public class GalaxyGenerator : MonoBehaviour
 
         List<PlanetData> chosenHomes = SelectFarthestPlanets(candidatePool, empireCount);
 
-        // Asignar el primer planeta encontrado al jugador y el mas lejano a los rivales
         PlanetData playerPlanet = chosenHomes[0];
         playerPlanet.SetOwner(playerEmpire);
         playerPlanet.units = 15;
@@ -161,7 +163,6 @@ public class GalaxyGenerator : MonoBehaviour
             return selected;
         }
 
-        // 1. Buscar el par de planetas mas lejano entre si en toda la galaxia
         PlanetData bestA = pool[0];
         PlanetData bestB = pool[1];
         float maxPairDist = -1f;
@@ -180,7 +181,6 @@ public class GalaxyGenerator : MonoBehaviour
             }
         }
 
-        // Aleatorizar cual de los dos extremos le toca al jugador para variar las partidas
         if (Random.value < 0.5f)
         {
             selected.Add(bestA);
@@ -192,7 +192,6 @@ public class GalaxyGenerator : MonoBehaviour
             selected.Add(bestA);
         }
 
-        // 2. Si hay mas de 2 imperios, elegir siempre el planeta mas alejado del imperio mas cercano
         while (selected.Count < count && selected.Count < pool.Count)
         {
             PlanetData nextFarthest = null;
@@ -291,9 +290,56 @@ public class GalaxyGenerator : MonoBehaviour
         if (allPlanets.Count < 2)
             return;
 
-        // 1. Arbol de expansion minima (Prim) para asegurar que no queden islas desconectadas
+        foreach (PlanetData p in allPlanets)
+            p.neighbors.Clear();
+
+        // 1. Conectar todos los planetas cercanos dentro de connectionDistance (ordenados del mas cercano al mas lejano)
+        for (int i = 0; i < allPlanets.Count; i++)
+        {
+            PlanetData a = allPlanets[i];
+            if (a.neighbors.Count >= maxConnectionsPerPlanet)
+                continue;
+
+            List<PlanetData> candidates = new List<PlanetData>();
+            for (int j = 0; j < allPlanets.Count; j++)
+            {
+                if (i == j) continue;
+                PlanetData b = allPlanets[j];
+                float dist = Vector2.Distance(a.transform.position, b.transform.position);
+                if (dist <= connectionDistance)
+                    candidates.Add(b);
+            }
+
+            candidates.Sort((b, c) =>
+                Vector2.Distance(a.transform.position, b.transform.position)
+                    .CompareTo(Vector2.Distance(a.transform.position, c.transform.position)));
+
+            foreach (PlanetData b in candidates)
+            {
+                if (a.neighbors.Count >= maxConnectionsPerPlanet)
+                    break;
+                if (b.neighbors.Count >= maxConnectionsPerPlanet)
+                    continue;
+
+                AddBidirectionalNeighbor(a, b);
+            }
+        }
+
+        // 2. Arbol de expansion minima (Prim) para garantizar que ningun planeta quede aislado si estaba lejos
         HashSet<PlanetData> connected = new HashSet<PlanetData>();
+        Queue<PlanetData> queue = new Queue<PlanetData>();
         connected.Add(allPlanets[0]);
+        queue.Enqueue(allPlanets[0]);
+
+        while (queue.Count > 0)
+        {
+            PlanetData curr = queue.Dequeue();
+            foreach (PlanetData n in curr.neighbors)
+            {
+                if (n != null && connected.Add(n))
+                    queue.Enqueue(n);
+            }
+        }
 
         while (connected.Count < allPlanets.Count)
         {
@@ -320,40 +366,23 @@ public class GalaxyGenerator : MonoBehaviour
             if (bestA != null && bestB != null)
             {
                 AddBidirectionalNeighbor(bestA, bestB);
+
+                Queue<PlanetData> q = new Queue<PlanetData>();
                 connected.Add(bestB);
+                q.Enqueue(bestB);
+                while (q.Count > 0)
+                {
+                    PlanetData curr = q.Dequeue();
+                    foreach (PlanetData n in curr.neighbors)
+                    {
+                        if (n != null && connected.Add(n))
+                            q.Enqueue(n);
+                    }
+                }
             }
             else
             {
                 break;
-            }
-        }
-
-        // 2. Conexiones adicionales cercanas hasta un maximo de 3 vecinos
-        int maxConnections = 3;
-
-        foreach (PlanetData a in allPlanets)
-        {
-            if (a.neighbors.Count >= maxConnections)
-                continue;
-
-            List<PlanetData> sorted = new List<PlanetData>(allPlanets);
-            sorted.Sort((b, c) =>
-            {
-                float distB = Vector2.Distance(a.transform.position, b.transform.position);
-                float distC = Vector2.Distance(a.transform.position, c.transform.position);
-                return distB.CompareTo(distC);
-            });
-
-            foreach (PlanetData b in sorted)
-            {
-                if (a == b) continue;
-                if (a.neighbors.Count >= maxConnections) break;
-                if (b.neighbors.Count >= maxConnections) continue;
-
-                if (!a.neighbors.Contains(b))
-                {
-                    AddBidirectionalNeighbor(a, b);
-                }
             }
         }
     }

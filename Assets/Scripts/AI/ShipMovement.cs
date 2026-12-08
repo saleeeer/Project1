@@ -54,6 +54,7 @@ public class ShipMovement : MonoBehaviour
         get
         {
             return currentPlanet != null &&
+                   currentPlanet.ownerEmpireIndex == empireIndex &&
                    isOrbiting &&
                    !isCapturing &&
                    path.Count == 0;
@@ -224,17 +225,32 @@ public class ShipMovement : MonoBehaviour
         if (isCapturing)
             return;
 
+        // Bloqueo: no puede irse hasta capturar el planeta en el que esta
+        if (currentPlanet.ownerEmpireIndex != empireIndex)
+            return;
+
         if (newTarget == currentPlanet)
             return;
 
-        if (currentPlanet.neighbors == null || !currentPlanet.neighbors.Contains(newTarget))
+        List<PlanetData> computedPath = null;
+
+        if (StarlaneNetwork.Instance != null)
+        {
+            computedPath = StarlaneNetwork.Instance.FindPath(currentPlanet, newTarget, empireIndex);
+        }
+        else if (currentPlanet.neighbors != null && currentPlanet.neighbors.Contains(newTarget))
+        {
+            computedPath = new List<PlanetData> { newTarget };
+        }
+
+        if (computedPath == null || computedPath.Count == 0)
             return;
 
         targetPlanet = newTarget;
         flightLaneOffset = Random.Range(-1.4f, 1.4f);
 
         path.Clear();
-        path.Add(newTarget);
+        path.AddRange(computedPath);
         currentIndex = 0;
         isOrbiting = false;
     }
@@ -280,9 +296,16 @@ public class ShipMovement : MonoBehaviour
         if (Vector3.Distance(transform.position, planetCenter) <= orbitDistance * 0.9f)
         {
             currentPlanet = targetNode;
+            currentIndex++;
+
+            // Si todavia quedan saltos en la ruta, sigue hacia el siguiente planeta
+            if (currentIndex < path.Count)
+                return;
+
             isOrbiting = true;
             targetPlanet = null;
             path.Clear();
+            currentIndex = 0;
 
             SnapToOrbit(currentPlanet);
 

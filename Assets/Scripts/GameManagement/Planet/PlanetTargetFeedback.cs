@@ -9,10 +9,8 @@ public class PlanetTargetFeedback : MonoBehaviour
     public float distanceFromPlanet = 1.5f;
 
     [Header("Colors")]
-    [Tooltip("Color cuando las naves ya estan viajando hacia este planeta.")]
-    public Color activeTargetColor = Color.white;
-    [Tooltip("Color cuando este planeta es un destino alcanzable desde el planeta seleccionado.")]
-    public Color reachableColor = new Color(0.3f, 0.9f, 1f, 0.85f);
+    public Color activeTargetColor = new Color(1f, 0.92f, 0.35f, 1f);
+    public Color reachableColor = Color.white;
 
     [Header("Animation")]
     public float moveAmount = 0.15f;
@@ -38,6 +36,7 @@ public class PlanetTargetFeedback : MonoBehaviour
         if (GameManager.Instance == null || planet == null)
             return;
 
+        int playerEmpire = GameManager.Instance.playerEmpireIndex;
         bool isShipTarget = false;
 
         foreach (ShipMovement ship in GameManager.Instance.allShips)
@@ -45,7 +44,7 @@ public class PlanetTargetFeedback : MonoBehaviour
             if (ship == null)
                 continue;
 
-            if (ship.empireIndex != GameManager.Instance.playerEmpireIndex)
+            if (ship.empireIndex != playerEmpire)
                 continue;
 
             if (ship.targetPlanet == planet)
@@ -60,12 +59,17 @@ public class PlanetTargetFeedback : MonoBehaviour
 
         if (origin != null &&
             origin != planet &&
-            origin.ownerEmpireIndex == GameManager.Instance.playerEmpireIndex &&
-            planet.CanBeTargeted &&
-            origin.neighbors != null &&
-            origin.neighbors.Contains(planet))
+            origin.ownerEmpireIndex == playerEmpire &&
+            planet.CanBeTargeted)
         {
-            isReachableFromSelected = true;
+            if (StarlaneNetwork.Instance != null)
+            {
+                isReachableFromSelected = StarlaneNetwork.Instance.CanTravelTo(origin, planet, playerEmpire);
+            }
+            else if (origin.neighbors != null && origin.neighbors.Contains(planet))
+            {
+                isReachableFromSelected = true;
+            }
         }
 
         bool shouldShow = isShipTarget || isReachableFromSelected;
