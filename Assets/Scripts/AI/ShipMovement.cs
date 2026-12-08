@@ -17,8 +17,13 @@ public class ShipMovement : MonoBehaviour
     public int empireIndex;
 
     [Header("Orbit")]
-    public float orbitDistance = 2f;
-    public float orbitSpeed = 50f;
+    public float orbitDistance = 2.2f;
+    public float orbitSpeed = 45f;
+    public int maxShipsPerOrbitRing = 8;
+
+    [Header("Fleet Spacing")]
+    [Tooltip("Multiplica el tamaño visual del sprite para definir la distancia minima entre naves.")]
+    public float spacingScale = 1.15f;
 
     [Header("Capture")]
     public float captureTime = 3f;
@@ -32,6 +37,8 @@ public class ShipMovement : MonoBehaviour
 
     public bool isOrbiting = false;
     float orbitAngle;
+    float visualDiameter = 1.2f;
+    float flightLaneOffset;
 
     ShipCombat combat;
     ShipMovement currentTarget;
@@ -61,14 +68,33 @@ public class ShipMovement : MonoBehaviour
             combat = gameObject.AddComponent<ShipCombat>();
 
         ability = GetComponent<ShipAbility>();
+        flightLaneOffset = Random.Range(-1.4f, 1.4f);
     }
 
     void Start()
     {
+        CacheVisualSize();
+
         if (GameManager.Instance != null)
             GameManager.Instance.RegisterShip(this);
 
         StartCoroutine(AssignStartingPlanet());
+    }
+
+    void CacheVisualSize()
+    {
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+        if (sr != null)
+        {
+            float maxBound = Mathf.Max(sr.bounds.size.x, sr.bounds.size.y);
+            if (maxBound > 0.05f)
+                visualDiameter = maxBound;
+        }
+    }
+
+    float GetMinSpacing()
+    {
+        return Mathf.Max(0.8f, visualDiameter * Mathf.Max(0.8f, spacingScale));
     }
 
     IEnumerator AssignStartingPlanet()
@@ -155,6 +181,39 @@ public class ShipMovement : MonoBehaviour
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
+    // ================= SEPARACION FISICA EN VUELO =================
+
+    Vector3 ComputeFlightSeparation()
+    {
+        if (GameManager.Instance == null)
+            return Vector3.zero;
+
+        float minSpacing = GetMinSpacing();
+        Vector2 push = Vector2.zero;
+
+        foreach (ShipMovement other in GameManager.Instance.allShips)
+        {
+            if (other == null || other == this)
+                continue;
+
+            Vector2 diff = (Vector2)transform.position - (Vector2)other.transform.position;
+            float dist = diff.magnitude;
+
+            if (dist < minSpacing)
+            {
+                if (dist < 0.001f)
+                    diff = Random.insideUnitCircle.normalized;
+                else
+                    diff /= dist;
+
+                float overlap = minSpacing - dist;
+                push += diff * overlap;
+            }
+        }
+
+        return (Vector3)push;
+    }
+
     // ================= MOVIMIENTO =================
 
     public void SetTarget(PlanetData newTarget)
@@ -172,6 +231,7 @@ public class ShipMovement : MonoBehaviour
             return;
 
         targetPlanet = newTarget;
+        flightLaneOffset = Random.Range(-1.4f, 1.4f);
 
         path.Clear();
         path.Add(newTarget);
@@ -188,27 +248,36 @@ public class ShipMovement : MonoBehaviour
         if (targetNode == null)
             return;
 
-        Vector3 targetPos = targetNode.transform.position;
-        Vector3 direction = (targetPos - transform.position).normalized;
+        Vector3 planetCenter = targetNode.transform.position;
+        Vector3 toPlanet = planetCenter - transform.position;
+        float distToPlanet = toPlanet.magnitude;
 
-        if (direction != Vector3.zero && currentTarget == null)
-        {
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(0, 0, angle);
-        }
+        Vector3 forwardDir = distToPlanet > 0.001f ? toPlanet / distToPlanet : Vector3.right;
+        Vector3 perpendicular = new Vector3(-forwardDir.y, forwardDir.x, 0f);
+
+        float minSpacing = GetMinSpacing();
+        float laneSpread = flightLaneOffset * minSpacing;
+        float formationFade = Mathf.Clamp01((distToPlanet - orbitDistance) / 2.5f);
+        Vector3 desiredTarget = planetCenter + perpendicular * (laneSpread * formationFade);
+
+        Vector3 moveDir = (desiredTarget - transform.position).normalized;
 
         float currentSpeed = speed * combat.GetExternalSpeedMultiplier();
-
         if (ability != null)
             currentSpeed *= ability.GetSpeedMultiplier();
 
-        transform.position = Vector3.MoveTowards(
-            transform.position,
-            targetPos,
-            currentSpeed * Time.deltaTime
-        );
+        Vector3 separationPush = ComputeFlightSeparation();
+        Vector3 step = (moveDir * currentSpeed + separationPush * 6f) * Time.deltaTime;
 
-        if (Vector3.Distance(transform.position, targetPos) < 0.1f)
+        if (step.sqrMagnitude > 0.00001f && currentTarget == null)
+        {
+            float angle = Mathf.Atan2(step.y, step.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        transform.position += step;
+
+        if (Vector3.Distance(transform.position, planetCenter) <= orbitDistance * 0.9f)
         {
             currentPlanet = targetNode;
             isOrbiting = true;
@@ -224,7 +293,7 @@ public class ShipMovement : MonoBehaviour
         }
     }
 
-    // ================= CAPTURA =================
+    // ================= CAPTURA CON TRANSICION DE AURA =================
 
     bool HasEnemyShipsAtPlanet(PlanetData planet)
     {
@@ -248,38 +317,81 @@ public class ShipMovement : MonoBehaviour
         if (currentPlanet == null)
             yield break;
 
+        PlanetData targetCapturePlanet = currentPlanet;
+        VisualLegibilityAura planetAura = targetCapturePlanet.GetComponent<VisualLegibilityAura>();
+
         isCapturing = true;
         float timer = 0f;
 
         while (timer < captureTime)
         {
-            if (currentPlanet == null || currentPlanet.ownerEmpireIndex == empireIndex)
+            if (targetCapturePlanet == null ||
+                currentPlanet != targetCapturePlanet ||
+                !isOrbiting ||
+                targetCapturePlanet.ownerEmpireIndex == empireIndex)
             {
+                if (planetAura != null)
+                    planetAura.ClearCaptureProgress();
+
                 isCapturing = false;
                 yield break;
             }
 
-            // Si hay naves enemigas defendiendo el planeta, la captura se detiene hasta eliminarlas
-            if (!HasEnemyShipsAtPlanet(currentPlanet))
+            bool contested = HasEnemyShipsAtPlanet(targetCapturePlanet);
+            if (!contested)
             {
                 timer += Time.deltaTime;
             }
 
+            float progress = Mathf.Clamp01(timer / Mathf.Max(0.01f, captureTime));
+            if (planetAura != null)
+                planetAura.SetCaptureProgress(empireIndex, progress, contested);
+
             yield return null;
         }
 
-        if (currentPlanet != null && currentPlanet.ownerEmpireIndex != empireIndex)
+        if (planetAura != null)
+            planetAura.ClearCaptureProgress();
+
+        if (targetCapturePlanet != null && targetCapturePlanet.ownerEmpireIndex != empireIndex)
         {
-            currentPlanet.SetOwner(empireIndex);
+            targetCapturePlanet.SetOwner(empireIndex);
 
             if (AudioManager.Instance != null)
-                AudioManager.Instance.PlaySFX(AudioManager.Instance.planetCaptured);
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.planetCaptured, true, 1f);
         }
 
         isCapturing = false;
     }
 
-    // ================= ORBITA =================
+    // ================= ORBITA EN ANILLOS EQUIDISTANTES =================
+
+    void GetOrbitSlotInfo(PlanetData planet, out int slotIndex, out int totalInPlanet)
+    {
+        slotIndex = 0;
+        totalInPlanet = 1;
+
+        if (GameManager.Instance == null || planet == null)
+            return;
+
+        int index = 0;
+        int total = 0;
+
+        for (int i = 0; i < GameManager.Instance.allShips.Count; i++)
+        {
+            ShipMovement s = GameManager.Instance.allShips[i];
+            if (s == null || !s.isOrbiting || s.currentPlanet != planet)
+                continue;
+
+            if (s == this)
+                index = total;
+
+            total++;
+        }
+
+        slotIndex = index;
+        totalInPlanet = Mathf.Max(1, total);
+    }
 
     void Orbit()
     {
@@ -287,12 +399,31 @@ public class ShipMovement : MonoBehaviour
             return;
 
         float currentOrbitSpeed = orbitSpeed * combat.GetExternalSpeedMultiplier();
+        float minSpacing = GetMinSpacing();
 
-        orbitAngle += currentOrbitSpeed * Time.deltaTime;
+        GetOrbitSlotInfo(currentPlanet, out int slotIndex, out int totalInPlanet);
+
+        int perRing = Mathf.Max(4, maxShipsPerOrbitRing);
+        int ringIndex = slotIndex / perRing;
+        int indexInRing = slotIndex % perRing;
+
+        int shipsInThisRing = Mathf.Min(perRing, totalInPlanet - (ringIndex * perRing));
+        shipsInThisRing = Mathf.Max(1, shipsInThisRing);
+
+        float minRadiusForSpacing = (shipsInThisRing * minSpacing) / (2f * Mathf.PI);
+        float baseRingRadius = Mathf.Max(orbitDistance, minRadiusForSpacing) + (ringIndex * minSpacing * 1.1f);
+
+        float globalSweep = Time.time * currentOrbitSpeed * (ringIndex % 2 == 0 ? 1f : -0.8f);
+        float slotAngleOffset = (360f / shipsInThisRing) * indexInRing;
+        float desiredAngle = globalSweep + slotAngleOffset;
+
+        orbitAngle = Mathf.LerpAngle(orbitAngle, desiredAngle, Time.deltaTime * 6f);
         float rad = orbitAngle * Mathf.Deg2Rad;
 
-        Vector3 offset = new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0) * orbitDistance;
-        transform.position = currentPlanet.transform.position + offset;
+        Vector3 targetOrbitPos = currentPlanet.transform.position +
+                                 new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f) * baseRingRadius;
+
+        transform.position = Vector3.Lerp(transform.position, targetOrbitPos, Time.deltaTime * 10f);
 
         if (currentTarget != null)
         {
@@ -300,7 +431,8 @@ public class ShipMovement : MonoBehaviour
         }
         else
         {
-            Vector3 direction = new Vector3(-Mathf.Sin(rad), Mathf.Cos(rad), 0);
+            float tangentDir = ringIndex % 2 == 0 ? 1f : -1f;
+            Vector3 direction = new Vector3(-Mathf.Sin(rad), Mathf.Cos(rad), 0f) * tangentDir;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0, 0, angle);
         }
@@ -321,7 +453,8 @@ public class ShipMovement : MonoBehaviour
             dir = dir.normalized;
 
         orbitAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        transform.position = planet.transform.position + (Vector3)(dir * orbitDistance);
+        float rad = orbitAngle * Mathf.Deg2Rad;
+        transform.position = planet.transform.position + new Vector3(Mathf.Cos(rad), Mathf.Sin(rad), 0f) * orbitDistance;
     }
 
     // ================= DESTROY =================

@@ -18,13 +18,30 @@ public class CommanderEnergyShield : ShipAbility
     void Start()
     {
         if (feedback != null)
+        {
             feedback.SetPersistent(true);
+            ForceShieldAboveShip();
+        }
 
         if (AudioManager.Instance != null)
         {
             AudioManager.Instance.PlaySFX(
                 AudioManager.Instance.energyShieldSound
             );
+        }
+    }
+
+    void ForceShieldAboveShip()
+    {
+        SpriteRenderer shipRenderer = GetComponentInChildren<SpriteRenderer>();
+        int baseOrder = shipRenderer != null ? shipRenderer.sortingOrder : 0;
+        int layerId = shipRenderer != null ? shipRenderer.sortingLayerID : 0;
+
+        foreach (Renderer r in feedback.GetComponentsInChildren<Renderer>(true))
+        {
+            if (r == shipRenderer) continue;
+            r.sortingLayerID = layerId;
+            r.sortingOrder = baseOrder + 5;
         }
     }
 

@@ -122,7 +122,7 @@ public class AudioManager : MonoBehaviour
             musicSource.Stop();
     }
 
-    public void PlaySFX(AudioClip clip, bool bypassLimit = false)
+    public void PlaySFX(AudioClip clip, bool bypassLimit = false, float pitch = 1f)
     {
         if (clip == null || sfxSource == null)
             return;
@@ -143,6 +143,7 @@ public class AudioManager : MonoBehaviour
         lastPlayedTimes[clip] = Time.unscaledTime;
         activeSFX++;
 
+        sfxSource.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
         sfxSource.PlayOneShot(clip, sfxVolumeMultiplier);
         StartCoroutine(ReleaseSFXSlot(clip.length));
     }

@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 1549182166307577319}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.54, y: 0, z: 0}
+  m_LocalPosition: {x: 2.74, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: -7222383176043160371}
   - component: {fileID: 4374854847454113367}
   - component: {fileID: -9121264542758312376}
+  - component: {fileID: -9033211739546170478}
   m_Layer: 0
   m_Name: EnemyShip_Fighter
   m_TagString: Untagged
@@ -63,7 +64,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.09745431, y: -0.17972487, z: 0}
-  m_LocalScale: {x: 5.03, y: 5.03, z: 5.03}
+  m_LocalScale: {x: 2.4069054, y: 2.4069054, z: 2.4069054}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4357146266728668981}
@@ -110,7 +111,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4f9bbdb830c342a4d9c0ab95b26e8b9e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8b227ee5a61c8df41accef881aa9e4f8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -139,6 +140,8 @@ MonoBehaviour:
   empireIndex: 0
   orbitDistance: 20
   orbitSpeed: 50
+  maxShipsPerOrbitRing: 8
+  spacingScale: 1.15
   captureTime: 6
   currentPlanet: {fileID: 0}
   targetPlanet: {fileID: 0}
@@ -175,6 +178,7 @@ MonoBehaviour:
   attackRange: 90
   bulletPrefab: {fileID: -28086653702286906, guid: 9d1485c2d151dfc429c7686bb4933e63, type: 3}
   firePoint: {fileID: 4357146266728668981}
+  customShootSound: {fileID: 0}
   explosionPrefab: {fileID: 630356623249911478, guid: 91e0888fed94995498546e71db88ae99, type: 3}
 --- !u!114 &4374854847454113367
 MonoBehaviour:
@@ -208,3 +212,23 @@ MonoBehaviour:
   persistentPrefab: {fileID: 0}
   effectAnchor: {fileID: 0}
   spriteRenderer: {fileID: 0}
+--- !u!114 &-9033211739546170478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197212717312797383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b881a01e0b30974e9d47c7fad639063, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entityKind: 0
+  shipGlowScale: 1.65
+  playerShipGlowAlpha: 0.28
+  enemyShipGlowAlpha: 0.24
+  planetGlowScale: 1.55
+  planetGlowAlpha: 0.35
+  planetRingScale: 1.28
+  planetRingAlpha: 0.75

@@ -255,15 +255,6 @@ public class GalaxyGenerator : MonoBehaviour
 
         if (!isPlayer && ship.GetComponent<AIShipController>() == null)
             ship.AddComponent<AIShipController>();
-
-        Color empireColor = gm.GetEmpireColor(empireIndex);
-
-        foreach (SpriteRenderer sr in ship.GetComponentsInChildren<SpriteRenderer>())
-            sr.color = empireColor;
-
-        AbilityFeedback feedback = ship.GetComponent<AbilityFeedback>();
-        if (feedback != null)
-            feedback.SyncOriginalColor(empireColor);
     }
 
     PlanetType GetRandomPlanetType()

@@ -316,6 +316,9 @@ public class PlanetData : MonoBehaviour
             ownerEmpireIndex = index;
             ownershipTime = 0f;
             lastTarget = null;
+
+            if (index != -1 && GameManager.Instance != null)
+                GameplayFeedbackEffects.SpawnPlanetConquestWave(this, GameManager.Instance.GetEmpireColor(index));
         }
 
         UpdateColor();
@@ -481,6 +484,16 @@ public class PlanetData : MonoBehaviour
                 if (sent >= requestedAmount)
                     break;
             }
+
+            if (sent > 0)
+            {
+                Color orderColor = gm.GetEmpireColor(ownerEmpireIndex);
+                GameplayFeedbackEffects.SpawnFleetOrderLine(transform.position, target.transform.position, orderColor);
+
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.buttonClick, true, 1.15f);
+            }
+
             return;
         }
 
@@ -496,6 +509,12 @@ public class PlanetData : MonoBehaviour
                 spawned++;
             else
                 break;
+        }
+
+        if (spawned > 0)
+        {
+            Color orderColor = gm.GetEmpireColor(ownerEmpireIndex);
+            GameplayFeedbackEffects.SpawnFleetOrderLine(transform.position, target.transform.position, orderColor);
         }
 
         units -= spawned;
@@ -545,25 +564,7 @@ public class PlanetData : MonoBehaviour
         if (!isPlayer && ship.GetComponent<AIShipController>() == null)
             ship.AddComponent<AIShipController>();
 
-        ApplyColor(ship);
         return true;
-    }
-
-    // ================= COLOR =================
-
-    void ApplyColor(GameObject ship)
-    {
-        if (GameManager.Instance == null)
-            return;
-
-        Color color = GameManager.Instance.GetEmpireColor(ownerEmpireIndex);
-
-        foreach (SpriteRenderer sr in ship.GetComponentsInChildren<SpriteRenderer>())
-            sr.color = color;
-
-        AbilityFeedback feedback = ship.GetComponent<AbilityFeedback>();
-        if (feedback != null)
-            feedback.SyncOriginalColor(color);
     }
 
     // ================= PLAYER SHIP =================
@@ -614,8 +615,6 @@ public class PlanetData : MonoBehaviour
             movement.empireIndex = ownerEmpireIndex;
             movement.isPlayerControlled = true;
         }
-
-        ApplyColor(ship);
     }
 
     // ================= SPRITE =================
@@ -779,6 +778,10 @@ public class PlanetData : MonoBehaviour
                 return;
 
             GameManager.Instance.selectedOriginPlanet = this;
+
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.buttonClick, true, 0.95f);
+
             return;
         }
 
@@ -800,7 +803,5 @@ public class PlanetData : MonoBehaviour
 
             origin.SendFleet(this);
         }
-
-
     }
 }

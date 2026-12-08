@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 public class ShipCombat : MonoBehaviour
 {
@@ -22,6 +23,9 @@ public class ShipCombat : MonoBehaviour
 
     ShipMovement movement;
     ShipAbility ability;
+    SpriteRenderer shipSprite;
+    Vector3 baseScale;
+    Coroutine flashRoutine;
 
     float empEndTime;
     float empSpeedMultiplier = 1f;
@@ -31,6 +35,8 @@ public class ShipCombat : MonoBehaviour
     {
         movement = GetComponent<ShipMovement>();
         ability = GetComponent<ShipAbility>();
+        shipSprite = GetComponentInChildren<SpriteRenderer>();
+        baseScale = transform.localScale;
 
         maxHealth = baseHealth;
         currentHealth = maxHealth;
@@ -118,7 +124,7 @@ public class ShipCombat : MonoBehaviour
                 ? customShootSound
                 : AudioManager.Instance.defaultShoot;
 
-            AudioManager.Instance.PlaySFX(clipToPlay);
+            AudioManager.Instance.PlaySFX(clipToPlay, false, Random.Range(0.92f, 1.08f));
         }
     }
 
@@ -159,14 +165,45 @@ public class ShipCombat : MonoBehaviour
         SyncMaxHealthWithStats(false);
 
         if (ability != null && ability.TryEvadeDamage(amount))
+        {
+            TriggerFlash(new Color(0.35f, 0.95f, 1f, 0.7f), 1.08f);
             return;
+        }
 
         amount *= GetIncomingDamageMultiplier();
 
         currentHealth -= amount;
+        TriggerFlash(new Color(1f, 0.35f, 0.35f, 1f), 0.88f);
 
         if (currentHealth <= 0f)
             Die();
+    }
+
+    void TriggerFlash(Color flashColor, float scalePunch)
+    {
+        if (!gameObject.activeInHierarchy)
+            return;
+
+        if (flashRoutine != null)
+            StopCoroutine(flashRoutine);
+
+        flashRoutine = StartCoroutine(HitFeedbackRoutine(flashColor, scalePunch));
+    }
+
+    IEnumerator HitFeedbackRoutine(Color flashColor, float scalePunch)
+    {
+        if (shipSprite != null)
+            shipSprite.color = flashColor;
+
+        transform.localScale = baseScale * scalePunch;
+
+        yield return new WaitForSeconds(0.08f);
+
+        if (shipSprite != null)
+            shipSprite.color = Color.white;
+
+        transform.localScale = baseScale;
+        flashRoutine = null;
     }
 
     // ================= ALLY BUFFS =================
@@ -278,10 +315,12 @@ public class ShipCombat : MonoBehaviour
     void Die()
     {
         if (AudioManager.Instance != null)
-            AudioManager.Instance.PlaySFX(AudioManager.Instance.shipDestroyed);
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.shipDestroyed, false, Random.Range(0.85f, 1.15f));
 
         if (explosionPrefab != null)
             Instantiate(explosionPrefab, transform.position, Quaternion.identity);
+
+        GameplayFeedbackEffects.SpawnExplosionBurst(transform.position, new Color(1f, 0.55f, 0.2f, 1f));
 
         Destroy(gameObject);
     }

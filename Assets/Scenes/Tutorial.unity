@@ -2558,7 +2558,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 20808c0845071c7438fa101c216f8815, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 0a3b2de0796b1cb4a80522154ab4161f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2676,7 +2676,7 @@ MonoBehaviour:
   planetEffectsText: {fileID: 952321769}
   ownerStatusText: {fileID: 691725731}
   followCursor: 1
-  cursorOffset: {x: 35, y: 35}
+  cursorOffset: {x: 1, y: 1}
   openDuration: 0.18
   enableFlicker: 1
   enableTextReveal: 1
@@ -3705,14 +3705,14 @@ RectTransform:
   m_GameObject: {fileID: 981329564}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.789895, y: 1.6803012, z: 1.2563}
+  m_LocalScale: {x: 4.789895, y: 1.1341865, z: 1.2563}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2095917649}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 24}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &981329566
@@ -5353,6 +5353,8 @@ MonoBehaviour:
   openDuration: 0.25
   enableFlicker: 1
   enableTextReveal: 1
+  pulseTargetPlanet: 1
+  targetHighlightColor: {r: 0.22, g: 0.74, b: 0.97, a: 1}
   titleText: {fileID: 1751969915}
   descriptionText: {fileID: 1051105222}
   resultText: {fileID: 2120305073}
