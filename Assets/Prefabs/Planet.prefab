@@ -204,7 +204,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.545, y: -0.545, z: 0}
-  m_LocalScale: {x: 7.2173867, y: 7.2173867, z: 7.2173867}
+  m_LocalScale: {x: 9.823211, y: 9.823211, z: 9.823211}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8218681973499148830}
@@ -294,9 +294,9 @@ CircleCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.0030710974, y: -0.07305518}
+  m_Offset: {x: 0.0030709538, y: -0.14351816}
   serializedVersion: 2
-  m_Radius: 1.3744714
+  m_Radius: 2.0891678
 --- !u!114 &3311151885715015514
 MonoBehaviour:
   m_ObjectHideFlags: 0

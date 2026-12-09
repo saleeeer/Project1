@@ -62,7 +62,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.9254966, y: 1.972824, z: 0}
-  m_LocalScale: {x: 2.4069054, y: 2.4069054, z: 2.4069054}
+  m_LocalScale: {x: 3.6832874, y: 3.6832874, z: 3.6832874}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1785943870731493944}
@@ -136,7 +136,7 @@ MonoBehaviour:
   speed: 100
   isPlayerControlled: 1
   empireIndex: 0
-  orbitDistance: 20
+  orbitDistance: 30
   orbitSpeed: 50
   maxShipsPerOrbitRing: 8
   spacingScale: 1.15
@@ -180,6 +180,7 @@ MonoBehaviour:
   activationChance: 0.25
   attackRateMultiplier: 0.8
   duration: 2
+  abilityActiveColor: {r: 1, g: 0.45, b: 0.15, a: 1}
 --- !u!114 &4284817729672330868
 MonoBehaviour:
   m_ObjectHideFlags: 0
