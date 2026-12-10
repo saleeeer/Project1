@@ -6,7 +6,24 @@ public class CreditsUI : MonoBehaviour
 {
     public TextMeshProUGUI creditsText;
 
-    [Header("Feedback Settings")]
+    [Header("Income Per Tick Text")]
+    public TextMeshProUGUI incomeRateText;
+    public string incomeSuffix = "/ciclo";
+    public Color positiveIncomeColor = new Color(0.45f, 0.95f, 0.85f, 1f);
+    public Color zeroIncomeColor = new Color(0.65f, 0.7f, 0.75f, 1f);
+    public Color negativeIncomeColor = new Color(1f, 0.45f, 0.45f, 1f);
+
+    [Header("Income Rate Animations")]
+    public float rateFlipDuration = 0.36f;
+    public float rateSlideOffset = 8f;
+    public bool enableIdleHeartbeat = true;
+    public float heartbeatSpeed = 2.4f;
+
+    [Header("Sound Feedback")]
+    public bool playSoundOnCreditChange = true;
+    public bool playSoundOnIncomeRateChange = true;
+
+    [Header("Feedback Settings (Total Credits)")]
     public Color gainColor = new Color(0.3f, 1f, 0.55f, 1f);
     public Color spendColor = new Color(1f, 0.35f, 0.35f, 1f);
     public float punchScale = 1.22f;
@@ -20,10 +37,17 @@ public class CreditsUI : MonoBehaviour
     int playerEmpire;
     float timer;
     int lastCredits = int.MinValue;
+    int lastIncomePerTick = int.MinValue;
 
     Color baseColor = Color.white;
     Vector3 baseScale = Vector3.one;
+
+    Vector3 baseIncomeScale = Vector3.one;
+    Vector2 baseIncomeAnchoredPos = Vector2.zero;
+    Color currentIncomeTargetColor = Color.white;
+
     Coroutine feedbackRoutine;
+    Coroutine incomeChangeRoutine;
 
     void Awake()
     {
@@ -31,6 +55,13 @@ public class CreditsUI : MonoBehaviour
         {
             baseColor = creditsText.color;
             baseScale = creditsText.transform.localScale;
+        }
+
+        if (incomeRateText != null)
+        {
+            baseIncomeScale = incomeRateText.transform.localScale;
+            baseIncomeAnchoredPos = incomeRateText.rectTransform.anchoredPosition;
+            currentIncomeTargetColor = incomeRateText.color;
         }
     }
 
@@ -45,6 +76,8 @@ public class CreditsUI : MonoBehaviour
     void Update()
     {
         if (GameManager.Instance == null) return;
+
+        UpdateIncomeIdleAnimation();
 
         timer += Time.deltaTime;
 
@@ -68,6 +101,114 @@ public class CreditsUI : MonoBehaviour
         }
 
         lastCredits = credits;
+
+        RefreshIncomeRate(isInitial);
+    }
+
+    void RefreshIncomeRate(bool isInitial)
+    {
+        if (incomeRateText == null || GameManager.Instance == null)
+            return;
+
+        int incomePerTick = GameManager.Instance.GetEmpireIncomePerCycle(playerEmpire);
+
+        string formatted = incomePerTick > 0
+            ? $"+{incomePerTick}{incomeSuffix}"
+            : $"{incomePerTick}{incomeSuffix}";
+
+        incomeRateText.text = formatted;
+
+        if (incomePerTick > 0)
+            currentIncomeTargetColor = positiveIncomeColor;
+        else if (incomePerTick < 0)
+            currentIncomeTargetColor = negativeIncomeColor;
+        else
+            currentIncomeTargetColor = zeroIncomeColor;
+
+        if (isInitial || lastIncomePerTick == int.MinValue)
+        {
+            incomeRateText.color = currentIncomeTargetColor;
+        }
+        else if (incomePerTick != lastIncomePerTick && gameObject.activeInHierarchy)
+        {
+            bool increased = incomePerTick > lastIncomePerTick;
+
+            if (playSoundOnIncomeRateChange && AudioManager.Instance != null)
+            {
+                AudioClip clip = AudioManager.Instance.tooltipOpen != null
+                    ? AudioManager.Instance.tooltipOpen
+                    : AudioManager.Instance.buttonClick;
+
+                AudioManager.Instance.PlaySFX(clip, true, increased ? 1.28f : 0.78f);
+            }
+
+            if (incomeChangeRoutine != null)
+                StopCoroutine(incomeChangeRoutine);
+
+            incomeChangeRoutine = StartCoroutine(AnimateIncomeRateChange(increased));
+        }
+
+        lastIncomePerTick = incomePerTick;
+    }
+
+    void UpdateIncomeIdleAnimation()
+    {
+        if (!enableIdleHeartbeat || incomeRateText == null || incomeChangeRoutine != null)
+            return;
+
+        if (lastIncomePerTick <= 0)
+        {
+            incomeRateText.color = currentIncomeTargetColor;
+            incomeRateText.rectTransform.anchoredPosition = baseIncomeAnchoredPos;
+            return;
+        }
+
+        float wave = (Mathf.Sin(Time.unscaledTime * heartbeatSpeed) + 1f) * 0.5f;
+
+        Color pulseColor = currentIncomeTargetColor;
+        pulseColor.a = Mathf.Lerp(0.68f, 1f, wave);
+        incomeRateText.color = pulseColor;
+
+        incomeRateText.rectTransform.anchoredPosition =
+            baseIncomeAnchoredPos + new Vector2(0f, Mathf.Lerp(0f, 2.5f, wave));
+    }
+
+    IEnumerator AnimateIncomeRateChange(bool increased)
+    {
+        float duration = Mathf.Max(0.1f, rateFlipDuration);
+        float elapsed = 0f;
+        float slideDir = increased ? -1f : 1f;
+        Color flashHighlight = increased ? Color.white : negativeIncomeColor;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            float flipWave = Mathf.Abs(Mathf.Cos(t * Mathf.PI));
+            float scaleY = Mathf.Lerp(0.1f, 1f, flipWave);
+            float scaleX = 1f + (Mathf.Sin(t * Mathf.PI) * 0.14f);
+
+            incomeRateText.transform.localScale = new Vector3(
+                baseIncomeScale.x * scaleX,
+                baseIncomeScale.y * scaleY,
+                baseIncomeScale.z
+            );
+
+            float slideProgress = 1f - Mathf.Pow(1f - t, 3f);
+            float offsetY = Mathf.Lerp(rateSlideOffset * slideDir, 0f, slideProgress);
+            incomeRateText.rectTransform.anchoredPosition = baseIncomeAnchoredPos + new Vector2(0f, offsetY);
+
+            float colorCurve = Mathf.Sin(t * Mathf.PI);
+            incomeRateText.color = Color.Lerp(currentIncomeTargetColor, flashHighlight, colorCurve * 0.75f);
+
+            yield return null;
+        }
+
+        incomeRateText.transform.localScale = baseIncomeScale;
+        incomeRateText.rectTransform.anchoredPosition = baseIncomeAnchoredPos;
+        incomeRateText.color = currentIncomeTargetColor;
+        incomeChangeRoutine = null;
     }
 
     void TriggerFeedback(int delta)
@@ -76,6 +217,15 @@ public class CreditsUI : MonoBehaviour
 
         bool isGain = delta > 0;
         Color flashColor = isGain ? gainColor : spendColor;
+
+        if (playSoundOnCreditChange && AudioManager.Instance != null)
+        {
+            AudioClip clip = AudioManager.Instance.tooltipOpen != null
+                ? AudioManager.Instance.tooltipOpen
+                : AudioManager.Instance.buttonClick;
+
+            AudioManager.Instance.PlaySFX(clip, false, isGain ? 1.12f : 0.85f);
+        }
 
         if (feedbackRoutine != null)
             StopCoroutine(feedbackRoutine);

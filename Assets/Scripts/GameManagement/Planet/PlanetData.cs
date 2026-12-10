@@ -178,6 +178,12 @@ public class PlanetData : MonoBehaviour
         StartCoroutine(ProductionRoutine());
     }
 
+    public void RefreshPlanetType()
+    {
+        AssignPlanetTypeData();
+        ApplyPlanetSprite();
+    }
+
     void Update()
     {
         if (ownerEmpireIndex != -1)
@@ -659,6 +665,26 @@ public class PlanetData : MonoBehaviour
 
     // ================= LECTURA PARA UI / TOOLTIP =================
 
+    // ================= LECTURA PARA UI / TOOLTIP =================
+
+    public struct StatTooltipEntry
+    {
+        public bool active;
+        public string formattedValue;
+        public Color valueColor;
+    }
+
+    public struct PlanetTooltipData
+    {
+        public string creditsText;
+        public StatTooltipEntry power;
+        public StatTooltipEntry defense;
+        public StatTooltipEntry accuracy;
+        public StatTooltipEntry intelligence;
+        public StatTooltipEntry morale;
+        public string footerText;
+    }
+
     public bool IsSpecialPlanet()
     {
         return planetType != PlanetType.NeutralPlanet;
@@ -678,15 +704,14 @@ public class PlanetData : MonoBehaviour
         }
     }
 
-    public string GetTooltipDescription(bool isOwnedByPlayer)
+    public PlanetTooltipData GetTooltipData(bool isOwnedByPlayer)
     {
+        PlanetTooltipData data = new PlanetTooltipData();
         PlanetModifierConfig cfg = GetActiveConfig();
         if (cfg == null)
-            return "";
+            return data;
 
-        System.Text.StringBuilder sb = new System.Text.StringBuilder();
-
-        sb.AppendLine($"Ingresos: +{cfg.baseIncome} creditos");
+        data.creditsText = $"Ingresos: +{cfg.baseIncome} créditos";
 
         float interval = Mathf.Max(1f, cfg.sovereigntyScalingInterval);
         float maxStacks = Mathf.Max(0f, cfg.maxSovereigntyStacks);
@@ -695,48 +720,61 @@ public class PlanetData : MonoBehaviour
         float duration = Mathf.Max(1f, cfg.debuffMitigationDuration);
         float mitigation = isOwnedByPlayer ? Mathf.Clamp(1f - (ownershipTime / duration), cfg.minDebuffEffect, 1f) : 1f;
 
-        AppendStatLine(sb, "Poder", cfg.powerMultiplier, cfg.powerGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
-        AppendStatLine(sb, "Defensa", cfg.defenseMultiplier, cfg.defenseGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
-        AppendStatLine(sb, "Precision", cfg.accuracyMultiplier, cfg.accuracyGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
-        AppendStatLine(sb, "Inteligencia", cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
-        AppendStatLine(sb, "Moral", cfg.moraleMultiplier, cfg.moraleGrowthPerInterval, stacks, mitigation, isOwnedByPlayer);
+        data.power = BuildStatEntry(cfg.powerMultiplier, cfg.powerGrowthPerInterval, stacks, mitigation, isOwnedByPlayer, cfg.maxSovereigntyStacks);
+        data.defense = BuildStatEntry(cfg.defenseMultiplier, cfg.defenseGrowthPerInterval, stacks, mitigation, isOwnedByPlayer, cfg.maxSovereigntyStacks);
+        data.accuracy = BuildStatEntry(cfg.accuracyMultiplier, cfg.accuracyGrowthPerInterval, stacks, mitigation, isOwnedByPlayer, cfg.maxSovereigntyStacks);
+        data.intelligence = BuildStatEntry(cfg.intelligenceMultiplier, cfg.intelligenceGrowthPerInterval, stacks, mitigation, isOwnedByPlayer, cfg.maxSovereigntyStacks);
+        data.morale = BuildStatEntry(cfg.moraleMultiplier, cfg.moraleGrowthPerInterval, stacks, mitigation, isOwnedByPlayer, cfg.maxSovereigntyStacks);
 
         if (isOwnedByPlayer && stacks > 0.05f)
         {
             int percent = Mathf.RoundToInt((stacks / Mathf.Max(0.01f, maxStacks)) * 100f);
-            sb.Append($"Soberania activa: {percent}%");
+            data.footerText = $"Soberanía activa: {percent}%";
         }
         else if (!isOwnedByPlayer)
         {
-            sb.Append("Bono crece mientras lo controles");
+            data.footerText = "Bono crece mientras lo controles";
+        }
+        else
+        {
+            data.footerText = "";
         }
 
-        return sb.ToString().TrimEnd();
+        return data;
     }
 
-    void AppendStatLine(
-        System.Text.StringBuilder sb,
-        string statName,
+    StatTooltipEntry BuildStatEntry(
         float baseMult,
         float growthPerInterval,
         float stacks,
         float mitigation,
-        bool isOwnedByPlayer)
+        bool isOwnedByPlayer,
+        float maxSovereigntyStacks)
     {
-        if (Mathf.Approximately(baseMult, 1f) && Mathf.Approximately(growthPerInterval, 0f))
-            return;
+        StatTooltipEntry entry = new StatTooltipEntry();
 
+        if (Mathf.Approximately(baseMult, 1f) && Mathf.Approximately(growthPerInterval, 0f))
+        {
+            entry.active = false;
+            return entry;
+        }
+
+        entry.active = true;
         float delta = CalculateStatDelta(baseMult, growthPerInterval, stacks, mitigation);
         string sign = delta >= 0f ? "+" : "";
+        entry.valueColor = delta >= 0f ? new Color(0.35f, 1f, 0.55f) : new Color(1f, 0.42f, 0.42f);
 
         if (!isOwnedByPlayer && growthPerInterval > 0f)
         {
-            sb.AppendLine($"{statName}: {sign}{delta:0.0} (crece hasta +{((baseMult - 1f) + growthPerInterval * GetActiveConfig().maxSovereigntyStacks):0.0})");
+            float maxDelta = (baseMult - 1f) + growthPerInterval * maxSovereigntyStacks;
+            entry.formattedValue = $"= {sign}{delta:0.0} (máx +{maxDelta:0.0})";
         }
         else
         {
-            sb.AppendLine($"{statName}: {sign}{delta:0.0}");
+            entry.formattedValue = $"= {sign}{delta:0.0}";
         }
+
+        return entry;
     }
 
     void HandleMouseInput()

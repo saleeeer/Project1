@@ -4,11 +4,36 @@ using System.Collections;
 
 public class SpecialPlanetTooltipUI : MonoBehaviour
 {
+    [System.Serializable]
+    public class StatRowUI
+    {
+        public GameObject rowObject;
+        public TextMeshProUGUI valueText;
+    }
+
     [Header("Panel UI")]
     public GameObject tooltipPanel;
     public TextMeshProUGUI planetNameText;
-    public TextMeshProUGUI planetEffectsText;
     public TextMeshProUGUI ownerStatusText;
+    public TextMeshProUGUI creditsText;
+    public TextMeshProUGUI footerText;
+
+    [Header("Stat Rows (Ya armadas en el Editor)")]
+    public StatRowUI powerRow;
+    public StatRowUI defenseRow;
+    public StatRowUI accuracyRow;
+    public StatRowUI intelligenceRow;
+    public StatRowUI moraleRow;
+
+    [Header("Vertical Spacing")]
+    public float leftPadding = 24f;
+    public float topPadding = 24f;
+    public float titleSpacing = 45f;
+    public float statusSpacing = 38f;
+    public float creditsSpacing = 45f;
+    public float rowHeight = 46f;
+    public float footerTopSpacing = 14f;
+    public float bottomPadding = 28f;
 
     [Header("Position & Offset")]
     public bool followCursor = true;
@@ -29,6 +54,12 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
     void Awake()
     {
+        NormalizeRowChildren(powerRow);
+        NormalizeRowChildren(defenseRow);
+        NormalizeRowChildren(accuracyRow);
+        NormalizeRowChildren(intelligenceRow);
+        NormalizeRowChildren(moraleRow);
+
         if (tooltipPanel != null)
         {
             panelRect = tooltipPanel.GetComponent<RectTransform>();
@@ -48,6 +79,28 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
             canvasGroup.interactable = false;
 
             tooltipPanel.SetActive(false);
+        }
+    }
+
+    void NormalizeRowChildren(StatRowUI row)
+    {
+        if (row == null || row.rowObject == null)
+            return;
+
+        RectTransform rowRect = row.rowObject.GetComponent<RectTransform>();
+        if (rowRect == null)
+            return;
+
+        for (int i = 0; i < rowRect.childCount; i++)
+        {
+            RectTransform child = rowRect.GetChild(i) as RectTransform;
+            if (child == null)
+                continue;
+
+            child.anchorMin = new Vector2(0f, 1f);
+            child.anchorMax = new Vector2(0f, 1f);
+            child.pivot = new Vector2(0f, 1f);
+            child.anchoredPosition = new Vector2(child.anchoredPosition.x, 0f);
         }
     }
 
@@ -116,8 +169,14 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         int playerIndex = GameManager.Instance.playerEmpireIndex;
         bool isOwnedByPlayer = planet.ownerEmpireIndex == playerIndex;
 
+        float currentY = -Mathf.Abs(topPadding);
+
         if (planetNameText != null)
+        {
             planetNameText.text = planet.GetDisplayName();
+            SetTopLeftPosition(planetNameText.rectTransform, leftPadding, currentY);
+            currentY -= titleSpacing;
+        }
 
         if (ownerStatusText != null)
         {
@@ -136,10 +195,44 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
                 ownerStatusText.text = "CONTROLADO POR RIVAL";
                 ownerStatusText.color = new Color(1f, 0.45f, 0.45f);
             }
+
+            SetTopLeftPosition(ownerStatusText.rectTransform, leftPadding, currentY);
+            currentY -= statusSpacing;
         }
 
-        if (planetEffectsText != null)
-            planetEffectsText.text = planet.GetTooltipDescription(isOwnedByPlayer);
+        PlanetData.PlanetTooltipData data = planet.GetTooltipData(isOwnedByPlayer);
+
+        if (creditsText != null)
+        {
+            creditsText.text = data.creditsText;
+            SetTopLeftPosition(creditsText.rectTransform, leftPadding, currentY);
+            currentY -= creditsSpacing;
+        }
+
+        currentY = PlaceStatRow(powerRow, data.power, currentY);
+        currentY = PlaceStatRow(defenseRow, data.defense, currentY);
+        currentY = PlaceStatRow(accuracyRow, data.accuracy, currentY);
+        currentY = PlaceStatRow(intelligenceRow, data.intelligence, currentY);
+        currentY = PlaceStatRow(moraleRow, data.morale, currentY);
+
+        if (footerText != null)
+        {
+            bool hasFooter = !string.IsNullOrEmpty(data.footerText);
+            footerText.gameObject.SetActive(hasFooter);
+
+            if (hasFooter)
+            {
+                SetTopLeftPosition(footerText.rectTransform, leftPadding, currentY - footerTopSpacing);
+                footerText.text = data.footerText;
+                currentY -= (rowHeight + footerTopSpacing);
+            }
+        }
+
+        if (panelRect != null)
+        {
+            float totalHeight = Mathf.Abs(currentY) + bottomPadding;
+            panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, totalHeight);
+        }
 
         if (isNewTarget)
         {
@@ -153,17 +246,46 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         }
     }
 
+    void SetTopLeftPosition(RectTransform rect, float x, float y)
+    {
+        if (rect == null)
+            return;
+
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = new Vector2(x, y);
+    }
+
+    float PlaceStatRow(StatRowUI row, PlanetData.StatTooltipEntry entry, float currentY)
+    {
+        if (row == null || row.rowObject == null)
+            return currentY;
+
+        row.rowObject.SetActive(entry.active);
+
+        if (!entry.active)
+            return currentY;
+
+        RectTransform rowRect = row.rowObject.GetComponent<RectTransform>();
+        SetTopLeftPosition(rowRect, leftPadding, currentY);
+
+        if (row.valueText != null)
+        {
+            row.valueText.text = entry.formattedValue;
+            row.valueText.color = entry.valueColor;
+        }
+
+        return currentY - rowHeight;
+    }
+
     IEnumerator PlayVirtualScreenOpen()
     {
         float duration = Mathf.Max(0.05f, openDuration);
         float elapsed = 0f;
 
         if (enableTextReveal)
-        {
-            if (planetNameText != null) planetNameText.maxVisibleCharacters = 0;
-            if (ownerStatusText != null) ownerStatusText.maxVisibleCharacters = 0;
-            if (planetEffectsText != null) planetEffectsText.maxVisibleCharacters = 0;
-        }
+            SetAllTextsMaxVisible(0);
 
         while (elapsed < duration)
         {
@@ -210,11 +332,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
             }
 
             if (enableTextReveal)
-            {
-                RevealCharacters(planetNameText, t);
-                RevealCharacters(ownerStatusText, t);
-                RevealCharacters(planetEffectsText, t);
-            }
+                RevealAllTexts(t);
 
             yield return null;
         }
@@ -226,29 +344,53 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
             canvasGroup.alpha = 1f;
 
         if (enableTextReveal)
-        {
-            ResetVisibleCharacters(planetNameText);
-            ResetVisibleCharacters(ownerStatusText);
-            ResetVisibleCharacters(planetEffectsText);
-        }
+            SetAllTextsMaxVisible(int.MaxValue);
 
         openRoutine = null;
     }
 
+    void SetAllTextsMaxVisible(int count)
+    {
+        if (planetNameText != null) planetNameText.maxVisibleCharacters = count;
+        if (ownerStatusText != null) ownerStatusText.maxVisibleCharacters = count;
+        if (creditsText != null) creditsText.maxVisibleCharacters = count;
+        if (footerText != null) footerText.maxVisibleCharacters = count;
+
+        SetRowTextMaxVisible(powerRow, count);
+        SetRowTextMaxVisible(defenseRow, count);
+        SetRowTextMaxVisible(accuracyRow, count);
+        SetRowTextMaxVisible(intelligenceRow, count);
+        SetRowTextMaxVisible(moraleRow, count);
+    }
+
+    void SetRowTextMaxVisible(StatRowUI row, int count)
+    {
+        if (row != null && row.valueText != null)
+            row.valueText.maxVisibleCharacters = count;
+    }
+
+    void RevealAllTexts(float normalizedTime)
+    {
+        RevealCharacters(planetNameText, normalizedTime);
+        RevealCharacters(ownerStatusText, normalizedTime);
+        RevealCharacters(creditsText, normalizedTime);
+        RevealCharacters(footerText, normalizedTime);
+
+        if (powerRow != null) RevealCharacters(powerRow.valueText, normalizedTime);
+        if (defenseRow != null) RevealCharacters(defenseRow.valueText, normalizedTime);
+        if (accuracyRow != null) RevealCharacters(accuracyRow.valueText, normalizedTime);
+        if (intelligenceRow != null) RevealCharacters(intelligenceRow.valueText, normalizedTime);
+        if (moraleRow != null) RevealCharacters(moraleRow.valueText, normalizedTime);
+    }
+
     void RevealCharacters(TextMeshProUGUI tmp, float normalizedTime)
     {
-        if (tmp == null)
+        if (tmp == null || !tmp.gameObject.activeInHierarchy)
             return;
 
         tmp.ForceMeshUpdate();
         int total = tmp.textInfo.characterCount;
         tmp.maxVisibleCharacters = Mathf.Clamp(Mathf.CeilToInt(total * normalizedTime), 0, total);
-    }
-
-    void ResetVisibleCharacters(TextMeshProUGUI tmp)
-    {
-        if (tmp != null)
-            tmp.maxVisibleCharacters = int.MaxValue;
     }
 
     void HideTooltip()

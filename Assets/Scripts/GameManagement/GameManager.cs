@@ -202,6 +202,30 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public int GetEmpireIncomePerCycle(int empireIndex)
+    {
+        if (!empireCredits.ContainsKey(empireIndex))
+            return 0;
+
+        int rawIncome = 0;
+
+        foreach (PlanetData p in GetAllPlanets())
+        {
+            if (p != null && p.ownerEmpireIndex == empireIndex)
+                rawIncome += p.GetIncome();
+        }
+
+        if (rawIncome <= 0)
+            return 0;
+
+        EmpireStats stats = GetEmpireTotalStats(empireIndex);
+        float diffMult = (empireIndex != playerEmpireIndex)
+            ? GetAIIncomeMultiplier()
+            : 1f;
+
+        return Mathf.Max(1, Mathf.RoundToInt(rawIncome * stats.GetIncomeMultiplier() * diffMult));
+    }
+
     public int GetCredits(int empireIndex)
     {
         if (!empireCredits.ContainsKey(empireIndex))

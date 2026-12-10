@@ -8,13 +8,19 @@ public class GalaxyGenerator : MonoBehaviour
     public GameObject planetPrefab;
 
     [Header("Map Settings")]
-    public int gridSize = 5;
-    public float cellSize = 8f;
-    public float spawnChance = 0.7f;
-    public float randomOffset = 2f;
+    [Min(1)] public int gridWidth = 8;   // Columnas (horizontal)
+    [Min(1)] public int gridHeight = 4;  // Filas (vertical)
+    public Vector2 cellSpacing = new Vector2(8f, 8f); // Separacion X (horizontal) e Y (vertical)
+    public bool centerGrid = true;       // Centra toda la grilla en la posicion del generador
+    [Range(0f, 1f)] public float spawnChance = 0.7f;
+    public Vector2 randomOffset = new Vector2(2f, 2f);
 
     [Header("Planet Distance")]
     public float minPlanetDistance = 3f;
+
+    [Header("Special Planets")]
+    public bool spawnAllSpecialPlanets = true;
+    public float minSpecialPlanetDistance = 12f;
 
     [Header("Connections")]
     public float connectionDistance = 12f;
@@ -24,7 +30,6 @@ public class GalaxyGenerator : MonoBehaviour
     public List<PlanetData> allPlanets = new List<PlanetData>();
 
     List<Vector3> planetPositions = new List<Vector3>();
-    List<PlanetType> availableSpecialTypes = new List<PlanetType>();
 
     public static GalaxyGenerator Instance;
 
@@ -37,6 +42,21 @@ public class GalaxyGenerator : MonoBehaviour
     {
         GenerateGalaxy();
         AssignStartingEmpires();
+        DistributeSpecialPlanets();
+    }
+
+    Vector3 GetCellWorldPosition(int x, int y)
+    {
+        Vector3 origin = transform.position;
+
+        if (centerGrid)
+        {
+            float totalWidth = (gridWidth - 1) * cellSpacing.x;
+            float totalHeight = (gridHeight - 1) * cellSpacing.y;
+            origin -= new Vector3(totalWidth * 0.5f, totalHeight * 0.5f, 0f);
+        }
+
+        return origin + new Vector3(x * cellSpacing.x, y * cellSpacing.y, 0f);
     }
 
     void GenerateGalaxy()
@@ -44,29 +64,19 @@ public class GalaxyGenerator : MonoBehaviour
         planetPositions.Clear();
         allPlanets.Clear();
 
-        availableSpecialTypes = new List<PlanetType>
+        for (int x = 0; x < gridWidth; x++)
         {
-            PlanetType.AstraPrime,
-            PlanetType.Valkurion,
-            PlanetType.Novaeon,
-            PlanetType.HeliosIX,
-            PlanetType.Orionis,
-            PlanetType.Dominia
-        };
-
-        for (int x = 0; x < gridSize; x++)
-        {
-            for (int y = 0; y < gridSize; y++)
+            for (int y = 0; y < gridHeight; y++)
             {
-                Vector3 basePosition = new Vector3(x * cellSize, y * cellSize, 0);
-
                 if (Random.value > spawnChance)
                     continue;
 
+                Vector3 basePosition = GetCellWorldPosition(x, y);
+
                 Vector3 offset = new Vector3(
-                    Random.Range(-randomOffset, randomOffset),
-                    Random.Range(-randomOffset, randomOffset),
-                    0
+                    Random.Range(-randomOffset.x, randomOffset.x),
+                    Random.Range(-randomOffset.y, randomOffset.y),
+                    0f
                 );
 
                 Vector3 finalPosition = basePosition + offset;
@@ -93,7 +103,7 @@ public class GalaxyGenerator : MonoBehaviour
         if (data == null)
             data = planet.AddComponent<PlanetData>();
 
-        data.planetType = GetRandomPlanetType();
+        data.planetType = PlanetType.NeutralPlanet;
         data.SetOwner(-1);
 
         allPlanets.Add(data);
@@ -113,12 +123,7 @@ public class GalaxyGenerator : MonoBehaviour
         if (empireCount <= 0)
             return;
 
-        List<PlanetData> neutralCandidates = allPlanets.FindAll(p => p.planetType == PlanetType.NeutralPlanet);
-        List<PlanetData> candidatePool = neutralCandidates.Count >= empireCount
-            ? new List<PlanetData>(neutralCandidates)
-            : new List<PlanetData>(allPlanets);
-
-        List<PlanetData> chosenHomes = SelectFarthestPlanets(candidatePool, empireCount);
+        List<PlanetData> chosenHomes = SelectFarthestPlanets(allPlanets, empireCount);
 
         PlanetData playerPlanet = chosenHomes[0];
         playerPlanet.SetOwner(playerEmpire);
@@ -148,6 +153,155 @@ public class GalaxyGenerator : MonoBehaviour
             p.SetOwner(-1);
             p.units = Random.Range(0, 5);
         }
+    }
+
+    // ================= DISTRIBUCION DE PLANETAS ESPECIALES =================
+
+    void DistributeSpecialPlanets()
+    {
+        if (allPlanets == null || allPlanets.Count == 0)
+            return;
+
+        List<PlanetType> specialTypes = new List<PlanetType>
+        {
+            PlanetType.AstraPrime,
+            PlanetType.Valkurion,
+            PlanetType.Novaeon,
+            PlanetType.HeliosIX,
+            PlanetType.Orionis,
+            PlanetType.Dominia
+        };
+
+        // Mezclar los tipos especiales para que su ubicacion varie en cada partida
+        for (int i = specialTypes.Count - 1; i > 0; i--)
+        {
+            int j = Random.Range(0, i + 1);
+            PlanetType temp = specialTypes[i];
+            specialTypes[i] = specialTypes[j];
+            specialTypes[j] = temp;
+        }
+
+        // Solo candidatos neutrales sin dueno (excluye los planetas iniciales de imperios)
+        List<PlanetData> neutralPool = allPlanets.FindAll(p =>
+            p != null && p.ownerEmpireIndex == -1 && p.planetType == PlanetType.NeutralPlanet
+        );
+
+        if (neutralPool.Count == 0)
+            return;
+
+        // Usamos los planetas iniciales de imperios como puntos de repulsion inicial
+        // para que los especiales tampoco caigan pegados a las bases de inicio
+        List<PlanetData> repulsionAnchors = allPlanets.FindAll(p => p != null && p.ownerEmpireIndex != -1);
+
+        int countToPlace = Mathf.Min(specialTypes.Count, neutralPool.Count);
+        List<PlanetData> selectedSpecialSpots = SelectSpreadPlanets(
+            neutralPool,
+            repulsionAnchors,
+            countToPlace,
+            minSpecialPlanetDistance
+        );
+
+        for (int i = 0; i < selectedSpecialSpots.Count; i++)
+        {
+            PlanetData planet = selectedSpecialSpots[i];
+            planet.planetType = specialTypes[i];
+            planet.RefreshPlanetType();
+        }
+    }
+
+    List<PlanetData> SelectSpreadPlanets(
+        List<PlanetData> pool,
+        List<PlanetData> initialAnchors,
+        int count,
+        float minDistance)
+    {
+        List<PlanetData> chosen = new List<PlanetData>();
+        List<PlanetData> allOccupied = new List<PlanetData>();
+
+        if (initialAnchors != null)
+            allOccupied.AddRange(initialAnchors);
+
+        float minDistSqr = minDistance * minDistance;
+
+        for (int step = 0; step < count; step++)
+        {
+            PlanetData bestCandidate = null;
+            float bestScore = -1f;
+
+            // Primero intentamos respetar la distancia minima entre especiales
+            foreach (PlanetData candidate in pool)
+            {
+                if (chosen.Contains(candidate))
+                    continue;
+
+                float minDistToChosenSpecial = float.MaxValue;
+                foreach (PlanetData special in chosen)
+                {
+                    float d = Vector2.SqrMagnitude(candidate.transform.position - special.transform.position);
+                    if (d < minDistToChosenSpecial)
+                        minDistToChosenSpecial = d;
+                }
+
+                if (chosen.Count > 0 && minDistToChosenSpecial < minDistSqr)
+                    continue;
+
+                float minDistToAny = float.MaxValue;
+                foreach (PlanetData occupied in allOccupied)
+                {
+                    float d = Vector2.SqrMagnitude(candidate.transform.position - occupied.transform.position);
+                    if (d < minDistToAny)
+                        minDistToAny = d;
+                }
+
+                // Pequeño factor aleatorio para que no siempre elija exactamente la misma celda matematica
+                float score = (allOccupied.Count == 0 ? Random.value : minDistToAny) * Random.Range(0.85f, 1.15f);
+
+                if (score > bestScore)
+                {
+                    bestScore = score;
+                    bestCandidate = candidate;
+                }
+            }
+
+            // Si el mapa es chico y ninguno cumplia minDistance, relajamos la restriccion tomando el mas lejano posible
+            if (bestCandidate == null && !spawnAllSpecialPlanets)
+                break;
+
+            if (bestCandidate == null)
+            {
+                foreach (PlanetData candidate in pool)
+                {
+                    if (chosen.Contains(candidate))
+                        continue;
+
+                    float minDistToChosenSpecial = float.MaxValue;
+                    foreach (PlanetData special in chosen)
+                    {
+                        float d = Vector2.SqrMagnitude(candidate.transform.position - special.transform.position);
+                        if (d < minDistToChosenSpecial)
+                            minDistToChosenSpecial = d;
+                    }
+
+                    if (minDistToChosenSpecial > bestScore)
+                    {
+                        bestScore = minDistToChosenSpecial;
+                        bestCandidate = candidate;
+                    }
+                }
+            }
+
+            if (bestCandidate != null)
+            {
+                chosen.Add(bestCandidate);
+                allOccupied.Add(bestCandidate);
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return chosen;
     }
 
     List<PlanetData> SelectFarthestPlanets(List<PlanetData> pool, int count)
@@ -256,22 +410,6 @@ public class GalaxyGenerator : MonoBehaviour
             ship.AddComponent<AIShipController>();
     }
 
-    PlanetType GetRandomPlanetType()
-    {
-        if (availableSpecialTypes.Count == 0)
-            return PlanetType.NeutralPlanet;
-
-        int roll = Random.Range(0, 100);
-
-        if (roll < 55)
-            return PlanetType.NeutralPlanet;
-
-        int idx = Random.Range(0, availableSpecialTypes.Count);
-        PlanetType chosen = availableSpecialTypes[idx];
-        availableSpecialTypes.RemoveAt(idx);
-        return chosen;
-    }
-
     // ================= CONEXIONES GARANTIZADAS =================
 
     bool IsTooClose(Vector3 position)
@@ -293,7 +431,6 @@ public class GalaxyGenerator : MonoBehaviour
         foreach (PlanetData p in allPlanets)
             p.neighbors.Clear();
 
-        // 1. Conectar todos los planetas cercanos dentro de connectionDistance (ordenados del mas cercano al mas lejano)
         for (int i = 0; i < allPlanets.Count; i++)
         {
             PlanetData a = allPlanets[i];
@@ -325,7 +462,6 @@ public class GalaxyGenerator : MonoBehaviour
             }
         }
 
-        // 2. Arbol de expansion minima (Prim) para garantizar que ningun planeta quede aislado si estaba lejos
         HashSet<PlanetData> connected = new HashSet<PlanetData>();
         Queue<PlanetData> queue = new Queue<PlanetData>();
         connected.Add(allPlanets[0]);
@@ -408,13 +544,14 @@ public class GalaxyGenerator : MonoBehaviour
     void DrawGrid()
     {
         Gizmos.color = Color.gray;
+        Vector3 cubeSize = new Vector3(cellSpacing.x, cellSpacing.y, 0.1f);
 
-        for (int x = 0; x < gridSize; x++)
+        for (int x = 0; x < gridWidth; x++)
         {
-            for (int y = 0; y < gridSize; y++)
+            for (int y = 0; y < gridHeight; y++)
             {
-                Vector3 pos = new Vector3(x * cellSize, y * cellSize, 0);
-                Gizmos.DrawWireCube(pos, Vector3.one * cellSize);
+                Vector3 pos = GetCellWorldPosition(x, y);
+                Gizmos.DrawWireCube(pos, cubeSize);
             }
         }
     }

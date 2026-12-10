@@ -5,6 +5,10 @@ public class EventChoiceData
 {
     public string choiceText;
 
+    [Header("Narrative Hint (Opcional - Si queda vacio se genera segun las stats)")]
+    [TextArea(1, 2)]
+    public string customRequirementHint;
+
     [Header("Required Stats (Base)")]
     public float requiredPower = 0f;
     public float requiredDefense = 0f;
