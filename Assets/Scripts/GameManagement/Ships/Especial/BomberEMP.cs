@@ -88,27 +88,18 @@ public class EMPDisruptionVisual : MonoBehaviour
     private readonly List<SpriteRenderer> shipRenderers = new List<SpriteRenderer>();
     private bool colorsCached = false;
 
-    private Vector3 baseScale = Vector3.one;
-    private bool baseScaleCached = false;
-
     private Coroutine empRoutine;
     private LineRenderer arcLineRenderer;
     private Shader cachedSpriteShader;
 
+    private Vector3 prevShakeOffset = Vector3.zero;
+    private Quaternion prevRotOffset = Quaternion.identity;
+    private Vector3 prevSquashMult = Vector3.one;
+
     void Awake()
     {
         cachedSpriteShader = Shader.Find("Sprites/Default");
-        CacheBaseTransform();
         CacheRenderers();
-    }
-
-    void CacheBaseTransform()
-    {
-        if (!baseScaleCached)
-        {
-            baseScale = transform.localScale;
-            baseScaleCached = true;
-        }
     }
 
     void CacheRenderers()
@@ -139,7 +130,6 @@ public class EMPDisruptionVisual : MonoBehaviour
         float rotJitter,
         bool showArcs)
     {
-        CacheBaseTransform();
         if (!colorsCached)
             CacheRenderers();
 
@@ -178,8 +168,9 @@ public class EMPDisruptionVisual : MonoBehaviour
             SetupElectricArcRenderer(electricColor);
 
         float elapsed = 0f;
-        Vector3 prevShakeOffset = Vector3.zero;
-        Quaternion prevRotOffset = Quaternion.identity;
+        prevShakeOffset = Vector3.zero;
+        prevRotOffset = Quaternion.identity;
+        prevSquashMult = Vector3.one;
         float arcUpdateTimer = 0f;
 
         while (elapsed < duration)
@@ -187,8 +178,8 @@ public class EMPDisruptionVisual : MonoBehaviour
             elapsed += Time.deltaTime;
             float normalized = Mathf.Clamp01(elapsed / Mathf.Max(0.1f, duration));
 
-            transform.localPosition -= prevShakeOffset;
-            transform.localRotation *= Quaternion.Inverse(prevRotOffset);
+            // Revertimos los deltas del frame anterior antes de aplicar los nuevos
+            RevertFrameOffsets();
 
             float currentShake = 0f;
             float currentRot = 0f;
@@ -215,24 +206,18 @@ public class EMPDisruptionVisual : MonoBehaviour
                 prevRotOffset = Quaternion.Euler(0f, 0f, zAngle);
                 transform.localRotation *= prevRotOffset;
             }
-            else
-            {
-                prevShakeOffset = Vector3.zero;
-                prevRotOffset = Quaternion.identity;
-            }
 
+            // Squash & stretch aditivo/multiplicativo relativo a la escala actual de la nave
             if (elapsed <= shakeDuration)
             {
                 float squashWave = Mathf.Sin(elapsed * 55f) * (1f - elapsed / shakeDuration) * 0.22f;
+                prevSquashMult = new Vector3(1f + squashWave, 1f - squashWave, 1f);
+                Vector3 curScale = transform.localScale;
                 transform.localScale = new Vector3(
-                    baseScale.x * (1f + squashWave),
-                    baseScale.y * (1f - squashWave),
-                    baseScale.z
+                    curScale.x * prevSquashMult.x,
+                    curScale.y * prevSquashMult.y,
+                    curScale.z
                 );
-            }
-            else
-            {
-                transform.localScale = baseScale;
             }
 
             bool strobeFlash = Mathf.Sin(elapsed * 48f) > 0.65f && Random.value > 0.3f;
@@ -260,11 +245,28 @@ public class EMPDisruptionVisual : MonoBehaviour
             yield return null;
         }
 
-        transform.localPosition -= prevShakeOffset;
-        transform.localRotation *= Quaternion.Inverse(prevRotOffset);
-
         RestoreVisuals();
         empRoutine = null;
+    }
+
+    void RevertFrameOffsets()
+    {
+        transform.localPosition -= prevShakeOffset;
+        prevShakeOffset = Vector3.zero;
+
+        transform.localRotation *= Quaternion.Inverse(prevRotOffset);
+        prevRotOffset = Quaternion.identity;
+
+        if (prevSquashMult != Vector3.one)
+        {
+            Vector3 curScale = transform.localScale;
+            transform.localScale = new Vector3(
+                prevSquashMult.x != 0f ? curScale.x / prevSquashMult.x : curScale.x,
+                prevSquashMult.y != 0f ? curScale.y / prevSquashMult.y : curScale.y,
+                curScale.z
+            );
+            prevSquashMult = Vector3.one;
+        }
     }
 
     void SetupElectricArcRenderer(Color electricColor)
@@ -344,14 +346,13 @@ public class EMPDisruptionVisual : MonoBehaviour
 
     void RestoreVisuals()
     {
+        RevertFrameOffsets();
+
         for (int i = 0; i < shipRenderers.Count; i++)
         {
             if (shipRenderers[i] != null)
                 shipRenderers[i].color = Color.white;
         }
-
-        if (baseScaleCached)
-            transform.localScale = baseScale;
 
         if (arcLineRenderer != null)
             arcLineRenderer.enabled = false;

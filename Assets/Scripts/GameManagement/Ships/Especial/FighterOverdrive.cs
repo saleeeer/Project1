@@ -46,8 +46,8 @@ public class FighterOverdrive : ShipAbility
     Color originalGlowColor;
     bool colorsCached = false;
 
-    Vector3 baseScale = Vector3.one;
-    bool baseScaleCached = false;
+    Vector3 prevScaleMult = Vector3.one;
+    Vector3 prevJitter = Vector3.zero;
 
     Coroutine overdriveVisualRoutine;
     TrailRenderer speedTrail;
@@ -58,21 +58,11 @@ public class FighterOverdrive : ShipAbility
         movement = GetComponent<ShipMovement>();
         feedback = GetComponent<AbilityFeedback>();
         cachedSpriteShader = Shader.Find("Sprites/Default");
-        CacheBaseScale();
     }
 
     void Start()
     {
         CacheShipRenderers(force: true);
-    }
-
-    void CacheBaseScale()
-    {
-        if (!baseScaleCached)
-        {
-            baseScale = transform.localScale;
-            baseScaleCached = true;
-        }
     }
 
     public void CacheShipRenderers(bool force = false)
@@ -135,7 +125,6 @@ public class FighterOverdrive : ShipAbility
             CacheShipRenderers(force: true);
 
         overdriveActive = true;
-        CacheBaseScale();
 
         if (AudioManager.Instance != null)
         {
@@ -150,7 +139,10 @@ public class FighterOverdrive : ShipAbility
             feedback.PlayOneShot();
 
         if (overdriveVisualRoutine != null)
+        {
             StopCoroutine(overdriveVisualRoutine);
+            RevertFrameOffsets();
+        }
 
         overdriveVisualRoutine = StartCoroutine(OverdriveVisualRoutine());
     }
@@ -168,8 +160,30 @@ public class FighterOverdrive : ShipAbility
         RestoreVisualsImmediate();
     }
 
+    void RevertFrameOffsets()
+    {
+        if (prevJitter != Vector3.zero)
+        {
+            transform.localPosition -= prevJitter;
+            prevJitter = Vector3.zero;
+        }
+
+        if (prevScaleMult != Vector3.one)
+        {
+            Vector3 curScale = transform.localScale;
+            transform.localScale = new Vector3(
+                prevScaleMult.x != 0f ? curScale.x / prevScaleMult.x : curScale.x,
+                prevScaleMult.y != 0f ? curScale.y / prevScaleMult.y : curScale.y,
+                curScale.z
+            );
+            prevScaleMult = Vector3.one;
+        }
+    }
+
     void RestoreVisualsImmediate()
     {
+        RevertFrameOffsets();
+
         for (int i = 0; i < shipRenderers.Count; i++)
         {
             if (shipRenderers[i] != null && i < originalColors.Count)
@@ -178,9 +192,6 @@ public class FighterOverdrive : ShipAbility
 
         if (legibilityGlowRenderer != null)
             legibilityGlowRenderer.color = originalGlowColor;
-
-        if (baseScaleCached)
-            transform.localScale = baseScale;
 
         SetSpeedTrail(false);
     }
@@ -203,12 +214,25 @@ public class FighterOverdrive : ShipAbility
         }
     }
 
+    void ApplyRelativeScale(float multX, float multY)
+    {
+        prevScaleMult = new Vector3(multX, multY, 1f);
+        Vector3 curScale = transform.localScale;
+        transform.localScale = new Vector3(
+            curScale.x * prevScaleMult.x,
+            curScale.y * prevScaleMult.y,
+            curScale.z
+        );
+    }
+
     IEnumerator OverdriveVisualRoutine()
     {
         SetSpeedTrail(true);
         SpawnSonicRing();
 
         float targetAlpha = overdriveAlpha <= 0f ? 1f : overdriveAlpha;
+        prevScaleMult = Vector3.one;
+        prevJitter = Vector3.zero;
 
         // Fase 1: Ignicion / Punch de escala (0.18s)
         float ignitionTime = 0.18f;
@@ -217,15 +241,13 @@ public class FighterOverdrive : ShipAbility
         while (elapsed < ignitionTime && overdriveActive)
         {
             elapsed += Time.deltaTime;
+            RevertFrameOffsets();
+
             float t = Mathf.Clamp01(elapsed / ignitionTime);
             float arch = Mathf.Sin(t * Mathf.PI);
 
             float scaleMult = Mathf.Lerp(1f, activeScaleMultiplier, t) + (ignitionPunchScale - activeScaleMultiplier) * arch;
-            transform.localScale = new Vector3(
-                baseScale.x * (scaleMult * 0.92f),
-                baseScale.y * (scaleMult * 1.15f),
-                baseScale.z
-            );
+            ApplyRelativeScale(scaleMult * 0.92f, scaleMult * 1.15f);
 
             Color c = Color.Lerp(overdrivePeakColor, overdriveColor, t);
             ApplyOverdriveTint(c, targetAlpha);
@@ -235,32 +257,24 @@ public class FighterOverdrive : ShipAbility
 
         // Fase 2: Estado activo supersonico mientras dure el combate
         float ghostTimer = 0f;
-        Vector3 prevJitter = Vector3.zero;
 
         while (overdriveActive)
         {
+            RevertFrameOffsets();
+
             float wave = (Mathf.Sin(Time.time * 18f) + 1f) * 0.5f;
 
             Color c = Color.Lerp(overdriveColor, overdrivePeakColor, wave * 0.6f);
             ApplyOverdriveTint(c, targetAlpha);
 
             float pulse = activeScaleMultiplier + wave * 0.08f;
-            transform.localScale = new Vector3(
-                baseScale.x * (pulse * 0.94f),
-                baseScale.y * (pulse * 1.12f),
-                baseScale.z
-            );
+            ApplyRelativeScale(pulse * 0.94f, pulse * 1.12f);
 
-            transform.localPosition -= prevJitter;
             if (engineJitter > 0f)
             {
                 Vector2 rnd = Random.insideUnitCircle * engineJitter;
                 prevJitter = new Vector3(rnd.x, rnd.y, 0f);
                 transform.localPosition += prevJitter;
-            }
-            else
-            {
-                prevJitter = Vector3.zero;
             }
 
             if (spawnSpeedGhosts)
@@ -276,7 +290,6 @@ public class FighterOverdrive : ShipAbility
             yield return null;
         }
 
-        transform.localPosition -= prevJitter;
         RestoreVisualsImmediate();
         overdriveVisualRoutine = null;
     }
