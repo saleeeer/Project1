@@ -51,12 +51,12 @@ Material:
     - _CastShadows: 1
     - _Cull: 2
     - _Door: 0.497
-    - _DotsNoiseScale: 31.49
-    - _DotsSize: 0.72
+    - _DotsNoiseScale: 16.6
+    - _DotsSize: 0.52
     - _DstBlend: 1
     - _IntersectionDepth: 0.5
-    - _MaskPower: 8.74
-    - _NoiseScale: 12.6
+    - _MaskPower: 2
+    - _NoiseScale: 11.6
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
@@ -67,10 +67,10 @@ Material:
     - _ZWrite: 0
     - _ZWriteControl: 0
     m_Colors:
-    - _BorderColor: {r: 2.4391148, g: 24.51952, b: 23.8432, a: 0}
-    - _DotsColor: {r: 0, g: 0.51954556, b: 1.5528338, a: 0}
-    - _DotsTiling: {r: 247.6, g: 209, b: 0, a: 0}
-    - _NoiseSpeed: {r: 0.16, g: 0.12, b: 0, a: 0}
+    - _BorderColor: {r: 0.07604913, g: 0, b: 0.006198515, a: 0}
+    - _DotsColor: {r: 2.073155, g: 0, b: 0.044235963, a: 0}
+    - _DotsTiling: {r: 101.76, g: 50.2, b: 0, a: 0}
+    - _NoiseSpeed: {r: 8.9, g: -0.21, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &3377781884460342450
 MonoBehaviour:
