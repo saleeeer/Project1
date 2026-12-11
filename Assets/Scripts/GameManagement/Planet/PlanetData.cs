@@ -136,6 +136,15 @@ public class PlanetData : MonoBehaviour
     public float sendInterval = 3f;
     public int minUnitsToSend = 5;
 
+    [Header("Sovereignty Max VFX (Shader Particles)")]
+    [Tooltip("ParticleSystem con tu shader que se activa al llegar al 100% de soberania.")]
+    public ParticleSystem sovereigntyMaxParticles;
+    [Tooltip("Si esta activo, tine las particulas con el color del imperio dueno.")]
+    public bool tintParticlesWithEmpireColor = true;
+    [Tooltip("Cantidad de particulas extra que emite de golpe al alcanzar el 100%.")]
+    public int burstOnReachMax = 15;
+    public bool playSoundOnMaxSovereignty = true;
+
     SpriteRenderer sr;
     Collider2D[] planetColliders;
     bool[] originalColliderStates;
@@ -147,6 +156,7 @@ public class PlanetData : MonoBehaviour
     PlanetData lastTarget;
 
     bool isSelected = false;
+    bool sovereigntyMaxTriggered = false;
 
     public bool CanBeTargeted => isTutorialVisible && interactionEnabled;
 
@@ -168,6 +178,8 @@ public class PlanetData : MonoBehaviour
 
         for (int i = 0; i < planetColliders.Length; i++)
             originalColliderStates[i] = planetColliders[i].enabled;
+
+        StopSovereigntyParticles(true);
     }
 
     void Start()
@@ -187,10 +199,121 @@ public class PlanetData : MonoBehaviour
     void Update()
     {
         if (ownerEmpireIndex != -1)
+        {
             ownershipTime += Time.deltaTime;
+            UpdateSovereigntyFeedback();
+        }
+        else if (sovereigntyMaxTriggered)
+        {
+            StopSovereigntyParticles(true);
+        }
 
         HandleSelectionVisual();
         HandleMouseInput();
+    }
+
+    // ================= SOBERANIA 100% VFX =================
+
+    public bool HasSovereigntyProgression()
+    {
+        if (!IsSpecialPlanet())
+            return false;
+
+        PlanetModifierConfig cfg = GetActiveConfig();
+        if (cfg == null || cfg.maxSovereigntyStacks <= 0f)
+            return false;
+
+        return cfg.powerGrowthPerInterval > 0f ||
+               cfg.defenseGrowthPerInterval > 0f ||
+               cfg.accuracyGrowthPerInterval > 0f ||
+               cfg.moraleGrowthPerInterval > 0f ||
+               cfg.intelligenceGrowthPerInterval > 0f;
+    }
+
+    public float GetSovereigntyNormalized()
+    {
+        if (ownerEmpireIndex == -1 || !HasSovereigntyProgression())
+            return 0f;
+
+        PlanetModifierConfig cfg = GetActiveConfig();
+        float fullDuration = Mathf.Max(0.01f, cfg.sovereigntyScalingInterval * cfg.maxSovereigntyStacks);
+        return Mathf.Clamp01(ownershipTime / fullDuration);
+    }
+
+    void UpdateSovereigntyFeedback()
+    {
+        if (!HasSovereigntyProgression())
+            return;
+
+        float progress = GetSovereigntyNormalized();
+
+        if (progress >= 1f && !sovereigntyMaxTriggered)
+        {
+            TriggerSovereigntyMaxVFX();
+        }
+        else if (progress < 1f && sovereigntyMaxTriggered)
+        {
+            // Se reseteo ownershipTime (por ejemplo desde un evento)
+            StopSovereigntyParticles(true);
+        }
+    }
+
+    void TriggerSovereigntyMaxVFX()
+    {
+        sovereigntyMaxTriggered = true;
+
+        if (sovereigntyMaxParticles != null)
+        {
+            if (!sovereigntyMaxParticles.gameObject.activeSelf)
+                sovereigntyMaxParticles.gameObject.SetActive(true);
+
+            if (tintParticlesWithEmpireColor && GameManager.Instance != null && ownerEmpireIndex != -1)
+            {
+                Color empColor = GameManager.Instance.GetEmpireColor(ownerEmpireIndex);
+                empColor.a = 1f;
+
+                var main = sovereigntyMaxParticles.main;
+                main.startColor = empColor;
+            }
+
+            sovereigntyMaxParticles.Play(true);
+
+            if (burstOnReachMax > 0)
+                sovereigntyMaxParticles.Emit(burstOnReachMax);
+        }
+
+        if (GameManager.Instance != null && ownerEmpireIndex != -1)
+        {
+            GameplayFeedbackEffects.SpawnPlanetConquestWave(
+                this,
+                GameManager.Instance.GetEmpireColor(ownerEmpireIndex)
+            );
+        }
+
+        if (playSoundOnMaxSovereignty &&
+            AudioManager.Instance != null &&
+            GameManager.Instance != null &&
+            ownerEmpireIndex == GameManager.Instance.playerEmpireIndex)
+        {
+            AudioClip clip = AudioManager.Instance.eventSuccess != null
+                ? AudioManager.Instance.eventSuccess
+                : AudioManager.Instance.tooltipOpen;
+
+            AudioManager.Instance.PlaySFX(clip, false, 1.18f);
+        }
+    }
+
+    void StopSovereigntyParticles(bool clearExisting)
+    {
+        sovereigntyMaxTriggered = false;
+
+        if (sovereigntyMaxParticles == null)
+            return;
+
+        sovereigntyMaxParticles.Stop(
+            true,
+            clearExisting ? ParticleSystemStopBehavior.StopEmittingAndClear : ParticleSystemStopBehavior.StopEmitting
+        );
     }
 
     // ================= CONFIGURACION DESDE INSPECTOR =================
@@ -231,11 +354,9 @@ public class PlanetData : MonoBehaviour
 
     float CalculateStatDelta(float baseMult, float growthPerInterval, float sovereigntyStacks, float debuffMitigation)
     {
-        // Si es debuff (< 1.0), resta la diferencia suavizada por el tiempo de soberania
         if (baseMult < 1f)
             return Mathf.Lerp(0f, baseMult - 1f, debuffMitigation);
 
-        // Si es buff (>= 1.0), suma el exceso sobre 1.0 mas el crecimiento por soberania
         return (baseMult - 1f) + (growthPerInterval * sovereigntyStacks);
     }
 
@@ -288,7 +409,10 @@ public class PlanetData : MonoBehaviour
         }
 
         if (!visible)
+        {
             isSelected = false;
+            StopSovereigntyParticles(true);
+        }
     }
 
     // ================= TYPE =================
@@ -322,6 +446,7 @@ public class PlanetData : MonoBehaviour
             ownerEmpireIndex = index;
             ownershipTime = 0f;
             lastTarget = null;
+            StopSovereigntyParticles(true);
 
             if (index != -1 && GameManager.Instance != null)
                 GameplayFeedbackEffects.SpawnPlanetConquestWave(this, GameManager.Instance.GetEmpireColor(index));
@@ -474,7 +599,6 @@ public class PlanetData : MonoBehaviour
             return;
         }
 
-        // ================= JUGADOR =================
         if (ownerEmpireIndex == gm.playerEmpireIndex)
         {
             int requestedAmount = FleetSelectorUI.Instance != null
@@ -662,8 +786,6 @@ public class PlanetData : MonoBehaviour
                 break;
         }
     }
-
-    // ================= LECTURA PARA UI / TOOLTIP =================
 
     // ================= LECTURA PARA UI / TOOLTIP =================
 

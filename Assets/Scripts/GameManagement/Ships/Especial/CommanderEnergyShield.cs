@@ -8,7 +8,18 @@ public class CommanderEnergyShield : ShipAbility
     [Range(0.1f, 1f)]
     public float incomingDamageMultiplier = 0.65f;
 
+    [Header("Shield Visual Scaling")]
+    [Tooltip("Radio base para el cual fue disenado el prefab de la barrera.")]
+    public float referenceRadius = 6f;
+    [Tooltip("Ajuste fino de tamano (1 = escala exacta del prefab).")]
+    public float visualScaleFactor = 1f;
+    [Tooltip("Cuanto vibra/expande la barrera al reducir dano de un aliado.")]
+    public float absorbPulseImpulse = 0.14f;
+    public float absorbPulseCooldown = 0.18f;
+
     AbilityFeedback feedback;
+    float lastAppliedScale = -1f;
+    float lastAbsorbPulseTime = -10f;
 
     void Awake()
     {
@@ -19,7 +30,9 @@ public class CommanderEnergyShield : ShipAbility
     {
         if (feedback != null)
         {
-            feedback.SetPersistent(true);
+            float scaleMult = GetRadiusScaleMultiplier();
+            lastAppliedScale = scaleMult;
+            feedback.SetPersistent(true, scaleMult);
             ForceShieldAboveShip();
         }
 
@@ -29,6 +42,25 @@ public class CommanderEnergyShield : ShipAbility
                 AudioManager.Instance.energyShieldSound
             );
         }
+    }
+
+    void Update()
+    {
+        if (feedback != null)
+        {
+            float targetScale = GetRadiusScaleMultiplier();
+            if (!Mathf.Approximately(targetScale, lastAppliedScale))
+            {
+                lastAppliedScale = targetScale;
+                feedback.SetPersistentScaleMultiplier(targetScale);
+            }
+        }
+    }
+
+    float GetRadiusScaleMultiplier()
+    {
+        float ratio = shieldRadius / Mathf.Max(0.1f, referenceRadius);
+        return Mathf.Max(0.05f, ratio * visualScaleFactor);
     }
 
     void ForceShieldAboveShip()
@@ -51,6 +83,12 @@ public class CommanderEnergyShield : ShipAbility
 
         if (distance <= shieldRadius)
         {
+            if (feedback != null && Time.time - lastAbsorbPulseTime >= absorbPulseCooldown)
+            {
+                lastAbsorbPulseTime = Time.time;
+                feedback.PulsePersistentScale(absorbPulseImpulse);
+            }
+
             return incomingDamageMultiplier;
         }
 

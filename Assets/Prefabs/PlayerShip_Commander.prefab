@@ -35,6 +35,7 @@ Transform:
   m_LocalScale: {x: 4.5555496, y: 4.5555496, z: 4.5555496}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 6733881902981715031}
   - {fileID: 5131189509345586286}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -150,6 +151,10 @@ MonoBehaviour:
   auraRadius: 100
   damageMultiplier: 1.2
   attackRateMultiplier: 1.15
+  referenceRadius: 6
+  visualScaleFactor: 0.09
+  buffPulseImpulse: 1
+  buffPulseCooldown: 0.04
 --- !u!114 &1465893148879209269
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,6 +169,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oneShotPrefab: {fileID: 0}
   persistentPrefab: {fileID: 1060750198805535380, guid: de21818e8674efb4080b0dd22f5784e5, type: 3}
+  animatePersistentScale: 1
+  deployDuration: 0.45
+  deployOvershoot: 1.16
+  breatheAmplitude: 0.055
+  breatheSpeed: 2.6
   effectAnchor: {fileID: 7596445142858351669}
   spriteRenderer: {fileID: 0}
 --- !u!114 &9048226670989613563
@@ -217,3 +227,89 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7596445142858351669}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6893779461087357843
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7596445142858351669}
+    m_Modifications:
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.6529
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.6529
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.6529
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 143.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5104653
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5104653
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.48931095
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.48931095
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -2.424
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394694, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.b
+      value: 0.972549
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394694, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.g
+      value: 0.8476836
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394694, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394699, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_Name
+      value: SmokeRocket
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f13cb24924304a249928372fe0df7214, type: 3}
+--- !u!4 &6733881902981715031 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+  m_PrefabInstance: {fileID: 6893779461087357843}
+  m_PrefabAsset: {fileID: 0}

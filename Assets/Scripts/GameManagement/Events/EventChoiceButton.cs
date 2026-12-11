@@ -9,7 +9,8 @@ public class EventChoiceButton : MonoBehaviour
     [Header("Hint Style")]
     [Tooltip("Color fijo de terminal/HUD para que la pista tenga estilo propio sin revelar si ganas o perdes.")]
     public string hintHexColor = "#7DD3FC";
-    public bool includeIntensityCue = true;
+    [Tooltip("Muestra en MAYUSCULAS cuando la exigencia es alta (>= 3.5).")]
+    public bool uppercaseHighRequirement = true;
 
     EventChoiceData currentChoice;
 
@@ -60,96 +61,66 @@ public class EventChoiceButton : MonoBehaviour
     string GenerateAutomaticHint(EventChoiceData choice, float mult)
     {
         List<string> clues = new List<string>();
-        float highestReq = 0f;
 
         if (choice.requiredPower > 0f)
-        {
-            float req = choice.requiredPower * mult;
-            highestReq = Mathf.Max(highestReq, req);
-            clues.Add(GetPowerClue(req));
-        }
+            clues.Add(FormatWord(GetPowerWord(choice.requiredPower * mult), choice.requiredPower * mult));
 
         if (choice.requiredDefense > 0f)
-        {
-            float req = choice.requiredDefense * mult;
-            highestReq = Mathf.Max(highestReq, req);
-            clues.Add(GetDefenseClue(req));
-        }
+            clues.Add(FormatWord(GetDefenseWord(choice.requiredDefense * mult), choice.requiredDefense * mult));
 
         if (choice.requiredAccuracy > 0f)
-        {
-            float req = choice.requiredAccuracy * mult;
-            highestReq = Mathf.Max(highestReq, req);
-            clues.Add(GetAccuracyClue(req));
-        }
+            clues.Add(FormatWord(GetAccuracyWord(choice.requiredAccuracy * mult), choice.requiredAccuracy * mult));
 
         if (choice.requiredIntelligence > 0f)
-        {
-            float req = choice.requiredIntelligence * mult;
-            highestReq = Mathf.Max(highestReq, req);
-            clues.Add(GetIntelligenceClue(req));
-        }
+            clues.Add(FormatWord(GetIntelligenceWord(choice.requiredIntelligence * mult), choice.requiredIntelligence * mult));
 
         if (choice.requiredMorale > 0f)
-        {
-            float req = choice.requiredMorale * mult;
-            highestReq = Mathf.Max(highestReq, req);
-            clues.Add(GetMoraleClue(req));
-        }
+            clues.Add(FormatWord(GetMoraleWord(choice.requiredMorale * mult), choice.requiredMorale * mult));
 
-        string joined = JoinCluesNaturally(clues);
-
-        if (includeIntensityCue && highestReq >= 3.5f)
-            return $"Pide {joined} (pesado)";
-
-        return $"Pide {joined}";
+        return string.Join(" · ", clues);
     }
 
-    string GetPowerClue(float req)
+    string FormatWord(string word, float req)
     {
-        if (req >= 3.5f) return "pegar muy fuerte";
-        if (req >= 2.0f) return "buena potencia";
-        return "algo de ataque";
+        if (uppercaseHighRequirement && req >= 3.5f)
+            return word.ToUpperInvariant();
+
+        return word;
     }
 
-    string GetDefenseClue(float req)
+    string GetPowerWord(float req)
     {
-        if (req >= 3.5f) return "aguantar de todo";
-        if (req >= 2.0f) return "buen blindaje";
-        return "algo de aguante";
+        if (req >= 3.5f) return "Devastacion";
+        if (req >= 2.0f) return "Potencia";
+        return "Fuerza";
     }
 
-    string GetAccuracyClue(float req)
+    string GetDefenseWord(float req)
     {
-        if (req >= 3.5f) return "no fallar ni un tiro";
-        if (req >= 2.0f) return "buena punteria";
-        return "algo de punteria";
+        if (req >= 3.5f) return "Fortaleza";
+        if (req >= 2.0f) return "Blindaje";
+        return "Resistencia";
     }
 
-    string GetIntelligenceClue(float req)
+    string GetAccuracyWord(float req)
     {
-        if (req >= 3.5f) return "cerebro de sobra";
-        if (req >= 2.0f) return "buena tactica";
-        return "un poco de astucia";
+        if (req >= 3.5f) return "Letalidad";
+        if (req >= 2.0f) return "Precision";
+        return "Punteria";
     }
 
-    string GetMoraleClue(float req)
+    string GetIntelligenceWord(float req)
     {
-        if (req >= 3.5f) return "coraje a prueba de balas";
-        if (req >= 2.0f) return "tropa firme";
-        return "ganas en la flota";
+        if (req >= 3.5f) return "Genio";
+        if (req >= 2.0f) return "Tactica";
+        return "Astucia";
     }
 
-    string JoinCluesNaturally(List<string> clues)
+    string GetMoraleWord(float req)
     {
-        if (clues.Count == 1)
-            return clues[0];
-
-        if (clues.Count == 2)
-            return $"{clues[0]} y {clues[1]}";
-
-        string allButLast = string.Join(", ", clues.GetRange(0, clues.Count - 1));
-        return $"{allButLast} y {clues[clues.Count - 1]}";
+        if (req >= 3.5f) return "Fanatismo";
+        if (req >= 2.0f) return "Coraje";
+        return "Moral";
     }
 
     public void Click()

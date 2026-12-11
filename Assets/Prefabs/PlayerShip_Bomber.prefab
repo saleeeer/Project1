@@ -61,10 +61,11 @@ Transform:
   m_GameObject: {fileID: 4912607222141858788}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.9254966, y: 1.972824, z: 0}
+  m_LocalPosition: {x: 8.6, y: 1.972824, z: 0}
   m_LocalScale: {x: 3.6832874, y: 3.6832874, z: 3.6832874}
   m_ConstrainProportionsScale: 1
   m_Children:
+  - {fileID: 2688261561320745812}
   - {fileID: 1785943870731493944}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -177,10 +178,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d297371d777350c478ee22faa667f2b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  activationChance: 0.25
+  activationChance: 0.382
   attackRateMultiplier: 0.8
   duration: 2
+  colorCooldownDuration: 0.65
   abilityActiveColor: {r: 1, g: 0.45, b: 0.15, a: 1}
+  overdrivePeakFlashColor: {r: 1, g: 0.92, b: 0.55, a: 1}
+  colorPulseSpeed: 14
+  overdriveScaleMultiplier: 1.32
+  scalePulseAmplitude: 0.1
+  engineShakeIntensity: 0.14
+  spawnOverdriveTrail: 1
 --- !u!114 &4284817729672330868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,3 +209,89 @@ MonoBehaviour:
   planetGlowAlpha: 0.35
   planetRingScale: 1.28
   planetRingAlpha: 0.75
+--- !u!1001 &2852623172091171984
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7596445142858351669}
+    m_Modifications:
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.6529
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.6529
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.6529
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 143.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.5104653
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.5104653
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.48931095
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.48931095
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -2.424
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394694, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.b
+      value: 0.972549
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394694, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.g
+      value: 0.8476836
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394694, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 204933629608394699, guid: f13cb24924304a249928372fe0df7214, type: 3}
+      propertyPath: m_Name
+      value: SmokeRocket
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f13cb24924304a249928372fe0df7214, type: 3}
+--- !u!4 &2688261561320745812 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
+  m_PrefabInstance: {fileID: 2852623172091171984}
+  m_PrefabAsset: {fileID: 0}
