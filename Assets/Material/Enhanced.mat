@@ -8,8 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Enhanced
-  m_Shader: {fileID: -6465566751694194690, guid: 7d52b00a337763449b987d820d3114b1,
-    type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 7d52b00a337763449b987d820d3114b1, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -42,12 +41,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Opacity: 0.909
+    - _Opacity: 1
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _TextureSpeed: 0
+    - _TextureSpeed: 0.99
     m_Colors:
-    - _Color: {r: 0, g: 76.761, b: 90.509636, a: 0}
+    - _Color: {r: 0, g: 139.98767, b: 637.34705, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &1889797787636300386
 MonoBehaviour:

@@ -68,9 +68,9 @@ Material:
     - _ZWriteControl: 0
     m_Colors:
     - _BorderColor: {r: 0.07604913, g: 0, b: 0.006198515, a: 0}
-    - _DotsColor: {r: 2.073155, g: 0, b: 0.044235963, a: 0}
+    - _DotsColor: {r: 3.3800445, g: 0.069022916, b: 0, a: 0}
     - _DotsTiling: {r: 101.76, g: 50.2, b: 0, a: 0}
-    - _NoiseSpeed: {r: 8.9, g: -0.21, b: 0, a: 0}
+    - _NoiseSpeed: {r: 0.73, g: -0.39, b: 0, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &3377781884460342450
 MonoBehaviour:
