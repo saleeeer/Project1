@@ -16,8 +16,10 @@ public class TrailerDirector : MonoBehaviour
 
     [Header("Camera")]
     public Camera mainCamera;
+    [Tooltip("Si esta activo, respeta exactamente el Orthographic Size que ya tiene Main Camera en la escena.")]
+    public bool keepSceneCameraSize = true;
     public float defaultOrthoSize = 11f;
-    public float zoomOrthoSize = 5.2f;
+    public float zoomOrthoSize = 11f;
     public float cameraSmoothSpeed = 5.5f;
 
     [Header("Scene Planets (Asignar en TrailerScene)")]
@@ -78,6 +80,12 @@ public class TrailerDirector : MonoBehaviour
         {
             targetCameraPos = mainCamera.transform.position;
             targetCameraSize = mainCamera.orthographicSize;
+
+            if (keepSceneCameraSize)
+            {
+                defaultOrthoSize = mainCamera.orthographicSize;
+                zoomOrthoSize = mainCamera.orthographicSize;
+            }
         }
 
         HideAllOverlaysImmediate();
@@ -85,7 +93,7 @@ public class TrailerDirector : MonoBehaviour
 
     void Start()
     {
-        // Desactivamos la IA autonoma para que no arruine los encuadres del trailer
+        // Desactivamos la IA autonoma en escena para que no arruine los encuadres del trailer
         AIShipController[] ais = FindObjectsOfType<AIShipController>();
         for (int i = 0; i < ais.Length; i++)
             ais[i].enabled = false;
@@ -158,11 +166,14 @@ public class TrailerDirector : MonoBehaviour
             dt * cameraSmoothSpeed
         );
 
-        mainCamera.orthographicSize = Mathf.Lerp(
-            mainCamera.orthographicSize,
-            targetCameraSize,
-            dt * cameraSmoothSpeed
-        );
+        if (!keepSceneCameraSize)
+        {
+            mainCamera.orthographicSize = Mathf.Lerp(
+                mainCamera.orthographicSize,
+                targetCameraSize,
+                dt * cameraSmoothSpeed
+            );
+        }
     }
 
     public void PlayFullTrailer()
@@ -242,7 +253,7 @@ public class TrailerDirector : MonoBehaviour
             ? hookEnemyPlanet.transform.position
             : Vector3.zero;
 
-        FocusCamera(focusPoint, zoomOrthoSize * 1.12f, instant: true);
+        FocusCamera(focusPoint, zoomOrthoSize, instant: true);
 
         // Defensores enemigos orbitando el planeta objetivo
         SpawnSquadron(hookEnemyPlanet, 1, 6, 2, 0, forceAbilities: false);
@@ -368,7 +379,7 @@ public class TrailerDirector : MonoBehaviour
         ShowTitleCard("DOS FACCIONES", "LA COALICION ZARN", 6.5f);
 
         Vector3 arenaCenter = zarnHomePlanet != null ? zarnHomePlanet.transform.position : Vector3.zero;
-        FocusCamera(arenaCenter, zoomOrthoSize * 0.88f, instant: true);
+        FocusCamera(arenaCenter, zoomOrthoSize, instant: true);
 
         // Escuadron de Zarn (Cazas con Overdrive 100% + Bombarderos con Rapid Fire 100%)
         List<ShipMovement> zarnFleet = SpawnSquadronAtPosition(
@@ -417,7 +428,7 @@ public class TrailerDirector : MonoBehaviour
         ShowTitleCard("TACTICAS OPUESTAS", "DOMINIO DE ETERION", 6.5f);
 
         Vector3 arenaCenter = eterionBasePlanet != null ? eterionBasePlanet.transform.position : Vector3.zero;
-        FocusCamera(arenaCenter, zoomOrthoSize * 0.88f, instant: true);
+        FocusCamera(arenaCenter, zoomOrthoSize, instant: true);
 
         // Formacion de Eterion con Nave Comando (Shield + Battle Aura) y Bombarderos EMP
         SpawnSquadronAtPosition(
@@ -456,7 +467,7 @@ public class TrailerDirector : MonoBehaviour
         if (targetSpecial != null)
         {
             targetSpecial.SetOwner(-1);
-            FocusCamera(targetSpecial.transform.position, zoomOrthoSize * 0.75f, instant: false);
+            FocusCamera(targetSpecial.transform.position, zoomOrthoSize, instant: false);
         }
 
         Vector3 spawnPos = targetSpecial != null
@@ -557,7 +568,7 @@ public class TrailerDirector : MonoBehaviour
         if (enemyBase != null)
         {
             enemyBase.SetOwner(1);
-            FocusCamera(enemyBase.transform.position, zoomOrthoSize * 1.02f, instant: false);
+            FocusCamera(enemyBase.transform.position, zoomOrthoSize, instant: false);
 
             List<ShipMovement> weakDefenders = SpawnSquadron(enemyBase, 1, 3, 1, 0, forceAbilities: false);
             for (int i = 0; i < weakDefenders.Count; i++)
@@ -661,12 +672,15 @@ public class TrailerDirector : MonoBehaviour
             return;
 
         targetCameraPos = new Vector3(worldPos.x, worldPos.y, mainCamera.transform.position.z);
-        targetCameraSize = orthoSize;
+
+        if (!keepSceneCameraSize)
+            targetCameraSize = orthoSize;
 
         if (instant)
         {
             mainCamera.transform.position = targetCameraPos;
-            mainCamera.orthographicSize = targetCameraSize;
+            if (!keepSceneCameraSize)
+                mainCamera.orthographicSize = targetCameraSize;
         }
     }
 
@@ -716,10 +730,17 @@ public class TrailerDirector : MonoBehaviour
         if (prefab == null)
             return;
 
+        Vector3 nativeScale = prefab.transform.localScale;
+
         for (int i = 0; i < count; i++)
         {
-            Vector2 offset = Random.insideUnitCircle * 1.1f;
+            Vector2 offset = Random.insideUnitCircle * 0.45f;
             GameObject obj = Instantiate(prefab, center + (Vector3)offset, Quaternion.identity);
+            obj.transform.localScale = nativeScale;
+
+            AIShipController ai = obj.GetComponent<AIShipController>();
+            if (ai != null)
+                ai.enabled = false;
 
             ShipMovement sm = obj.GetComponent<ShipMovement>();
             if (sm != null)
