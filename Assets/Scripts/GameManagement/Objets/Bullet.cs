@@ -7,20 +7,23 @@ public class Bullet : MonoBehaviour
 
     Transform target;
     ShipCombat shooter;
+    ShipCombat targetCombat;
+    ShipAbility[] shooterAbilities;
 
     public void Init(
         Transform targetTransform,
         float dmg,
         ShipCombat shooterCombat)
     {
-        target =
-            targetTransform;
+        target = targetTransform;
+        damage = dmg;
+        shooter = shooterCombat;
 
-        damage =
-            dmg;
+        if (target != null)
+            targetCombat = target.GetComponent<ShipCombat>();
 
-        shooter =
-            shooterCombat;
+        if (shooter != null)
+            shooterAbilities = shooter.GetComponents<ShipAbility>();
     }
 
     void Update()
@@ -31,42 +34,39 @@ public class Bullet : MonoBehaviour
             return;
         }
 
-        transform.position =
-            Vector3.MoveTowards(
-                transform.position,
-                target.position,
-                speed *
-                Time.deltaTime
-            );
+        Vector3 toTarget = target.position - transform.position;
+        float step = speed * Time.deltaTime;
 
-        if ((transform.position -
-             target.position).sqrMagnitude <
-            0.01f)
+        // Si el paso de este frame alcanza o supera el objetivo, impacta directamente
+        if (toTarget.sqrMagnitude <= Mathf.Max(0.01f, step * step))
         {
-            ShipCombat combat =
-                target.GetComponent<ShipCombat>();
+            transform.position = target.position;
+            OnImpact();
+            return;
+        }
 
-            if (combat != null)
+        transform.position += toTarget.normalized * step;
+    }
+
+    void OnImpact()
+    {
+        if (targetCombat == null && target != null)
+            targetCombat = target.GetComponent<ShipCombat>();
+
+        if (targetCombat != null)
+        {
+            if (shooterAbilities != null)
             {
-                ShipAbility shooterAbility =
-                    shooter != null
-                    ? shooter.GetComponent<ShipAbility>()
-                    : null;
-
-                if (shooterAbility != null)
+                for (int i = 0; i < shooterAbilities.Length; i++)
                 {
-                    shooterAbility.OnBulletHit(
-                        combat,
-                        damage
-                    );
+                    if (shooterAbilities[i] != null)
+                        shooterAbilities[i].OnBulletHit(targetCombat, damage);
                 }
-
-                combat.TakeDamage(
-                    damage
-                );
             }
 
-            Destroy(gameObject);
+            targetCombat.TakeDamage(damage);
         }
+
+        Destroy(gameObject);
     }
 }

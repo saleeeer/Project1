@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class AbilityFeedback : MonoBehaviour
 {
@@ -25,23 +26,75 @@ public class AbilityFeedback : MonoBehaviour
     [Header("Sprite Feedback")]
     public SpriteRenderer spriteRenderer;
 
-    GameObject persistentInstance;
-    Vector3 basePersistentScale = Vector3.one;
-    float currentScaleMultiplier = 1f;
-    float deployProgress = 1f;
-    float reactivePulse = 0f;
-    bool persistentActive = false;
+    // --- Caché de Renderers y Transform Base ---
+    private readonly List<SpriteRenderer> shipRenderers = new List<SpriteRenderer>();
+    private readonly List<Color> originalShipColors = new List<Color>();
+    private SpriteRenderer legibilityGlowRenderer;
+    private Color originalGlowColor = Color.white;
+    private bool renderersCached = false;
 
-    Color originalSpriteColor;
-    Coroutine flashCoroutine;
+    private Vector3 baseLocalScale = Vector3.one;
+    private bool baseScaleCached = false;
+
+    // --- Estado de Efecto Persistente (Auras / Escudos) ---
+    private GameObject persistentInstance;
+    private Vector3 basePersistentScale = Vector3.one;
+    private float currentScaleMultiplier = 1f;
+    private float deployProgress = 1f;
+    private float reactivePulse = 0f;
+    private bool persistentActive = false;
+
+    // --- Modificadores por Frame (Evitan colisiones entre habilidades) ---
+    private Vector3 frameScaleMultiplier = Vector3.one;
+    private Vector3 frameWorldOffset = Vector3.zero;
+    private Vector3 frameLocalOffset = Vector3.zero;
+    private float frameRotationZOffset = 0f;
+
+    private Vector3 appliedWorldOffset = Vector3.zero;
+    private Vector3 appliedLocalOffset = Vector3.zero;
+    private Quaternion appliedRotOffset = Quaternion.identity;
+
+    private bool hasActiveTint = false;
+    private Color currentTintColor = Color.white;
+    private float currentTintAlpha = 1f;
+    private bool hasActiveGlowTint = false;
+    private Color currentGlowTint = Color.white;
+
+    private Coroutine flashCoroutine;
+    private Shader cachedSpriteShader;
+
+    public Shader DefaultSpriteShader
+    {
+        get
+        {
+            if (cachedSpriteShader == null)
+                cachedSpriteShader = Shader.Find("Sprites/Default");
+            return cachedSpriteShader;
+        }
+    }
+
+    public IReadOnlyList<SpriteRenderer> ShipRenderers
+    {
+        get
+        {
+            EnsureRenderersCached();
+            return shipRenderers;
+        }
+    }
+
+    public SpriteRenderer PrimaryRenderer
+    {
+        get
+        {
+            EnsureRenderersCached();
+            return shipRenderers.Count > 0 ? shipRenderers[0] : spriteRenderer;
+        }
+    }
 
     void Awake()
     {
-        if (spriteRenderer == null)
-            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-
-        if (spriteRenderer != null)
-            originalSpriteColor = spriteRenderer.color;
+        CacheBaseScale();
+        EnsureRenderersCached();
 
         if (persistentPrefab != null)
         {
@@ -57,7 +110,64 @@ public class AbilityFeedback : MonoBehaviour
         }
     }
 
+    public void CacheBaseScale()
+    {
+        if (!baseScaleCached)
+        {
+            baseLocalScale = transform.localScale;
+            baseScaleCached = true;
+        }
+    }
+
+    public void EnsureRenderersCached(bool force = false)
+    {
+        if (renderersCached && !force)
+            return;
+
+        shipRenderers.Clear();
+        originalShipColors.Clear();
+        legibilityGlowRenderer = null;
+
+        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            SpriteRenderer sr = renderers[i];
+            if (sr == null)
+                continue;
+
+            // Ignorar el aura de legibilidad y el prefab persistente
+            if (persistentInstance != null && sr.transform.IsChildOf(persistentInstance.transform))
+                continue;
+
+            if (sr.gameObject.name == "LegibilityGlow")
+            {
+                legibilityGlowRenderer = sr;
+                originalGlowColor = sr.color;
+                continue;
+            }
+
+            shipRenderers.Add(sr);
+            originalShipColors.Add(sr.color);
+        }
+
+        if (spriteRenderer == null && shipRenderers.Count > 0)
+            spriteRenderer = shipRenderers[0];
+
+        renderersCached = shipRenderers.Count > 0;
+    }
+
     void Update()
+    {
+        UpdatePersistentAnimation();
+    }
+
+    void LateUpdate()
+    {
+        ApplyFrameTransformModifiers();
+        ApplyFrameColorModifiers();
+    }
+
+    void UpdatePersistentAnimation()
     {
         if (!persistentActive || persistentInstance == null || !animatePersistentScale)
             return;
@@ -76,6 +186,143 @@ public class AbilityFeedback : MonoBehaviour
         float finalMult = currentScaleMultiplier * deployMult * breatheMult * (1f + reactivePulse);
 
         persistentInstance.transform.localScale = basePersistentScale * finalMult;
+    }
+
+    void ApplyFrameTransformModifiers()
+    {
+        // 1. Revertir offsets del frame anterior antes de aplicar los nuevos
+        if (appliedWorldOffset != Vector3.zero)
+        {
+            transform.position -= appliedWorldOffset;
+            appliedWorldOffset = Vector3.zero;
+        }
+
+        if (appliedLocalOffset != Vector3.zero)
+        {
+            transform.localPosition -= appliedLocalOffset;
+            appliedLocalOffset = Vector3.zero;
+        }
+
+        if (appliedRotOffset != Quaternion.identity)
+        {
+            transform.localRotation *= Quaternion.Inverse(appliedRotOffset);
+            appliedRotOffset = Quaternion.identity;
+        }
+
+        // 2. Aplicar escala combinada sobre la base real
+        if (baseScaleCached)
+        {
+            transform.localScale = new Vector3(
+                baseLocalScale.x * frameScaleMultiplier.x,
+                baseLocalScale.y * frameScaleMultiplier.y,
+                baseLocalScale.z * frameScaleMultiplier.z
+            );
+        }
+
+        // 3. Aplicar nuevos offsets de posición y rotación
+        if (frameWorldOffset != Vector3.zero)
+        {
+            transform.position += frameWorldOffset;
+            appliedWorldOffset = frameWorldOffset;
+        }
+
+        if (frameLocalOffset != Vector3.zero)
+        {
+            transform.localPosition += frameLocalOffset;
+            appliedLocalOffset = frameLocalOffset;
+        }
+
+        if (!Mathf.Approximately(frameRotationZOffset, 0f))
+        {
+            appliedRotOffset = Quaternion.Euler(0f, 0f, frameRotationZOffset);
+            transform.localRotation *= appliedRotOffset;
+        }
+
+        // 4. Resetear acumuladores para el siguiente frame
+        frameScaleMultiplier = Vector3.one;
+        frameWorldOffset = Vector3.zero;
+        frameLocalOffset = Vector3.zero;
+        frameRotationZOffset = 0f;
+    }
+
+    void ApplyFrameColorModifiers()
+    {
+        if (!renderersCached)
+            return;
+
+        if (hasActiveTint)
+        {
+            for (int i = 0; i < shipRenderers.Count; i++)
+            {
+                if (shipRenderers[i] == null) continue;
+                Color c = currentTintColor;
+                c.a = currentTintAlpha;
+                shipRenderers[i].color = c;
+            }
+            hasActiveTint = false;
+        }
+        else if (flashCoroutine == null)
+        {
+            for (int i = 0; i < shipRenderers.Count; i++)
+            {
+                if (shipRenderers[i] != null && i < originalShipColors.Count)
+                    shipRenderers[i].color = originalShipColors[i];
+            }
+        }
+
+        if (legibilityGlowRenderer != null)
+        {
+            if (hasActiveGlowTint)
+            {
+                legibilityGlowRenderer.color = currentGlowTint;
+                hasActiveGlowTint = false;
+            }
+            else
+            {
+                legibilityGlowRenderer.color = originalGlowColor;
+            }
+        }
+    }
+
+    // --- API para Habilidades (Acumuladores por frame) ---
+
+    public void AddScaleMultiplier(float multX, float multY)
+    {
+        frameScaleMultiplier.x *= multX;
+        frameScaleMultiplier.y *= multY;
+    }
+
+    public void AddWorldOffset(Vector3 offset)
+    {
+        frameWorldOffset += offset;
+    }
+
+    public void AddLocalOffset(Vector3 offset)
+    {
+        frameLocalOffset += offset;
+    }
+
+    public void AddRotationZOffset(float zDegrees)
+    {
+        frameRotationZOffset += zDegrees;
+    }
+
+    public void SetFrameTint(Color targetColor, float blend, float alpha = 1f)
+    {
+        EnsureRenderersCached();
+        Color baseRef = originalShipColors.Count > 0 ? originalShipColors[0] : Color.white;
+        currentTintColor = Color.Lerp(baseRef, targetColor, Mathf.Clamp01(blend));
+        currentTintAlpha = Mathf.Clamp01(alpha);
+        hasActiveTint = true;
+    }
+
+    public void SetFrameGlowTint(Color glowColor, float blend)
+    {
+        if (legibilityGlowRenderer == null)
+            return;
+
+        currentGlowTint = Color.Lerp(originalGlowColor, glowColor, Mathf.Clamp01(blend));
+        hasActiveGlowTint = true;
     }
 
     float EvaluateDeployCurve(float t)
@@ -97,17 +344,23 @@ public class AbilityFeedback : MonoBehaviour
 
     public void SyncOriginalColor(Color color)
     {
-        originalSpriteColor = color;
-        if (flashCoroutine == null && spriteRenderer != null)
-            spriteRenderer.color = color;
+        EnsureRenderersCached();
+        for (int i = 0; i < originalShipColors.Count; i++)
+            originalShipColors[i] = color;
+
+        if (flashCoroutine == null)
+        {
+            for (int i = 0; i < shipRenderers.Count; i++)
+            {
+                if (shipRenderers[i] != null)
+                    shipRenderers[i].color = color;
+            }
+        }
     }
 
     Vector3 GetAnchorPosition()
     {
-        if (effectAnchor != null)
-            return effectAnchor.position;
-
-        return transform.position;
+        return effectAnchor != null ? effectAnchor.position : transform.position;
     }
 
     public void SetPersistent(bool active, float scaleMultiplier = 1f)
@@ -149,6 +402,26 @@ public class AbilityFeedback : MonoBehaviour
             persistentInstance.transform.localScale = basePersistentScale * currentScaleMultiplier;
     }
 
+    public void SetPersistentSortingAboveShip(int orderOffset = 5)
+    {
+        if (persistentInstance == null)
+            return;
+
+        SpriteRenderer mainSr = PrimaryRenderer;
+        int baseOrder = mainSr != null ? mainSr.sortingOrder : 0;
+        int layerId = mainSr != null ? mainSr.sortingLayerID : 0;
+
+        Renderer[] renderers = persistentInstance.GetComponentsInChildren<Renderer>(true);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] != null)
+            {
+                renderers[i].sortingLayerID = layerId;
+                renderers[i].sortingOrder = baseOrder + orderOffset;
+            }
+        }
+    }
+
     public void PulsePersistentScale(float impulse = 0.14f)
     {
         if (!persistentActive || persistentInstance == null)
@@ -162,12 +435,7 @@ public class AbilityFeedback : MonoBehaviour
         if (oneShotPrefab == null)
             return;
 
-        GameObject effect = Instantiate(
-            oneShotPrefab,
-            GetAnchorPosition(),
-            Quaternion.identity
-        );
-
+        GameObject effect = Instantiate(oneShotPrefab, GetAnchorPosition(), Quaternion.identity);
         Destroy(effect, 3f);
     }
 
@@ -176,56 +444,28 @@ public class AbilityFeedback : MonoBehaviour
         if (prefab == null)
             return;
 
-        GameObject effect = Instantiate(
-            prefab,
-            position,
-            Quaternion.identity
-        );
-
+        GameObject effect = Instantiate(prefab, position, Quaternion.identity);
         Destroy(effect, 3f);
-    }
-
-    public void SetSpriteFeedback(bool active, Color color, float alpha)
-    {
-        if (spriteRenderer == null)
-            return;
-
-        if (active)
-        {
-            spriteRenderer.color = new Color(
-                color.r,
-                color.g,
-                color.b,
-                Mathf.Clamp01(alpha)
-            );
-        }
-        else
-        {
-            StopSpriteFlash();
-            RestoreSpriteColor();
-        }
     }
 
     public void PlaySpriteFlash(Color color, float alpha, float duration)
     {
-        if (spriteRenderer == null)
+        EnsureRenderersCached();
+        if (shipRenderers.Count == 0)
             return;
 
         StopSpriteFlash();
-
-        flashCoroutine = StartCoroutine(
-            SpriteFlashRoutine(color, alpha, duration)
-        );
+        flashCoroutine = StartCoroutine(SpriteFlashRoutine(color, alpha, duration));
     }
 
     IEnumerator SpriteFlashRoutine(Color color, float alpha, float duration)
     {
-        spriteRenderer.color = new Color(
-            color.r,
-            color.g,
-            color.b,
-            Mathf.Clamp01(alpha)
-        );
+        Color flashCol = new Color(color.r, color.g, color.b, Mathf.Clamp01(alpha));
+        for (int i = 0; i < shipRenderers.Count; i++)
+        {
+            if (shipRenderers[i] != null)
+                shipRenderers[i].color = flashCol;
+        }
 
         yield return new WaitForSeconds(duration);
 
@@ -244,7 +484,27 @@ public class AbilityFeedback : MonoBehaviour
 
     public void RestoreSpriteColor()
     {
-        if (spriteRenderer != null)
-            spriteRenderer.color = originalSpriteColor;
+        hasActiveTint = false;
+        hasActiveGlowTint = false;
+
+        for (int i = 0; i < shipRenderers.Count; i++)
+        {
+            if (shipRenderers[i] != null && i < originalShipColors.Count)
+                shipRenderers[i].color = originalShipColors[i];
+        }
+
+        if (legibilityGlowRenderer != null)
+            legibilityGlowRenderer.color = originalGlowColor;
+    }
+
+    void OnDisable()
+    {
+        StopSpriteFlash();
+        frameScaleMultiplier = Vector3.one;
+        frameWorldOffset = Vector3.zero;
+        frameLocalOffset = Vector3.zero;
+        frameRotationZOffset = 0f;
+        ApplyFrameTransformModifiers();
+        RestoreSpriteColor();
     }
 }

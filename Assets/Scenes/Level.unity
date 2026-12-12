@@ -904,8 +904,8 @@ MonoBehaviour:
   minPlanetDistance: 60
   spawnAllSpecialPlanets: 1
   minSpecialPlanetDistance: 12
-  connectionDistance: 50
-  maxConnectionsPerPlanet: 10
+  connectionDistance: 150
+  maxConnectionsPerPlanet: 4
   allPlanets: []
 --- !u!4 &233988301
 Transform:

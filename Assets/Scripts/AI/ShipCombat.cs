@@ -22,9 +22,8 @@ public class ShipCombat : MonoBehaviour
     float lastAttackTime;
 
     ShipMovement movement;
-    ShipAbility ability;
-    SpriteRenderer shipSprite;
-    Vector3 baseScale;
+    ShipAbility[] abilities;
+    AbilityFeedback feedback;
     Coroutine flashRoutine;
 
     float empEndTime;
@@ -34,9 +33,10 @@ public class ShipCombat : MonoBehaviour
     void Awake()
     {
         movement = GetComponent<ShipMovement>();
-        ability = GetComponent<ShipAbility>();
-        shipSprite = GetComponentInChildren<SpriteRenderer>();
-        baseScale = transform.localScale;
+        abilities = GetComponents<ShipAbility>();
+        feedback = GetComponent<AbilityFeedback>();
+        if (feedback == null)
+            feedback = gameObject.AddComponent<AbilityFeedback>();
 
         maxHealth = baseHealth;
         currentHealth = maxHealth;
@@ -78,8 +78,14 @@ public class ShipCombat : MonoBehaviour
 
         float rate = attackRate;
 
-        if (ability != null)
-            rate *= ability.GetAttackRateMultiplier();
+        if (abilities != null)
+        {
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                if (abilities[i] != null)
+                    rate *= abilities[i].GetAttackRateMultiplier();
+            }
+        }
 
         rate *= GetAllyAttackRateMultiplier();
         rate *= GetExternalAttackRateMultiplier();
@@ -93,14 +99,25 @@ public class ShipCombat : MonoBehaviour
 
         float damage = CalculateDamage(target);
 
-        if (ability != null && ability.TrySpecialAttack(target, damage))
-            return;
+        if (abilities != null)
+        {
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                if (abilities[i] != null && abilities[i].TrySpecialAttack(target, damage))
+                    return;
+            }
+        }
 
         SpawnBullet(target, damage);
 
-        BomberMissileBarrage bomberAbility = GetComponent<BomberMissileBarrage>();
-        if (bomberAbility != null)
-            bomberAbility.TryActivateRapidFire();
+        if (abilities != null)
+        {
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                if (abilities[i] != null)
+                    abilities[i].OnAttackFired();
+            }
+        }
     }
 
     public void SpawnBullet(ShipCombat target, float damage)
@@ -150,8 +167,14 @@ public class ShipCombat : MonoBehaviour
             damage *= attackerStats.GetCritDamageMultiplier();
         }
 
-        if (ability != null)
-            damage *= ability.GetDamageMultiplier();
+        if (abilities != null)
+        {
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                if (abilities[i] != null)
+                    damage *= abilities[i].GetDamageMultiplier();
+            }
+        }
 
         damage *= GetAllyDamageMultiplier();
 
@@ -164,10 +187,16 @@ public class ShipCombat : MonoBehaviour
     {
         SyncMaxHealthWithStats(false);
 
-        if (ability != null && ability.TryEvadeDamage(amount))
+        if (abilities != null)
         {
-            TriggerFlash(new Color(0.35f, 0.95f, 1f, 0.7f), 1.08f);
-            return;
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                if (abilities[i] != null && abilities[i].TryEvadeDamage(amount))
+                {
+                    TriggerFlash(new Color(0.35f, 0.95f, 1f, 0.7f), 1.08f);
+                    return;
+                }
+            }
         }
 
         amount *= GetIncomingDamageMultiplier();
@@ -192,17 +221,24 @@ public class ShipCombat : MonoBehaviour
 
     IEnumerator HitFeedbackRoutine(Color flashColor, float scalePunch)
     {
-        if (shipSprite != null)
-            shipSprite.color = flashColor;
+        float duration = 0.08f;
+        float elapsed = 0f;
 
-        transform.localScale = baseScale * scalePunch;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float punch = Mathf.Lerp(scalePunch, 1f, t);
 
-        yield return new WaitForSeconds(0.08f);
+            if (feedback != null)
+            {
+                feedback.AddScaleMultiplier(punch, punch);
+                feedback.SetFrameTint(flashColor, 1f - t, flashColor.a);
+            }
 
-        if (shipSprite != null)
-            shipSprite.color = Color.white;
+            yield return null;
+        }
 
-        transform.localScale = baseScale;
         flashRoutine = null;
     }
 
@@ -220,12 +256,13 @@ public class ShipCombat : MonoBehaviour
             if (ship == null || ship == movement || ship.empireIndex != movement.empireIndex)
                 continue;
 
-            ShipAbility allyAbility = ship.GetComponent<ShipAbility>();
-            if (allyAbility == null)
-                continue;
-
-            float multiplier = allyAbility.GetAllyDamageMultiplier(transform.position);
-            bestMultiplier = Mathf.Max(bestMultiplier, multiplier);
+            ShipAbility[] allyAbilities = ship.GetComponents<ShipAbility>();
+            for (int i = 0; i < allyAbilities.Length; i++)
+            {
+                if (allyAbilities[i] == null) continue;
+                float multiplier = allyAbilities[i].GetAllyDamageMultiplier(transform.position);
+                bestMultiplier = Mathf.Max(bestMultiplier, multiplier);
+            }
         }
 
         return bestMultiplier;
@@ -243,12 +280,13 @@ public class ShipCombat : MonoBehaviour
             if (ship == null || ship == movement || ship.empireIndex != movement.empireIndex)
                 continue;
 
-            ShipAbility allyAbility = ship.GetComponent<ShipAbility>();
-            if (allyAbility == null)
-                continue;
-
-            float multiplier = allyAbility.GetAllyAttackRateMultiplier(transform.position);
-            bestMultiplier = Mathf.Max(bestMultiplier, multiplier);
+            ShipAbility[] allyAbilities = ship.GetComponents<ShipAbility>();
+            for (int i = 0; i < allyAbilities.Length; i++)
+            {
+                if (allyAbilities[i] == null) continue;
+                float multiplier = allyAbilities[i].GetAllyAttackRateMultiplier(transform.position);
+                bestMultiplier = Mathf.Max(bestMultiplier, multiplier);
+            }
         }
 
         return bestMultiplier;
@@ -266,12 +304,13 @@ public class ShipCombat : MonoBehaviour
             if (ship == null || ship == movement || ship.empireIndex != movement.empireIndex)
                 continue;
 
-            ShipAbility allyAbility = ship.GetComponent<ShipAbility>();
-            if (allyAbility == null)
-                continue;
-
-            float multiplier = allyAbility.GetIncomingDamageMultiplier(transform.position);
-            bestMultiplier = Mathf.Min(bestMultiplier, multiplier);
+            ShipAbility[] allyAbilities = ship.GetComponents<ShipAbility>();
+            for (int i = 0; i < allyAbilities.Length; i++)
+            {
+                if (allyAbilities[i] == null) continue;
+                float multiplier = allyAbilities[i].GetIncomingDamageMultiplier(transform.position);
+                bestMultiplier = Mathf.Min(bestMultiplier, multiplier);
+            }
         }
 
         return bestMultiplier;

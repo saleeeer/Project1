@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class CommanderEnergyShield : ShipAbility
@@ -17,43 +18,27 @@ public class CommanderEnergyShield : ShipAbility
     public float absorbPulseImpulse = 0.14f;
     public float absorbPulseCooldown = 0.18f;
 
-    AbilityFeedback feedback;
-    float lastAppliedScale = -1f;
-    float lastAbsorbPulseTime = -10f;
-
-    void Awake()
-    {
-        feedback = GetComponent<AbilityFeedback>();
-    }
+    private float lastAppliedScale = -1f;
+    private float lastAbsorbPulseTime = -10f;
 
     void Start()
     {
-        if (feedback != null)
-        {
-            float scaleMult = GetRadiusScaleMultiplier();
-            lastAppliedScale = scaleMult;
-            feedback.SetPersistent(true, scaleMult);
-            ForceShieldAboveShip();
-        }
+        float scaleMult = GetRadiusScaleMultiplier();
+        lastAppliedScale = scaleMult;
+        feedback.SetPersistent(true, scaleMult);
+        feedback.SetPersistentSortingAboveShip(5);
 
         if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.energyShieldSound
-            );
-        }
+            PlayAbilitySound(AudioManager.Instance.energyShieldSound);
     }
 
     void Update()
     {
-        if (feedback != null)
+        float targetScale = GetRadiusScaleMultiplier();
+        if (!Mathf.Approximately(targetScale, lastAppliedScale))
         {
-            float targetScale = GetRadiusScaleMultiplier();
-            if (!Mathf.Approximately(targetScale, lastAppliedScale))
-            {
-                lastAppliedScale = targetScale;
-                feedback.SetPersistentScaleMultiplier(targetScale);
-            }
+            lastAppliedScale = targetScale;
+            feedback.SetPersistentScaleMultiplier(targetScale);
         }
     }
 
@@ -63,27 +48,11 @@ public class CommanderEnergyShield : ShipAbility
         return Mathf.Max(0.05f, ratio * visualScaleFactor);
     }
 
-    void ForceShieldAboveShip()
-    {
-        SpriteRenderer shipRenderer = GetComponentInChildren<SpriteRenderer>();
-        int baseOrder = shipRenderer != null ? shipRenderer.sortingOrder : 0;
-        int layerId = shipRenderer != null ? shipRenderer.sortingLayerID : 0;
-
-        foreach (Renderer r in feedback.GetComponentsInChildren<Renderer>(true))
-        {
-            if (r == shipRenderer) continue;
-            r.sortingLayerID = layerId;
-            r.sortingOrder = baseOrder + 5;
-        }
-    }
-
     public override float GetIncomingDamageMultiplier(Vector3 allyPosition)
     {
-        float distance = Vector2.Distance(transform.position, allyPosition);
-
-        if (distance <= shieldRadius)
+        if (Vector2.Distance(transform.position, allyPosition) <= shieldRadius)
         {
-            if (feedback != null && Time.time - lastAbsorbPulseTime >= absorbPulseCooldown)
+            if (Time.time - lastAbsorbPulseTime >= absorbPulseCooldown)
             {
                 lastAbsorbPulseTime = Time.time;
                 feedback.PulsePersistentScale(absorbPulseImpulse);

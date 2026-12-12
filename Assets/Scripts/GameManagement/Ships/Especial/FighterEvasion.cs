@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 
 public class FighterEvasion : ShipAbility
 {
@@ -10,10 +9,8 @@ public class FighterEvasion : ShipAbility
 
     [Header("Sprite Feedback")]
     public Color evadeColor = new Color(0.55f, 0.95f, 1f, 1f);
-
     [Range(0f, 1f)]
     public float evadeAlpha = 0.28f;
-
     public float feedbackDuration = 0.34f;
 
     [Header("Exaggerated Phase-Dodge VFX")]
@@ -26,59 +23,7 @@ public class FighterEvasion : ShipAbility
     public float decoySpreadDistance = 1.15f;
     public float decoyLifetime = 0.32f;
 
-    AbilityFeedback feedback;
-
-    readonly List<SpriteRenderer> shipRenderers = new List<SpriteRenderer>();
-    bool colorsCached = false;
-
-    Vector3 baseScale = Vector3.one;
-    bool baseScaleCached = false;
-
-    Coroutine evadeRoutine;
-    Shader cachedSpriteShader;
-
-    void Awake()
-    {
-        feedback = GetComponent<AbilityFeedback>();
-        cachedSpriteShader = Shader.Find("Sprites/Default");
-        CacheBaseScale();
-    }
-
-    void Start()
-    {
-        CacheShipRenderers(force: true);
-    }
-
-    void CacheBaseScale()
-    {
-        if (!baseScaleCached)
-        {
-            baseScale = transform.localScale;
-            baseScaleCached = true;
-        }
-    }
-
-    void CacheShipRenderers(bool force = false)
-    {
-        if (colorsCached && !force)
-            return;
-
-        if (evadeRoutine != null)
-            return;
-
-        shipRenderers.Clear();
-
-        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
-        {
-            if (renderers[i] == null || renderers[i].gameObject.name == "LegibilityGlow")
-                continue;
-
-            shipRenderers.Add(renderers[i]);
-        }
-
-        colorsCached = shipRenderers.Count > 0;
-    }
+    private Coroutine evadeRoutine;
 
     public override bool TryEvadeDamage(float damage)
     {
@@ -86,27 +31,13 @@ public class FighterEvasion : ShipAbility
 
         if (evade)
         {
-            CacheBaseScale();
-            if (!colorsCached)
-                CacheShipRenderers(force: true);
-
-            if (feedback != null)
-                feedback.PlayOneShot();
+            feedback.PlayOneShot();
 
             if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySFX(
-                    AudioManager.Instance.evadeSound,
-                    true,
-                    Random.Range(1.08f, 1.24f)
-                );
-            }
+                PlayAbilitySound(AudioManager.Instance.evadeSound, true, Random.Range(1.08f, 1.24f));
 
             if (evadeRoutine != null)
-            {
                 StopCoroutine(evadeRoutine);
-                RestoreVisuals();
-            }
 
             evadeRoutine = StartCoroutine(PhaseDodgeRoutine());
         }
@@ -129,7 +60,6 @@ public class FighterEvasion : ShipAbility
 
         float dur = Mathf.Max(0.12f, feedbackDuration);
         float elapsed = 0f;
-        Vector3 prevDodgeOffset = Vector3.zero;
 
         while (elapsed < dur)
         {
@@ -137,51 +67,31 @@ public class FighterEvasion : ShipAbility
             float t = Mathf.Clamp01(elapsed / dur);
             float dodgeCurve = Mathf.Sin(t * Mathf.PI);
 
-            transform.position -= prevDodgeOffset;
-            prevDodgeOffset = lateralDir * (sidestepDistance * dodgeCurve);
-            transform.position += prevDodgeOffset;
+            feedback.AddWorldOffset(lateralDir * (sidestepDistance * dodgeCurve));
 
             if (doBarrelRollScale)
             {
                 float rollCos = Mathf.Cos(t * Mathf.PI * 2f);
                 float widthFactor = Mathf.Lerp(0.22f, 1.18f, (rollCos + 1f) * 0.5f);
                 float lengthFactor = 1f + dodgeCurve * 0.22f;
-
-                transform.localScale = new Vector3(
-                    baseScale.x * widthFactor,
-                    baseScale.y * lengthFactor,
-                    baseScale.z
-                );
+                feedback.AddScaleMultiplier(widthFactor, lengthFactor);
             }
 
             float phaseBlend = Mathf.Sin(t * Mathf.PI);
             Color phaseTint = Color.Lerp(evadeColor, Color.white, phaseBlend * 0.55f);
-            phaseTint.a = Mathf.Lerp(1f, Mathf.Clamp01(evadeAlpha), phaseBlend);
+            float targetAlpha = Mathf.Lerp(1f, Mathf.Clamp01(evadeAlpha), phaseBlend);
 
-            for (int i = 0; i < shipRenderers.Count; i++)
-            {
-                if (shipRenderers[i] == null)
-                    continue;
-
-                Color c = Color.Lerp(Color.white, phaseTint, phaseBlend);
-                c.a = phaseTint.a;
-                shipRenderers[i].color = c;
-            }
+            feedback.SetFrameTint(phaseTint, phaseBlend, targetAlpha);
 
             yield return null;
         }
 
-        transform.position -= prevDodgeOffset;
-        RestoreVisuals();
         evadeRoutine = null;
     }
 
     void SpawnHologramDecoy(Vector3 direction, float initialAlpha)
     {
-        if (shipRenderers.Count == 0)
-            return;
-
-        SpriteRenderer sourceSr = shipRenderers[0];
+        SpriteRenderer sourceSr = feedback.PrimaryRenderer;
         if (sourceSr == null || sourceSr.sprite == null)
             return;
 
@@ -207,10 +117,10 @@ public class FighterEvasion : ShipAbility
         ringObj.transform.position = transform.position;
 
         LineRenderer lr = ringObj.AddComponent<LineRenderer>();
-        if (cachedSpriteShader != null)
-            lr.material = new Material(cachedSpriteShader);
+        if (feedback.DefaultSpriteShader != null)
+            lr.material = new Material(feedback.DefaultSpriteShader);
 
-        SpriteRenderer mainSr = shipRenderers.Count > 0 ? shipRenderers[0] : null;
+        SpriteRenderer mainSr = feedback.PrimaryRenderer;
         if (mainSr != null)
         {
             lr.sortingLayerID = mainSr.sortingLayerID;
@@ -221,18 +131,6 @@ public class FighterEvasion : ShipAbility
         ring.Init(lr, null, Color.white, evadeColor, 0.15f, 1.45f, 0.16f, 0.25f);
     }
 
-    void RestoreVisuals()
-    {
-        for (int i = 0; i < shipRenderers.Count; i++)
-        {
-            if (shipRenderers[i] != null)
-                shipRenderers[i].color = Color.white;
-        }
-
-        if (baseScaleCached)
-            transform.localScale = baseScale;
-    }
-
     void OnDisable()
     {
         if (evadeRoutine != null)
@@ -240,8 +138,5 @@ public class FighterEvasion : ShipAbility
             StopCoroutine(evadeRoutine);
             evadeRoutine = null;
         }
-
-        if (colorsCached)
-            RestoreVisuals();
     }
 }

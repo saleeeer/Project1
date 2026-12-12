@@ -8,7 +8,7 @@ public class EventChoiceButton : MonoBehaviour
 
     [Header("Hint Style")]
     [Tooltip("Color fijo de terminal/HUD para que la pista tenga estilo propio sin revelar si ganas o perdes.")]
-    public string hintHexColor = "#7DD3FC";
+    public string hintHexColor = "#FF9AA2";
     [Tooltip("Muestra en MAYUSCULAS cuando la exigencia es alta (>= 3.5).")]
     public bool uppercaseHighRequirement = true;
 
@@ -17,6 +17,9 @@ public class EventChoiceButton : MonoBehaviour
     public void Setup(EventChoiceData choice)
     {
         currentChoice = choice;
+
+        if (EventUIManager.Instance != null)
+            EventUIManager.Instance.ApplyHologramEffect(buttonText);
 
         float mult = EventUIManager.Instance != null
             ? EventUIManager.Instance.GetChoiceRequirementMultiplier(choice)

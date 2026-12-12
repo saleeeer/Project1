@@ -18,7 +18,7 @@ public class TrailerDirector : MonoBehaviour
     public Camera mainCamera;
     public float defaultOrthoSize = 11f;
     public float zoomOrthoSize = 5.2f;
-    public float cameraSmoothSpeed = 4.5f;
+    public float cameraSmoothSpeed = 5.5f;
 
     [Header("Scene Planets (Asignar en TrailerScene)")]
     [Tooltip("Planeta base de la Coalicion Zarn (Empire 0).")]
@@ -41,7 +41,7 @@ public class TrailerDirector : MonoBehaviour
     [Header("UI & HUD References")]
     [Tooltip("Canvas principal del gameplay (se oculta en el cierre 0:53 - 1:00).")]
     public GameObject gameplayHUDRoot;
-    [Tooltip("Cursor falso opcional para animar la duda entre opciones en el climax.")]
+    [Tooltip("Cursor falso para animar la duda entre opciones en el climax.")]
     public RectTransform fakeTrailerCursor;
 
     [Header("Title Cards & Closing CTA UI")]
@@ -85,11 +85,19 @@ public class TrailerDirector : MonoBehaviour
 
     void Start()
     {
-        // En la escena de trailer nos aseguramos de tener recursos infinitos y cero interferencia de IA aleatoria
+        // Desactivamos la IA autonoma para que no arruine los encuadres del trailer
+        AIShipController[] ais = FindObjectsOfType<AIShipController>();
+        for (int i = 0; i < ais.Length; i++)
+            ais[i].enabled = false;
+
+        // Desactivamos eventos aleatorios automaticos; los dispara el TrailerDirector
+        if (StoryEventManager.Instance != null)
+            StoryEventManager.Instance.enabled = false;
+
         if (GameManager.Instance != null)
         {
             GameManager.Instance.playerEmpireIndex = 0;
-            GameManager.Instance.maxShipsPerEmpire = 200;
+            GameManager.Instance.maxShipsPerEmpire = 250;
             GameManager.Instance.AddCredits(0, 99999);
             GameManager.Instance.AddCredits(1, 99999);
         }
@@ -195,7 +203,6 @@ public class TrailerDirector : MonoBehaviour
         // 0:00 - 0:06 | El Gancho
         yield return StartCoroutine(Beat1_TheHook());
 
-        // Cierra evento y retoma beat
         if (EventUIManager.Instance != null && EventUIManager.Instance.IsEventOpen)
             EventUIManager.Instance.HideEvent();
 
@@ -235,39 +242,32 @@ public class TrailerDirector : MonoBehaviour
             ? hookEnemyPlanet.transform.position
             : Vector3.zero;
 
-        FocusCamera(focusPoint, zoomOrthoSize * 1.15f, instant: true);
+        FocusCamera(focusPoint, zoomOrthoSize * 1.12f, instant: true);
 
-        // Defensores enemigos alrededor del planeta objetivo
-        List<ShipMovement> defenders = SpawnSquadron(hookEnemyPlanet, 1, 5, 2, 0, forceAbilities: false);
+        // Defensores enemigos orbitando el planeta objetivo
+        SpawnSquadron(hookEnemyPlanet, 1, 6, 2, 0, forceAbilities: false);
 
         // Flota grande atacante de Cazas y Bombarderos chocando desde el flanco
-        Vector3 attackOrigin = focusPoint + new Vector3(-6.5f, -1.8f, 0f);
+        Vector3 attackOrigin = focusPoint + new Vector3(-5.8f, -1.4f, 0f);
         List<ShipMovement> attackers = SpawnSquadronAtPosition(
             attackOrigin,
-            zarnHomePlanet,
+            null,
             0,
-            8,
+            9,
             4,
             0,
             forceAbilities: true
         );
 
-        // Ordenamos a todos entrar en rango de choque inmediato
-        for (int i = 0; i < attackers.Count; i++)
-        {
-            if (attackers[i] != null && hookEnemyPlanet != null)
-            {
-                attackers[i].currentPlanet = zarnHomePlanet;
-                attackers[i].isOrbiting = false;
-                attackers[i].path.Clear();
-                attackers[i].path.Add(hookEnemyPlanet);
-            }
-        }
+        // Esperamos 1 frame para que ShipMovement.Start() no los reubique en orbita
+        yield return null;
 
-        // Deja correr la batalla intensa durante 4.2 segundos sin texto
+        OrderDirectAssault(attackers, hookEnemyPlanet);
+
+        // Batalla intensa durante 4.2 segundos sin texto
         yield return new WaitForSeconds(4.2f);
 
-        // Corte abrupto: efecto de alarma/glitch y congelamiento con Evento Galactico
+        // Corte abrupto: alarma/glitch y congelamiento con Evento Galactico
         if (trailerMusicSource != null)
             trailerMusicSource.Pause();
 
@@ -275,13 +275,9 @@ public class TrailerDirector : MonoBehaviour
             AudioManager.Instance.PlaySFX(glitchAlarmClip, false, 1f);
 
         if (EventUIManager.Instance != null && hookEvent != null)
-        {
             EventUIManager.Instance.ShowEvent(hookEvent, zarnHomePlanet);
-        }
         else
-        {
             Time.timeScale = 0f;
-        }
 
         yield return new WaitForSecondsRealtime(1.8f);
 
@@ -306,8 +302,9 @@ public class TrailerDirector : MonoBehaviour
                 neutralTargetPlanets[i].SetOwner(-1);
         }
 
-        // Preparamos una flota nutrida en el planeta base para enviar en oleadas de 1, 4 y 8
+        // Flota en planeta base lista para dividir en grupos de 1, 4 y 8
         SpawnSquadron(zarnHomePlanet, 0, 10, 3, 1, forceAbilities: false);
+        yield return null;
 
         ShowTitleCard("CONQUISTA SISTEMAS", "", 5.5f);
 
@@ -317,7 +314,7 @@ public class TrailerDirector : MonoBehaviour
         {
             int count = groupSizes[step];
 
-            // Selecciona el tamaño en la UI del juego para que se vea en camara
+            // Selecciona el tamano en la UI del juego para que se vea en camara
             if (FleetSelectorUI.Instance != null)
             {
                 if (count == 1) FleetSelectorUI.Instance.SelectOne();
@@ -332,16 +329,33 @@ public class TrailerDirector : MonoBehaviour
             if (zarnHomePlanet != null && target != null)
             {
                 GameManager.Instance.selectedOriginPlanet = zarnHomePlanet;
-                SendShipsFromPlanet(zarnHomePlanet, target, 0, count);
-            }
+                List<ShipMovement> sentShips = SendShipsFromPlanet(zarnHomePlanet, target, 0, count);
 
-            // Cada conquista sube estadisticas visibles en el panel derecho
-            BoostEmpireStats(0, powerDelta: 0.4f, defenseDelta: 0.3f, moraleDelta: 0.35f, accDelta: 0.25f, intDelta: 0.3f);
+                // Si no habia Starlane directa configurada, forzamos la ruta directa
+                if (sentShips.Count == 0)
+                {
+                    List<ShipMovement> fallback = GetOrbitingShips(zarnHomePlanet, 0, count);
+                    OrderDirectAssault(fallback, target);
+                }
+            }
 
             if (step == 1)
                 ShowTitleCard("FORJA TU IMPERIO", "", 5.5f);
 
-            yield return new WaitForSeconds(3.8f);
+            // Cortes cada ~2s hacia el planeta que se conquista y subida de estadisticas
+            yield return new WaitForSeconds(2.0f);
+
+            if (target != null && target.ownerEmpireIndex != 0)
+            {
+                target.SetOwner(0);
+                if (AudioManager.Instance != null)
+                    AudioManager.Instance.PlaySFX(AudioManager.Instance.planetCaptured, true, 1f);
+            }
+
+            // Suben los numeros de las 5 estadisticas a la derecha
+            BoostEmpireStats(0, powerDelta: 0.45f, defenseDelta: 0.35f, moraleDelta: 0.35f, accDelta: 0.3f, intDelta: 0.35f);
+
+            yield return new WaitForSeconds(2.0f);
         }
     }
 
@@ -354,11 +368,11 @@ public class TrailerDirector : MonoBehaviour
         ShowTitleCard("DOS FACCIONES", "LA COALICION ZARN", 6.5f);
 
         Vector3 arenaCenter = zarnHomePlanet != null ? zarnHomePlanet.transform.position : Vector3.zero;
-        FocusCamera(arenaCenter, zoomOrthoSize * 0.92f, instant: true);
+        FocusCamera(arenaCenter, zoomOrthoSize * 0.88f, instant: true);
 
         // Escuadron de Zarn (Cazas con Overdrive 100% + Bombarderos con Rapid Fire 100%)
         List<ShipMovement> zarnFleet = SpawnSquadronAtPosition(
-            arenaCenter + new Vector3(-2.6f, 0f, 0f),
+            arenaCenter + new Vector3(-1.8f, 0f, 0f),
             zarnHomePlanet,
             0,
             4,
@@ -367,20 +381,19 @@ public class TrailerDirector : MonoBehaviour
             forceAbilities: true
         );
 
-        // Objetivos enemigos para activar el combate y disparar Overdrive + Barrage
+        // Objetivos enemigos a distancia de disparo inmediato
         SpawnSquadronAtPosition(
-            arenaCenter + new Vector3(2.4f, 0f, 0f),
+            arenaCenter + new Vector3(1.8f, 0f, 0f),
             eterionBasePlanet,
             1,
             5,
-            1,
+            2,
             0,
             forceAbilities: false
         );
 
-        yield return new WaitForSeconds(0.25f);
+        yield return new WaitForSeconds(0.2f);
 
-        // Forzamos activacion inmediata del Rapid Fire en los bombarderos de Zarn
         for (int i = 0; i < zarnFleet.Count; i++)
         {
             if (zarnFleet[i] == null) continue;
@@ -392,7 +405,7 @@ public class TrailerDirector : MonoBehaviour
             }
         }
 
-        yield return new WaitForSeconds(6.75f);
+        yield return new WaitForSeconds(6.8f);
     }
 
     // =========================================================================
@@ -404,22 +417,22 @@ public class TrailerDirector : MonoBehaviour
         ShowTitleCard("TACTICAS OPUESTAS", "DOMINIO DE ETERION", 6.5f);
 
         Vector3 arenaCenter = eterionBasePlanet != null ? eterionBasePlanet.transform.position : Vector3.zero;
-        FocusCamera(arenaCenter, zoomOrthoSize * 0.92f, instant: true);
+        FocusCamera(arenaCenter, zoomOrthoSize * 0.88f, instant: true);
 
         // Formacion de Eterion con Nave Comando (Shield + Battle Aura) y Bombarderos EMP
         SpawnSquadronAtPosition(
-            arenaCenter + new Vector3(2.3f, 0f, 0f),
+            arenaCenter + new Vector3(1.7f, 0f, 0f),
             eterionBasePlanet,
             1,
             3,
             3,
-            1, // Nave Comando en el centro proyectando su escudo
+            1,
             forceAbilities: true
         );
 
         // Atacantes de Zarn que reciben el impacto del EMP y se frenan con arcos electricos
         SpawnSquadronAtPosition(
-            arenaCenter + new Vector3(-2.3f, 0f, 0f),
+            arenaCenter + new Vector3(-1.7f, 0f, 0f),
             zarnHomePlanet,
             0,
             5,
@@ -437,23 +450,22 @@ public class TrailerDirector : MonoBehaviour
     IEnumerator Beat4_SpecialPlanetsRisk()
     {
         ClearAllShips();
-        ShowTitleCard("CADA PLANETA TIENE UN COSTO", "", 9.0f);
+        ShowTitleCard("CADA PLANETA TIENE UN COSTO", "", 10.5f);
 
         PlanetData targetSpecial = specialRiskPlanet != null ? specialRiskPlanet : hookEnemyPlanet;
         if (targetSpecial != null)
         {
             targetSpecial.SetOwner(-1);
-            FocusCamera(targetSpecial.transform.position, zoomOrthoSize * 0.78f, instant: false);
+            FocusCamera(targetSpecial.transform.position, zoomOrthoSize * 0.75f, instant: false);
         }
 
-        // Enviamos flota de captura hacia Astra Prime / Dominia
         Vector3 spawnPos = targetSpecial != null
-            ? targetSpecial.transform.position + new Vector3(-3.8f, 1.2f, 0f)
+            ? targetSpecial.transform.position + new Vector3(-3.4f, 1.0f, 0f)
             : Vector3.zero;
 
         List<ShipMovement> captureSquad = SpawnSquadronAtPosition(
             spawnPos,
-            zarnHomePlanet,
+            null,
             0,
             4,
             1,
@@ -461,19 +473,11 @@ public class TrailerDirector : MonoBehaviour
             forceAbilities: false
         );
 
-        for (int i = 0; i < captureSquad.Count; i++)
-        {
-            if (captureSquad[i] != null && targetSpecial != null)
-            {
-                captureSquad[i].currentPlanet = zarnHomePlanet;
-                captureSquad[i].isOrbiting = false;
-                captureSquad[i].path.Clear();
-                captureSquad[i].path.Add(targetSpecial);
-            }
-        }
+        yield return null;
+        OrderDirectAssault(captureSquad, targetSpecial);
 
         // Esperamos a que lleguen y capturen el planeta especial
-        yield return new WaitForSeconds(5.2f);
+        yield return new WaitForSeconds(5.0f);
 
         if (targetSpecial != null && targetSpecial.ownerEmpireIndex != 0)
         {
@@ -482,10 +486,10 @@ public class TrailerDirector : MonoBehaviour
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.planetCaptured, true, 1f);
         }
 
-        // Efecto dramatico de intercambio: dispara Poder (+2.5) pero penaliza Moral/Autoestima (-1.8)
-        BoostEmpireStats(0, powerDelta: 2.5f, defenseDelta: 0f, moraleDelta: -1.8f, accDelta: 0.4f, intDelta: 0f);
+        // Dispara Poder (+2.8) pero penaliza Moral/Autoestima (-2.0) en el panel derecho
+        BoostEmpireStats(0, powerDelta: 2.8f, defenseDelta: 0f, moraleDelta: -2.0f, accDelta: 0.4f, intDelta: 0f);
 
-        yield return new WaitForSeconds(6.8f);
+        yield return new WaitForSeconds(7.0f);
     }
 
     // =========================================================================
@@ -495,46 +499,52 @@ public class TrailerDirector : MonoBehaviour
     {
         ShowTitleCard("TUS ESTADISTICAS DECIDEN TU DESTINO", "", 7.5f);
 
-        // Aseguramos estadisticas altas para que los umbrales de Inteligencia/Poder salgan en verde
-        BoostEmpireStats(0, powerDelta: 3.5f, defenseDelta: 2.0f, moraleDelta: 2.5f, accDelta: 2.0f, intDelta: 3.5f);
+        // Aseguramos estadisticas altas para cumplir los umbrales de Inteligencia/Poder
+        BoostEmpireStats(0, powerDelta: 4.0f, defenseDelta: 2.5f, moraleDelta: 3.0f, accDelta: 2.5f, intDelta: 4.0f);
 
         if (EventUIManager.Instance != null && climaxEvent != null)
         {
             EventUIManager.Instance.ShowEvent(climaxEvent, zarnHomePlanet);
 
-            // Animacion de duda del cursor entre la opcion 1 y la opcion 2 (cortes rapidos)
-            if (fakeTrailerCursor != null)
+            EventChoiceButton[] buttons = EventUIManager.Instance.choicesParent.GetComponentsInChildren<EventChoiceButton>();
+
+            if (buttons.Length >= 2)
             {
-                fakeTrailerCursor.gameObject.SetActive(true);
-                EventChoiceButton[] buttons = EventUIManager.Instance.choicesParent.GetComponentsInChildren<EventChoiceButton>();
+                Vector3 posA = buttons[0].transform.position;
+                Vector3 posB = buttons[1].transform.position;
 
-                if (buttons.Length >= 2)
+                if (fakeTrailerCursor != null)
+                    fakeTrailerCursor.gameObject.SetActive(true);
+
+                // Duda rapida entre opcion 1 y opcion 2 (cortes cada 0.5s)
+                float doubtTime = 2.0f;
+                float t = 0f;
+                while (t < doubtTime)
                 {
-                    Vector3 posA = buttons[0].transform.position;
-                    Vector3 posB = buttons[1].transform.position;
-
-                    float doubtTime = 2.1f;
-                    float t = 0f;
-                    while (t < doubtTime)
-                    {
-                        t += Time.unscaledDeltaTime;
-                        float pingPong = Mathf.PingPong(t * 3.2f, 1f);
+                    t += Time.unscaledDeltaTime;
+                    float pingPong = Mathf.PingPong(t * 4.0f, 1f);
+                    if (fakeTrailerCursor != null)
                         fakeTrailerCursor.position = Vector3.Lerp(posA, posB, pingPong);
-                        yield return null;
-                    }
-
-                    fakeTrailerCursor.position = posA;
-                    yield return new WaitForSecondsRealtime(0.35f);
-                    buttons[0].Click();
+                    yield return null;
                 }
 
-                yield return new WaitForSecondsRealtime(1.6f);
+                if (fakeTrailerCursor != null)
+                    fakeTrailerCursor.position = posA;
+
+                // Iluminamos el umbral en verde (#4ADE80) antes de hacer clic
+                if (buttons[0].buttonText != null)
+                {
+                    buttons[0].buttonText.text = buttons[0].buttonText.text.Replace("#FF9AA2", "#4ADE80");
+                }
+
+                yield return new WaitForSecondsRealtime(0.45f);
+                buttons[0].Click();
+            }
+
+            yield return new WaitForSecondsRealtime(1.65f);
+
+            if (fakeTrailerCursor != null)
                 fakeTrailerCursor.gameObject.SetActive(false);
-            }
-            else
-            {
-                yield return new WaitForSecondsRealtime(3.2f);
-            }
 
             if (EventUIManager.Instance.IsEventOpen)
                 EventUIManager.Instance.HideEvent();
@@ -547,23 +557,21 @@ public class TrailerDirector : MonoBehaviour
         if (enemyBase != null)
         {
             enemyBase.SetOwner(1);
-            FocusCamera(enemyBase.transform.position, zoomOrthoSize * 1.05f, instant: false);
+            FocusCamera(enemyBase.transform.position, zoomOrthoSize * 1.02f, instant: false);
 
-            // Guarnicion rival debil para que explote rapido en pantalla
             List<ShipMovement> weakDefenders = SpawnSquadron(enemyBase, 1, 3, 1, 0, forceAbilities: false);
             for (int i = 0; i < weakDefenders.Count; i++)
             {
                 if (weakDefenders[i] != null)
                 {
                     ShipCombat sc = weakDefenders[i].GetComponent<ShipCombat>();
-                    if (sc != null) sc.baseHealth = 6f;
+                    if (sc != null) sc.baseHealth = 5f;
                 }
             }
 
-            // Gran armada final de Zarn con Overdrive y Rapid Fire activos
             List<ShipMovement> finalArmada = SpawnSquadronAtPosition(
-                enemyBase.transform.position + new Vector3(-5.2f, -1.5f, 0f),
-                zarnHomePlanet,
+                enemyBase.transform.position + new Vector3(-4.8f, -1.2f, 0f),
+                null,
                 0,
                 10,
                 5,
@@ -571,14 +579,12 @@ public class TrailerDirector : MonoBehaviour
                 forceAbilities: true
             );
 
+            yield return null;
+            OrderDirectAssault(finalArmada, enemyBase);
+
             for (int i = 0; i < finalArmada.Count; i++)
             {
                 if (finalArmada[i] == null) continue;
-                finalArmada[i].currentPlanet = zarnHomePlanet;
-                finalArmada[i].isOrbiting = false;
-                finalArmada[i].path.Clear();
-                finalArmada[i].path.Add(enemyBase);
-
                 BomberMissileBarrage barrage = finalArmada[i].GetComponent<BomberMissileBarrage>();
                 if (barrage != null)
                     barrage.TryActivateRapidFire();
@@ -619,7 +625,6 @@ public class TrailerDirector : MonoBehaviour
             closingCtaText.alpha = 0f;
         }
 
-        // Fade in del fondo oscuro, logo y siluetas de las 3 clases de naves
         float fadeTime = 1.2f;
         float elapsed = 0f;
         while (elapsed < fadeTime)
@@ -631,14 +636,13 @@ public class TrailerDirector : MonoBehaviour
                 closingScreenCanvasGroup.alpha = t;
 
             if (trailerMusicSource != null)
-                trailerMusicSource.volume = Mathf.Lerp(1f, 0.25f, t);
+                trailerMusicSource.volume = Mathf.Lerp(1f, 0.2f, t);
 
             yield return null;
         }
 
         yield return new WaitForSecondsRealtime(0.8f);
 
-        // Aparece el CTA con sonido de interfaz retro
         if (AudioManager.Instance != null && retroUIClip != null)
             AudioManager.Instance.PlaySFX(retroUIClip, false, 1f);
 
@@ -714,7 +718,7 @@ public class TrailerDirector : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            Vector2 offset = Random.insideUnitCircle * 1.4f;
+            Vector2 offset = Random.insideUnitCircle * 1.1f;
             GameObject obj = Instantiate(prefab, center + (Vector3)offset, Quaternion.identity);
 
             ShipMovement sm = obj.GetComponent<ShipMovement>();
@@ -740,17 +744,45 @@ public class TrailerDirector : MonoBehaviour
         }
     }
 
-    void SendShipsFromPlanet(PlanetData origin, PlanetData destination, int empireIndex, int maxShips)
+    void OrderDirectAssault(List<ShipMovement> ships, PlanetData target)
     {
-        if (GameManager.Instance == null || origin == null || destination == null)
+        if (ships == null || target == null)
             return;
 
-        int sent = 0;
-        for (int i = 0; i < GameManager.Instance.allShips.Count; i++)
+        for (int i = 0; i < ships.Count; i++)
         {
-            if (sent >= maxShips)
-                break;
+            if (ships[i] == null) continue;
+            ships[i].isOrbiting = false;
+            ships[i].targetPlanet = target;
+            ships[i].path.Clear();
+            ships[i].path.Add(target);
+        }
+    }
 
+    List<ShipMovement> GetOrbitingShips(PlanetData planet, int empireIndex, int maxCount)
+    {
+        List<ShipMovement> result = new List<ShipMovement>();
+        if (GameManager.Instance == null || planet == null)
+            return result;
+
+        for (int i = 0; i < GameManager.Instance.allShips.Count && result.Count < maxCount; i++)
+        {
+            ShipMovement s = GameManager.Instance.allShips[i];
+            if (s != null && s.empireIndex == empireIndex && s.currentPlanet == planet && s.isOrbiting)
+                result.Add(s);
+        }
+
+        return result;
+    }
+
+    List<ShipMovement> SendShipsFromPlanet(PlanetData origin, PlanetData destination, int empireIndex, int maxShips)
+    {
+        List<ShipMovement> sent = new List<ShipMovement>();
+        if (GameManager.Instance == null || origin == null || destination == null)
+            return sent;
+
+        for (int i = 0; i < GameManager.Instance.allShips.Count && sent.Count < maxShips; i++)
+        {
             ShipMovement ship = GameManager.Instance.allShips[i];
             if (ship == null || ship.empireIndex != empireIndex)
                 continue;
@@ -758,9 +790,12 @@ public class TrailerDirector : MonoBehaviour
             if (ship.currentPlanet == origin && ship.isOrbiting)
             {
                 ship.SetTarget(destination);
-                sent++;
+                if (!ship.isOrbiting)
+                    sent.Add(ship);
             }
         }
+
+        return sent;
     }
 
     void BoostEmpireStats(int empireIndex, float powerDelta, float defenseDelta, float moraleDelta, float accDelta, float intDelta)

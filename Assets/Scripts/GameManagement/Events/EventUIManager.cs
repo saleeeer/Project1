@@ -20,10 +20,12 @@ public class EventUIManager : MonoBehaviour
     public float openDuration = 0.25f;
     public bool enableFlicker = true;
     public bool enableTextReveal = true;
+    public Color hologramTextColor = new Color(1f, 0.48f, 0.52f, 1f);
+    public string planetHighlightHex = "#FF9AA2";
 
     [Header("Map Context Highlight")]
     public bool pulseTargetPlanet = true;
-    public Color targetHighlightColor = new Color(0.22f, 0.74f, 0.97f, 1f);
+    public Color targetHighlightColor = new Color(1f, 0.45f, 0.5f, 1f);
 
     [Header("Texts")]
     public TextMeshProUGUI titleText;
@@ -53,6 +55,10 @@ public class EventUIManager : MonoBehaviour
         Instance = this;
         eventFeedback = GetComponent<EventFeedbackUI>();
 
+        ApplyHologramEffect(titleText);
+        ApplyHologramEffect(descriptionText);
+        ApplyHologramEffect(resultText);
+
         if (eventPanel != null)
         {
             panelRect = eventPanel.GetComponent<RectTransform>();
@@ -68,6 +74,20 @@ public class EventUIManager : MonoBehaviour
 
             eventPanel.SetActive(false);
         }
+    }
+
+    public void ApplyHologramEffect(TMP_Text targetText)
+    {
+        if (targetText == null)
+            return;
+
+        targetText.color = hologramTextColor;
+
+        HologramTextEffect holo = targetText.GetComponent<HologramTextEffect>();
+        if (holo == null)
+            holo = targetText.gameObject.AddComponent<HologramTextEffect>();
+
+        holo.hologramColor = hologramTextColor;
     }
 
     void CenterPivotWithoutMoving(RectTransform rect)
@@ -102,7 +122,7 @@ public class EventUIManager : MonoBehaviour
         if (string.IsNullOrEmpty(rawText) || currentTargetPlanet == null)
             return rawText;
 
-        string coloredName = $"<color=#38BDF8>{currentTargetPlanet.GetDisplayName()}</color>";
+        string coloredName = $"<color={planetHighlightHex}>{currentTargetPlanet.GetDisplayName()}</color>";
         string formatted = rawText.Replace("{PLANET}", coloredName);
 
         formatted = Regex.Replace(formatted, @"uno de tus planetas", coloredName, RegexOptions.IgnoreCase);
@@ -365,7 +385,6 @@ public class EventUIManager : MonoBehaviour
         {
             List<string> consequences = new List<string>();
 
-            // 1. Perdida de creditos
             int currentCredits = gm.GetCredits(player);
             int percentCreditsLoss = Mathf.RoundToInt(currentCredits * Mathf.Clamp01(choice.penaltyCreditsPercent));
             int totalCreditsLoss = choice.penaltyCredits + percentCreditsLoss;
@@ -376,14 +395,12 @@ public class EventUIManager : MonoBehaviour
                 consequences.Add($"-{totalCreditsLoss} CR");
             }
 
-            // 2. Perdida de estadisticas base
             baseStats.power -= choice.penaltyPower;
             baseStats.defense -= choice.penaltyDefense;
             baseStats.accuracy -= choice.penaltyAccuracy;
             baseStats.morale -= choice.penaltyMorale;
             baseStats.intelligence -= choice.penaltyIntelligence;
 
-            // 3. Rebelion del planeta objetivo del evento
             if (choice.loseRandomPlanetOnFail)
             {
                 PlanetData rebelled = gm.RebelSpecificEmpirePlanet(player, currentTargetPlanet);
@@ -391,7 +408,6 @@ public class EventUIManager : MonoBehaviour
                     consequences.Add($"-{rebelled.GetDisplayName()}");
             }
 
-            // 4. Destruccion de naves
             if (choice.destroyShipsPercentOnFail > 0f)
             {
                 int lostShips = gm.DestroyEmpireShipsPercent(player, choice.destroyShipsPercentOnFail);
@@ -399,7 +415,6 @@ public class EventUIManager : MonoBehaviour
                     consequences.Add($"-{lostShips} Naves");
             }
 
-            // 5. Reinicio de soberania
             if (choice.resetSovereigntyOnFail)
             {
                 int resetPlanets = gm.ResetEmpireSovereignty(player);

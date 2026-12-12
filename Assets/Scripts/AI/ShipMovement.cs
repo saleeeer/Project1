@@ -45,7 +45,7 @@ public class ShipMovement : MonoBehaviour
 
     bool isCapturing = false;
 
-    ShipAbility ability;
+    ShipAbility[] abilities;
 
     public bool HasCombatTarget => currentTarget != null;
 
@@ -68,7 +68,7 @@ public class ShipMovement : MonoBehaviour
         if (combat == null)
             combat = gameObject.AddComponent<ShipCombat>();
 
-        ability = GetComponent<ShipAbility>();
+        abilities = GetComponents<ShipAbility>();
         flightLaneOffset = Random.Range(-1.4f, 1.4f);
     }
 
@@ -96,6 +96,20 @@ public class ShipMovement : MonoBehaviour
     float GetMinSpacing()
     {
         return Mathf.Max(0.8f, visualDiameter * Mathf.Max(0.8f, spacingScale));
+    }
+
+    float GetAbilitySpeedMultiplier()
+    {
+        float mult = 1f;
+        if (abilities != null)
+        {
+            for (int i = 0; i < abilities.Length; i++)
+            {
+                if (abilities[i] != null)
+                    mult *= abilities[i].GetSpeedMultiplier();
+            }
+        }
+        return mult;
     }
 
     IEnumerator AssignStartingPlanet()
@@ -278,9 +292,7 @@ public class ShipMovement : MonoBehaviour
 
         Vector3 moveDir = (desiredTarget - transform.position).normalized;
 
-        float currentSpeed = speed * combat.GetExternalSpeedMultiplier();
-        if (ability != null)
-            currentSpeed *= ability.GetSpeedMultiplier();
+        float currentSpeed = speed * combat.GetExternalSpeedMultiplier() * GetAbilitySpeedMultiplier();
 
         Vector3 separationPush = ComputeFlightSeparation();
         Vector3 step = (moveDir * currentSpeed + separationPush * 6f) * Time.deltaTime;
@@ -298,7 +310,6 @@ public class ShipMovement : MonoBehaviour
             currentPlanet = targetNode;
             currentIndex++;
 
-            // Si todavia quedan saltos en la ruta, sigue hacia el siguiente planeta
             if (currentIndex < path.Count)
                 return;
 
@@ -421,7 +432,7 @@ public class ShipMovement : MonoBehaviour
         if (currentPlanet == null)
             return;
 
-        float currentOrbitSpeed = orbitSpeed * combat.GetExternalSpeedMultiplier();
+        float currentOrbitSpeed = orbitSpeed * combat.GetExternalSpeedMultiplier() * GetAbilitySpeedMultiplier();
         float minSpacing = GetMinSpacing();
 
         GetOrbitSlotInfo(currentPlanet, out int slotIndex, out int totalInPlanet);

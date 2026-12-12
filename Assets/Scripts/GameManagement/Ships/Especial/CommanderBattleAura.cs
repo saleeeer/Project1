@@ -1,10 +1,10 @@
+
 using UnityEngine;
 
 public class CommanderBattleAura : ShipAbility
 {
     [Header("Battle Aura")]
     public float auraRadius = 6f;
-
     public float damageMultiplier = 1.20f;
     public float attackRateMultiplier = 1.15f;
 
@@ -16,42 +16,26 @@ public class CommanderBattleAura : ShipAbility
     public float buffPulseImpulse = 0.1f;
     public float buffPulseCooldown = 0.25f;
 
-    AbilityFeedback feedback;
-    float lastAppliedScale = -1f;
-    float lastBuffPulseTime = -10f;
-
-    void Awake()
-    {
-        feedback = GetComponent<AbilityFeedback>();
-    }
+    private float lastAppliedScale = -1f;
+    private float lastBuffPulseTime = -10f;
 
     void Start()
     {
-        if (feedback != null)
-        {
-            float scaleMult = GetRadiusScaleMultiplier();
-            lastAppliedScale = scaleMult;
-            feedback.SetPersistent(true, scaleMult);
-        }
+        float scaleMult = GetRadiusScaleMultiplier();
+        lastAppliedScale = scaleMult;
+        feedback.SetPersistent(true, scaleMult);
 
         if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.battleAuraSound
-            );
-        }
+            PlayAbilitySound(AudioManager.Instance.battleAuraSound);
     }
 
     void Update()
     {
-        if (feedback != null)
+        float targetScale = GetRadiusScaleMultiplier();
+        if (!Mathf.Approximately(targetScale, lastAppliedScale))
         {
-            float targetScale = GetRadiusScaleMultiplier();
-            if (!Mathf.Approximately(targetScale, lastAppliedScale))
-            {
-                lastAppliedScale = targetScale;
-                feedback.SetPersistentScaleMultiplier(targetScale);
-            }
+            lastAppliedScale = targetScale;
+            feedback.SetPersistentScaleMultiplier(targetScale);
         }
     }
 
@@ -63,46 +47,30 @@ public class CommanderBattleAura : ShipAbility
 
     void TryPulseAura()
     {
-        if (feedback != null && Time.time - lastBuffPulseTime >= buffPulseCooldown)
+        if (Time.time - lastBuffPulseTime >= buffPulseCooldown)
         {
             lastBuffPulseTime = Time.time;
             feedback.PulsePersistentScale(buffPulseImpulse);
         }
     }
 
-    public override float GetAllyDamageMultiplier(
-        Vector3 allyPosition
-    )
+    public override float GetAllyDamageMultiplier(Vector3 allyPosition)
     {
-        float distance = Vector2.Distance(
-            transform.position,
-            allyPosition
-        );
-
-        if (distance <= auraRadius)
+        if (Vector2.Distance(transform.position, allyPosition) <= auraRadius)
         {
             TryPulseAura();
             return damageMultiplier;
         }
-
         return 1f;
     }
 
-    public override float GetAllyAttackRateMultiplier(
-        Vector3 allyPosition
-    )
+    public override float GetAllyAttackRateMultiplier(Vector3 allyPosition)
     {
-        float distance = Vector2.Distance(
-            transform.position,
-            allyPosition
-        );
-
-        if (distance <= auraRadius)
+        if (Vector2.Distance(transform.position, allyPosition) <= auraRadius)
         {
             TryPulseAura();
             return attackRateMultiplier;
         }
-
         return 1f;
     }
 }

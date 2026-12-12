@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 
 public class BomberMissileBarrage : ShipAbility
 {
@@ -32,106 +31,106 @@ public class BomberMissileBarrage : ShipAbility
     private bool rapidFireActive = false;
     private bool visualOverdriveRunning = false;
     private Coroutine rapidFireCoroutine;
-    private AbilityFeedback feedback;
-
-    private readonly List<SpriteRenderer> shipRenderers = new List<SpriteRenderer>();
-    private SpriteRenderer legibilityGlowRenderer;
-    private Color originalGlowColor;
-    private bool colorsCached = false;
-
-    private Vector3 baseShipScale = Vector3.one;
-    private bool baseScaleCached = false;
     private TrailRenderer overdriveTrail;
-    private Shader cachedSpriteShader;
 
-    void Awake()
+    public override float GetAttackRateMultiplier() => rapidFireActive ? attackRateMultiplier : 1f;
+
+    public bool TryActivateRapidFire()
     {
-        feedback = GetComponent<AbilityFeedback>();
-        cachedSpriteShader = Shader.Find("Sprites/Default");
-        CacheBaseScale();
+        if (rapidFireActive || visualOverdriveRunning || Random.value > activationChance)
+            return false;
+
+        if (rapidFireCoroutine != null)
+            StopCoroutine(rapidFireCoroutine);
+
+        rapidFireCoroutine = StartCoroutine(RapidFireRoutine());
+        return true;
     }
 
-    void Start()
+    private IEnumerator RapidFireRoutine()
     {
-        CacheShipRenderers(force: true);
-    }
+        rapidFireActive = true;
+        visualOverdriveRunning = true;
 
-    void CacheBaseScale()
-    {
-        if (!baseScaleCached)
+        feedback.PlayOneShot();
+        SetOverdriveTrail(true);
+        SpawnShockwaveRing();
+
+        if (AudioManager.Instance != null)
+            PlayAbilitySound(AudioManager.Instance.rapidFireSound, true, 1.12f);
+
+        Color hotGlow = new Color(abilityActiveColor.r, abilityActiveColor.g, abilityActiveColor.b, 0.95f);
+
+        // Fase 1: Estallido inicial exagerado (0.22s)
+        float burstTime = 0.22f;
+        float elapsed = 0f;
+
+        while (elapsed < burstTime)
         {
-            baseShipScale = transform.localScale;
-            baseScaleCached = true;
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / burstTime);
+            float overshoot = Mathf.Sin(t * Mathf.PI) * 0.25f;
+
+            float targetMult = Mathf.Lerp(1f, overdriveScaleMultiplier, t) + overshoot;
+            feedback.AddScaleMultiplier(targetMult, targetMult);
+
+            Color c = Color.Lerp(overdrivePeakFlashColor, abilityActiveColor, t);
+            feedback.SetFrameTint(c, 1f);
+            feedback.SetFrameGlowTint(hotGlow, 1f);
+
+            yield return null;
         }
-    }
 
-    public void CacheShipRenderers(bool force = false)
-    {
-        if (colorsCached && !force)
-            return;
+        // Fase 2: Ráfaga activa sostenida con pulso + vibración de lanzadores
+        float activeDuration = Mathf.Max(0.2f, duration - burstTime);
+        elapsed = 0f;
 
-        // Nunca re-cachear mientras la habilidad esta pintando la nave
-        if (visualOverdriveRunning)
-            return;
-
-        shipRenderers.Clear();
-        legibilityGlowRenderer = null;
-
-        SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>(true);
-        for (int i = 0; i < renderers.Length; i++)
+        while (elapsed < activeDuration)
         {
-            if (renderers[i] == null)
-                continue;
+            elapsed += Time.deltaTime;
 
-            if (renderers[i].gameObject.name == "LegibilityGlow")
+            float pulseWave = (Mathf.Sin(Time.time * colorPulseSpeed) + 1f) * 0.5f;
+
+            Color hotColor = Color.Lerp(abilityActiveColor, overdrivePeakFlashColor, pulseWave * 0.55f);
+            feedback.SetFrameTint(hotColor, 1f);
+            feedback.SetFrameGlowTint(hotGlow, 1f);
+
+            float scaleMult = overdriveScaleMultiplier + (pulseWave * scalePulseAmplitude);
+            feedback.AddScaleMultiplier(scaleMult, scaleMult);
+
+            if (engineShakeIntensity > 0f)
             {
-                legibilityGlowRenderer = renderers[i];
-                originalGlowColor = renderers[i].color;
-                continue;
+                Vector2 rnd = Random.insideUnitCircle * engineShakeIntensity;
+                feedback.AddLocalOffset(new Vector3(rnd.x, rnd.y, 0f));
             }
 
-            shipRenderers.Add(renderers[i]);
+            yield return null;
         }
 
-        colorsCached = shipRenderers.Count > 0;
-    }
-
-    void ApplyOverdriveColor(Color targetColor, float blend)
-    {
-        for (int i = 0; i < shipRenderers.Count; i++)
-        {
-            if (shipRenderers[i] == null)
-                continue;
-
-            shipRenderers[i].color = Color.Lerp(Color.white, targetColor, blend);
-        }
-
-        if (legibilityGlowRenderer != null)
-        {
-            Color hotGlow = new Color(abilityActiveColor.r, abilityActiveColor.g, abilityActiveColor.b, 0.95f);
-            legibilityGlowRenderer.color = Color.Lerp(originalGlowColor, hotGlow, blend);
-        }
-    }
-
-    void RestoreVisualsImmediate()
-    {
-        for (int i = 0; i < shipRenderers.Count; i++)
-        {
-            if (shipRenderers[i] != null)
-                shipRenderers[i].color = Color.white;
-        }
-
-        if (legibilityGlowRenderer != null)
-            legibilityGlowRenderer.color = originalGlowColor;
-
-        if (feedback != null)
-            feedback.RestoreSpriteColor();
-
-        if (baseScaleCached)
-            transform.localScale = baseShipScale;
-
+        // Termina el buff de cadencia, empieza el enfriamiento visual gradual
+        rapidFireActive = false;
         SetOverdriveTrail(false);
+
+        float cooldown = Mathf.Max(0.05f, colorCooldownDuration);
+        float coolElapsed = 0f;
+
+        while (coolElapsed < cooldown)
+        {
+            coolElapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(coolElapsed / cooldown);
+            float ease = 1f - t;
+
+            feedback.SetFrameTint(abilityActiveColor, ease);
+            feedback.SetFrameGlowTint(hotGlow, ease);
+
+            float scaleMult = Mathf.Lerp(1f, overdriveScaleMultiplier, ease);
+            feedback.AddScaleMultiplier(scaleMult, scaleMult);
+
+            yield return null;
+        }
+
         visualOverdriveRunning = false;
+        rapidFireCoroutine = null;
     }
 
     void SetOverdriveTrail(bool active)
@@ -153,8 +152,8 @@ public class BomberMissileBarrage : ShipAbility
                 overdriveTrail.endWidth = 0.02f;
                 overdriveTrail.numCapVertices = 4;
 
-                if (cachedSpriteShader != null)
-                    overdriveTrail.material = new Material(cachedSpriteShader);
+                if (feedback.DefaultSpriteShader != null)
+                    overdriveTrail.material = new Material(feedback.DefaultSpriteShader);
 
                 Gradient grad = new Gradient();
                 grad.SetKeys(
@@ -173,7 +172,7 @@ public class BomberMissileBarrage : ShipAbility
                 );
                 overdriveTrail.colorGradient = grad;
 
-                SpriteRenderer mainSr = shipRenderers.Count > 0 ? shipRenderers[0] : null;
+                SpriteRenderer mainSr = feedback.PrimaryRenderer;
                 if (mainSr != null)
                 {
                     overdriveTrail.sortingLayerID = mainSr.sortingLayerID;
@@ -190,151 +189,16 @@ public class BomberMissileBarrage : ShipAbility
         }
     }
 
-    void OnDisable()
-    {
-        rapidFireActive = false;
-
-        if (rapidFireCoroutine != null)
-        {
-            StopCoroutine(rapidFireCoroutine);
-            rapidFireCoroutine = null;
-        }
-
-        if (colorsCached)
-            RestoreVisualsImmediate();
-    }
-
-    public override float GetAttackRateMultiplier()
-    {
-        return rapidFireActive ? attackRateMultiplier : 1f;
-    }
-
-    public override void OnBulletHit(ShipCombat target, float damage)
-    {
-    }
-
-    public bool TryActivateRapidFire()
-    {
-        if (rapidFireActive || visualOverdriveRunning || Random.value > activationChance)
-            return false;
-
-        if (rapidFireCoroutine != null)
-            StopCoroutine(rapidFireCoroutine);
-
-        rapidFireCoroutine = StartCoroutine(RapidFireRoutine());
-        return true;
-    }
-
-    private IEnumerator RapidFireRoutine()
-    {
-        rapidFireActive = true;
-        visualOverdriveRunning = true;
-
-        CacheBaseScale();
-        if (!colorsCached)
-            CacheShipRenderers(force: true);
-
-        if (feedback != null)
-            feedback.PlayOneShot();
-
-        SetOverdriveTrail(true);
-        SpawnShockwaveRing();
-
-        if (AudioManager.Instance != null)
-        {
-            AudioManager.Instance.PlaySFX(
-                AudioManager.Instance.rapidFireSound,
-                true,
-                1.12f
-            );
-        }
-
-        // Fase 1: Estallido inicial exagerado (0.22s)
-        float burstTime = 0.22f;
-        float elapsed = 0f;
-
-        while (elapsed < burstTime)
-        {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / burstTime);
-            float overshoot = Mathf.Sin(t * Mathf.PI) * 0.25f;
-
-            float targetMult = Mathf.Lerp(1f, overdriveScaleMultiplier, t) + overshoot;
-            transform.localScale = baseShipScale * targetMult;
-
-            Color c = Color.Lerp(overdrivePeakFlashColor, abilityActiveColor, t);
-            ApplyOverdriveColor(c, 1f);
-
-            yield return null;
-        }
-
-        // Fase 2: Rafaga activa sostenida con pulso + vibracion de lanzadores
-        float activeDuration = Mathf.Max(0.2f, duration - burstTime);
-        elapsed = 0f;
-        Vector3 prevShakeOffset = Vector3.zero;
-
-        while (elapsed < activeDuration)
-        {
-            elapsed += Time.deltaTime;
-
-            float pulseWave = (Mathf.Sin(Time.time * colorPulseSpeed) + 1f) * 0.5f;
-
-            Color hotColor = Color.Lerp(abilityActiveColor, overdrivePeakFlashColor, pulseWave * 0.55f);
-            ApplyOverdriveColor(hotColor, 1f);
-
-            float scaleMult = overdriveScaleMultiplier + (pulseWave * scalePulseAmplitude);
-            transform.localScale = baseShipScale * scaleMult;
-
-            transform.localPosition -= prevShakeOffset;
-            if (engineShakeIntensity > 0f)
-            {
-                Vector2 rnd = Random.insideUnitCircle * engineShakeIntensity;
-                prevShakeOffset = new Vector3(rnd.x, rnd.y, 0f);
-                transform.localPosition += prevShakeOffset;
-            }
-            else
-            {
-                prevShakeOffset = Vector3.zero;
-            }
-
-            yield return null;
-        }
-
-        transform.localPosition -= prevShakeOffset;
-
-        // Termina el buff de cadencia, pero empieza el enfriamiento visual gradual
-        rapidFireActive = false;
-        SetOverdriveTrail(false);
-
-        float cooldown = Mathf.Max(0.05f, colorCooldownDuration);
-        float coolElapsed = 0f;
-
-        while (coolElapsed < cooldown)
-        {
-            coolElapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(coolElapsed / cooldown);
-            float ease = 1f - t;
-
-            ApplyOverdriveColor(abilityActiveColor, ease);
-            transform.localScale = Vector3.Lerp(baseShipScale, baseShipScale * overdriveScaleMultiplier, ease);
-
-            yield return null;
-        }
-
-        RestoreVisualsImmediate();
-        rapidFireCoroutine = null;
-    }
-
     private void SpawnShockwaveRing()
     {
         GameObject ringObj = new GameObject("BomberBarrageShockwave");
         ringObj.transform.position = transform.position;
 
         LineRenderer lr = ringObj.AddComponent<LineRenderer>();
-        if (cachedSpriteShader != null)
-            lr.material = new Material(cachedSpriteShader);
+        if (feedback.DefaultSpriteShader != null)
+            lr.material = new Material(feedback.DefaultSpriteShader);
 
-        SpriteRenderer mainSr = shipRenderers.Count > 0 ? shipRenderers[0] : null;
+        SpriteRenderer mainSr = feedback.PrimaryRenderer;
         if (mainSr != null)
         {
             lr.sortingLayerID = mainSr.sortingLayerID;
@@ -343,5 +207,24 @@ public class BomberMissileBarrage : ShipAbility
 
         SelfDestructShockwaveRing ring = ringObj.AddComponent<SelfDestructShockwaveRing>();
         ring.Init(lr, transform, overdrivePeakFlashColor, abilityActiveColor, 0.25f, 2.6f, 0.28f, 0.45f);
+    }
+
+    void OnDisable()
+    {
+        rapidFireActive = false;
+        visualOverdriveRunning = false;
+
+        if (rapidFireCoroutine != null)
+        {
+            StopCoroutine(rapidFireCoroutine);
+            rapidFireCoroutine = null;
+        }
+
+        SetOverdriveTrail(false);
+    }
+
+    public override void OnAttackFired()
+    {
+        TryActivateRapidFire();
     }
 }
