@@ -20,8 +20,10 @@ public class EventUIManager : MonoBehaviour
     public float openDuration = 0.25f;
     public bool enableFlicker = true;
     public bool enableTextReveal = true;
-    public Color hologramTextColor = new Color(1f, 0.48f, 0.52f, 1f);
-    public string planetHighlightHex = "#FF9AA2";
+    public Color hologramTextColor = Color.white;
+    public Color successTextColor = new Color(0.29f, 0.87f, 0.50f, 1f); // Verde (#4ADE80)
+    public Color failTextColor = new Color(1f, 0.25f, 0.25f, 1f);       // Rojo
+    public string planetHighlightHex = "#38BDF8";                        // Celeste
 
     [Header("Map Context Highlight")]
     public bool pulseTargetPlanet = true;
@@ -55,9 +57,7 @@ public class EventUIManager : MonoBehaviour
         Instance = this;
         eventFeedback = GetComponent<EventFeedbackUI>();
 
-        ApplyHologramEffect(titleText);
-        ApplyHologramEffect(descriptionText);
-        ApplyHologramEffect(resultText);
+        SetAllEventTextsColor(hologramTextColor);
 
         if (eventPanel != null)
         {
@@ -78,16 +78,62 @@ public class EventUIManager : MonoBehaviour
 
     public void ApplyHologramEffect(TMP_Text targetText)
     {
+        ApplyHologramEffect(targetText, hologramTextColor);
+    }
+
+    public void ApplyHologramEffect(TMP_Text targetText, Color color)
+    {
         if (targetText == null)
             return;
 
-        targetText.color = hologramTextColor;
+        targetText.color = color;
+
+        if (targetText.fontMaterial != null)
+        {
+            if (targetText.fontMaterial.HasProperty(ShaderUtilities.ID_OutlineColor))
+            {
+                Color outline = (color == hologramTextColor)
+                    ? new Color(0f, 0f, 0f, 0.85f)
+                    : new Color(color.r * 0.45f, color.g * 0.45f, color.b * 0.45f, 0.9f);
+                targetText.fontMaterial.SetColor(ShaderUtilities.ID_OutlineColor, outline);
+            }
+
+            if (targetText.fontMaterial.HasProperty(ShaderUtilities.ID_GlowColor))
+            {
+                Color glow = (color == hologramTextColor)
+                    ? new Color(1f, 1f, 1f, 0.15f)
+                    : new Color(color.r, color.g, color.b, 0.35f);
+                targetText.fontMaterial.SetColor(ShaderUtilities.ID_GlowColor, glow);
+            }
+        }
 
         HologramTextEffect holo = targetText.GetComponent<HologramTextEffect>();
         if (holo == null)
             holo = targetText.gameObject.AddComponent<HologramTextEffect>();
 
-        holo.hologramColor = hologramTextColor;
+        holo.hologramColor = color;
+    }
+
+    void SetAllEventTextsColor(Color color)
+    {
+        ApplyHologramEffect(titleText, color);
+        ApplyHologramEffect(descriptionText, color);
+        ApplyHologramEffect(resultText, color);
+
+        if (choicesParent != null)
+        {
+            foreach (EventChoiceButton btn in choicesParent.GetComponentsInChildren<EventChoiceButton>(true))
+            {
+                if (btn == null) continue;
+
+                if (btn.buttonText != null)
+                    ApplyHologramEffect(btn.buttonText, color);
+
+                Image btnImg = btn.GetComponent<Image>();
+                if (btnImg != null)
+                    btnImg.color = color;
+            }
+        }
     }
 
     void CenterPivotWithoutMoving(RectTransform rect)
@@ -168,6 +214,8 @@ public class EventUIManager : MonoBehaviour
             EventChoiceButton button = obj.GetComponent<EventChoiceButton>();
             button.Setup(choice);
         }
+
+        SetAllEventTextsColor(hologramTextColor);
 
         Time.timeScale = 0f;
 
@@ -363,6 +411,9 @@ public class EventUIManager : MonoBehaviour
             totalStats.intelligence >= choice.requiredIntelligence * reqMult &&
             totalStats.morale >= choice.requiredMorale * reqMult;
 
+        Color outcomeColor = success ? successTextColor : failTextColor;
+        SetAllEventTextsColor(outcomeColor);
+
         if (success)
         {
             gm.AddCredits(player, choice.rewardCredits);
@@ -435,6 +486,8 @@ public class EventUIManager : MonoBehaviour
             if (choice.nextEventOnFail != null && StoryEventManager.Instance != null)
                 StoryEventManager.Instance.ScheduleFollowUpEvent(choice.nextEventOnFail, choice.followUpDelay, currentTargetPlanet);
         }
+
+        SetAllEventTextsColor(outcomeColor);
 
         baseStats.ClampMinimums();
         OnEventResolved?.Invoke(success);
