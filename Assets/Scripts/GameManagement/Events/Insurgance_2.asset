@@ -16,18 +16,19 @@ MonoBehaviour:
   description: La resistencia se a vuelto a armar en {PLANET}
   choices:
   - choiceText: 'Hacer un ejemplo de ellos '
+    customRequirementHint: 
     requiredPower: 2.5
-    requiredDefense: 0
+    requiredDefense: 3
     requiredAccuracy: 0
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 0
     rewardPower: 1.2
     rewardDefense: 0
     rewardAccuracy: 0
-    rewardMorale: 0.5
+    rewardMorale: 1.5
     rewardIntelligence: 0
     penaltyCredits: 30
     penaltyCreditsPercent: 0.15
@@ -45,13 +46,14 @@ MonoBehaviour:
     successMessage: Con eso aprenderan
     failureMessage: has mostrado debilidad
   - choiceText: Buscar la paz
+    customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
     requiredAccuracy: 0
-    requiredIntelligence: 2.5
-    requiredMorale: 1.5
+    requiredIntelligence: 3
+    requiredMorale: 4
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 100
     rewardPower: 0
     rewardDefense: 0

@@ -19,13 +19,14 @@ MonoBehaviour:
 '
   choices:
   - choiceText: Usarlo
+    customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
-    requiredAccuracy: 0
-    requiredIntelligence: 2.8
+    requiredAccuracy: 2
+    requiredIntelligence: 3
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.25
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 80
     rewardPower: 0.5
     rewardDefense: 1
@@ -48,13 +49,14 @@ MonoBehaviour:
     successMessage: El tesoro a aumentado la moral de tu ejercito
     failureMessage: La avaricia a condenado a parte de tu civilizacion
   - choiceText: Destruir
-    requiredPower: 2.4
-    requiredDefense: 0
-    requiredAccuracy: 0
+    customRequirementHint: 
+    requiredPower: 3
+    requiredDefense: 2
+    requiredAccuracy: 1
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 25
     rewardPower: 1
     rewardDefense: 0

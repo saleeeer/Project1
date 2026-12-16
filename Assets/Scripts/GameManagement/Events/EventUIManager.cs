@@ -21,9 +21,20 @@ public class EventUIManager : MonoBehaviour
     public bool enableFlicker = true;
     public bool enableTextReveal = true;
     public Color hologramTextColor = Color.white;
-    public Color successTextColor = new Color(0.29f, 0.87f, 0.50f, 1f); // Verde (#4ADE80)
-    public Color failTextColor = new Color(1f, 0.25f, 0.25f, 1f);       // Rojo
-    public string planetHighlightHex = "#38BDF8";                        // Celeste
+    public Color suspenseTextColor = new Color(1f, 0.85f, 0.35f, 1f); // Amarillo suspenso
+    public Color successTextColor = new Color(0.29f, 0.87f, 0.50f, 1f);  // Verde (#4ADE80)
+    public Color failTextColor = new Color(1f, 0.25f, 0.25f, 1f);        // Rojo
+    public string planetHighlightHex = "#38BDF8";                         // Celeste
+
+    [Header("Probability & Suspense Settings")]
+    [Range(0f, 0.5f)]
+    [Tooltip("Chance minima de victoria aunque tus stats esten muy por debajo (ej. 0.05 = 5%).")]
+    public float minWinChance = 0.05f;
+    [Range(0.5f, 3f)]
+    [Tooltip("Curva de caida: 1 = lineal, >1 = castiga mas cuanto mas lejos estes del requisito.")]
+    public float chanceExponent = 1.25f;
+    [Tooltip("Duracion del temblor lento antes de revelar una opcion con riesgo.")]
+    public float riskySuspenseDuration = 1.15f;
 
     [Header("Map Context Highlight")]
     public bool pulseTargetPlanet = true;
@@ -48,6 +59,7 @@ public class EventUIManager : MonoBehaviour
     Vector3 baseScale = Vector3.one;
     Coroutine openRoutine;
     Coroutine planetPulseRoutine;
+    Coroutine resolveRoutine;
 
     public bool IsEventOpen => eventPanel != null && eventPanel.activeSelf;
     public PlanetData CurrentTargetPlanet => currentTargetPlanet;
@@ -161,6 +173,44 @@ public class EventUIManager : MonoBehaviour
 
         float growth = Mathf.Min(choice.requirementGrowthPerPlanet, 0.08f);
         return Mathf.Min(1.75f, 1f + (extraPlanets * growth));
+    }
+
+    public float CalculateChoiceWinChance(EventChoiceData choice)
+    {
+        if (choice == null || GameManager.Instance == null)
+            return 1f;
+
+        int player = GameManager.Instance.playerEmpireIndex;
+        EmpireStats totalStats = GameManager.Instance.GetEmpireTotalStats(player);
+        float reqMult = GetChoiceRequirementMultiplier(choice);
+
+        float combinedRatio = 1f;
+        bool hasAnyDeficit = false;
+
+        EvaluateStatRatio(totalStats.power, choice.requiredPower * reqMult, ref combinedRatio, ref hasAnyDeficit);
+        EvaluateStatRatio(totalStats.defense, choice.requiredDefense * reqMult, ref combinedRatio, ref hasAnyDeficit);
+        EvaluateStatRatio(totalStats.accuracy, choice.requiredAccuracy * reqMult, ref combinedRatio, ref hasAnyDeficit);
+        EvaluateStatRatio(totalStats.intelligence, choice.requiredIntelligence * reqMult, ref combinedRatio, ref hasAnyDeficit);
+        EvaluateStatRatio(totalStats.morale, choice.requiredMorale * reqMult, ref combinedRatio, ref hasAnyDeficit);
+
+        if (!hasAnyDeficit)
+            return 1f;
+
+        float curvedChance = Mathf.Pow(Mathf.Clamp01(combinedRatio), chanceExponent);
+        return Mathf.Clamp(curvedChance, minWinChance, 0.99f);
+    }
+
+    void EvaluateStatRatio(float currentStat, float requiredStat, ref float combinedRatio, ref bool hasAnyDeficit)
+    {
+        if (requiredStat <= 0f)
+            return;
+
+        if (currentStat < requiredStat)
+        {
+            hasAnyDeficit = true;
+            float ratio = Mathf.Clamp01(Mathf.Max(0f, currentStat) / requiredStat);
+            combinedRatio *= ratio;
+        }
     }
 
     public string FormatEventText(string rawText)
@@ -396,20 +446,39 @@ public class EventUIManager : MonoBehaviour
         choiceResolved = true;
         DisableChoiceButtons();
 
+        if (resolveRoutine != null)
+            StopCoroutine(resolveRoutine);
+
+        resolveRoutine = StartCoroutine(ResolveChoiceRoutine(choice));
+    }
+
+    IEnumerator ResolveChoiceRoutine(EventChoiceData choice)
+    {
+        float winChance = CalculateChoiceWinChance(choice);
+        int chancePercent = Mathf.RoundToInt(winChance * 100f);
+        bool isRisky = winChance < 1f;
+
+        // Si la opcion no es 100% segura, hace temblor lento de suspenso antes de revelar
+        if (isRisky)
+        {
+            ApplyHologramEffect(resultText, suspenseTextColor);
+            if (resultText != null)
+                resultText.text = $"ANALIZANDO PROBABILIDAD ({chancePercent}%)...";
+
+            if (eventFeedback != null)
+                yield return StartCoroutine(eventFeedback.PlaySuspenseRoutine(riskySuspenseDuration));
+            else
+                yield return new WaitForSecondsRealtime(Mathf.Max(0.2f, riskySuspenseDuration));
+        }
+
         GameManager gm = GameManager.Instance;
+        if (gm == null)
+            yield break;
+
         int player = gm.playerEmpireIndex;
-
         EmpireStats baseStats = gm.GetEmpireBaseStats(player);
-        EmpireStats totalStats = gm.GetEmpireTotalStats(player);
 
-        float reqMult = GetChoiceRequirementMultiplier(choice);
-
-        bool success =
-            totalStats.power >= choice.requiredPower * reqMult &&
-            totalStats.defense >= choice.requiredDefense * reqMult &&
-            totalStats.accuracy >= choice.requiredAccuracy * reqMult &&
-            totalStats.intelligence >= choice.requiredIntelligence * reqMult &&
-            totalStats.morale >= choice.requiredMorale * reqMult;
+        bool success = !isRisky || UnityEngine.Random.value <= winChance;
 
         Color outcomeColor = success ? successTextColor : failTextColor;
         SetAllEventTextsColor(outcomeColor);
@@ -424,7 +493,11 @@ public class EventUIManager : MonoBehaviour
             baseStats.morale += choice.rewardMorale;
             baseStats.intelligence += choice.rewardIntelligence;
 
-            resultText.text = FormatEventText(choice.successMessage);
+            string formattedSuccess = FormatEventText(choice.successMessage);
+            if (chancePercent < 100)
+                resultText.text = $"{formattedSuccess}\n<size=80%>[ PROBABILIDAD: {chancePercent}% ]</size>";
+            else
+                resultText.text = formattedSuccess;
 
             if (eventFeedback != null)
                 eventFeedback.PlaySuccessFeedback();
@@ -474,11 +547,12 @@ public class EventUIManager : MonoBehaviour
             }
 
             string formattedFail = FormatEventText(choice.failureMessage);
+            string probTag = $"PROBABILIDAD: {chancePercent}%";
 
             if (consequences.Count > 0)
-                resultText.text = $"{formattedFail}\n<size=80%>{string.Join(", ", consequences)}</size>";
+                resultText.text = $"{formattedFail}\n<size=80%>[ {probTag} ] {string.Join(", ", consequences)}</size>";
             else
-                resultText.text = formattedFail;
+                resultText.text = $"{formattedFail}\n<size=80%>[ {probTag} ]</size>";
 
             if (eventFeedback != null)
                 eventFeedback.PlayFailFeedback();
@@ -492,12 +566,8 @@ public class EventUIManager : MonoBehaviour
         baseStats.ClampMinimums();
         OnEventResolved?.Invoke(success);
 
-        StartCoroutine(CloseAfterDelay());
-    }
-
-    IEnumerator CloseAfterDelay()
-    {
         yield return new WaitForSecondsRealtime(2.4f);
+        resolveRoutine = null;
         CloseEvent();
     }
 
@@ -505,11 +575,20 @@ public class EventUIManager : MonoBehaviour
     {
         StopTargetPlanetPulse();
 
+        if (resolveRoutine != null)
+        {
+            StopCoroutine(resolveRoutine);
+            resolveRoutine = null;
+        }
+
         if (openRoutine != null)
         {
             StopCoroutine(openRoutine);
             openRoutine = null;
         }
+
+        if (eventFeedback != null)
+            eventFeedback.StopAndReset();
 
         if (panelRect != null)
             panelRect.localScale = baseScale;

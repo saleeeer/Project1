@@ -31,7 +31,7 @@ public class CreditsUI : MonoBehaviour
 
     [Header("Floating Delta")]
     public bool showFloatingDelta = true;
-    public Vector2 popupOffset = new Vector2(0f, -28f);
+    public Vector2 popupOffset = new Vector2(0f, -24f);
     public float popupFloatDistance = 24f;
 
     int playerEmpire;
@@ -48,9 +48,14 @@ public class CreditsUI : MonoBehaviour
 
     Coroutine feedbackRoutine;
     Coroutine incomeChangeRoutine;
+    Canvas rootCanvas;
 
     void Awake()
     {
+        rootCanvas = GetComponentInParent<Canvas>();
+        if (rootCanvas != null)
+            rootCanvas = rootCanvas.rootCanvas;
+
         if (creditsText != null)
         {
             baseColor = creditsText.color;
@@ -92,7 +97,7 @@ public class CreditsUI : MonoBehaviour
         if (creditsText == null) return;
 
         int credits = GameManager.Instance.GetCredits(playerEmpire);
-        creditsText.text = "Credits: " + credits;
+        creditsText.text = " " + credits;
 
         if (!isInitial && lastCredits != int.MinValue && credits != lastCredits)
         {
@@ -260,27 +265,30 @@ public class CreditsUI : MonoBehaviour
     IEnumerator FloatingDeltaRoutine(int delta, Color color)
     {
         RectTransform selfRect = creditsText.rectTransform;
-        RectTransform parentRect = selfRect.parent as RectTransform;
-        if (parentRect == null) yield break;
+        Transform container = rootCanvas != null ? rootCanvas.transform : selfRect.parent;
+        if (container == null) yield break;
 
         GameObject popupObj = new GameObject("CreditDeltaPopup", typeof(RectTransform));
-        popupObj.transform.SetParent(parentRect, false);
+        popupObj.transform.SetParent(container, false);
+        popupObj.transform.SetAsLastSibling();
 
         RectTransform popupRect = popupObj.GetComponent<RectTransform>();
-        popupRect.anchorMin = selfRect.anchorMin;
-        popupRect.anchorMax = selfRect.anchorMax;
-        popupRect.pivot = selfRect.pivot;
-        popupRect.sizeDelta = selfRect.sizeDelta;
+        popupRect.sizeDelta = new Vector2(
+            Mathf.Max(90f, selfRect.rect.width + 30f),
+            Mathf.Max(30f, selfRect.rect.height + 10f)
+        );
 
-        Vector2 startPos = selfRect.anchoredPosition + popupOffset;
-        popupRect.anchoredPosition = startPos;
+        float canvasScale = rootCanvas != null ? rootCanvas.scaleFactor : 1f;
+        Vector3 startWorldPos = selfRect.position + (Vector3)(popupOffset * canvasScale);
+        popupRect.position = startWorldPos;
 
         TextMeshProUGUI popupTmp = popupObj.AddComponent<TextMeshProUGUI>();
         popupTmp.text = delta > 0 ? $"+{delta}" : delta.ToString();
         popupTmp.font = creditsText.font;
-        popupTmp.fontSize = Mathf.Max(14f, creditsText.fontSize * 0.78f);
-        popupTmp.alignment = creditsText.alignment;
+        popupTmp.fontSize = Mathf.Max(14f, creditsText.fontSize * 0.82f);
+        popupTmp.alignment = TextAlignmentOptions.Center;
         popupTmp.fontStyle = FontStyles.Bold;
+        popupTmp.enableWordWrapping = false;
         popupTmp.raycastTarget = false;
         popupTmp.color = color;
 
@@ -293,7 +301,7 @@ public class CreditsUI : MonoBehaviour
             float t = Mathf.Clamp01(elapsed / duration);
             float ease = 1f - Mathf.Pow(1f - t, 2f);
 
-            popupRect.anchoredPosition = startPos + Vector2.up * (popupFloatDistance * ease);
+            popupRect.position = startWorldPos + Vector3.up * (popupFloatDistance * canvasScale * ease);
 
             Color c = color;
             c.a = 1f - t;

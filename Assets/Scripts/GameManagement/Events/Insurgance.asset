@@ -16,23 +16,24 @@ MonoBehaviour:
   description: Un grupo se puso rebelde en {PLANET}
   choices:
   - choiceText: Aplastarla
-    requiredPower: 2.8
-    requiredDefense: 0
+    customRequirementHint: 
+    requiredPower: 4
+    requiredDefense: 2
     requiredAccuracy: 0
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.25
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 30
     rewardPower: 1
     rewardDefense: 1
-    rewardAccuracy: 0.5
+    rewardAccuracy: 1.5
     rewardMorale: 0
     rewardIntelligence: 0
     penaltyCredits: 25
     penaltyCreditsPercent: 0.1
     penaltyPower: 1
-    penaltyDefense: 0.5
+    penaltyDefense: 1.5
     penaltyAccuracy: 0
     penaltyMorale: 1
     penaltyIntelligence: 0
@@ -45,26 +46,27 @@ MonoBehaviour:
     successMessage: La has aplastado.
     failureMessage: Derrotan a tus tropas.
   - choiceText: Negociar
+    customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
-    requiredAccuracy: 0
-    requiredIntelligence: 2.6
+    requiredAccuracy: 2
+    requiredIntelligence: 3
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 50
     rewardPower: 0
-    rewardDefense: 0.5
+    rewardDefense: 1.5
     rewardAccuracy: 0
     rewardMorale: 1
     rewardIntelligence: 1
     penaltyCredits: 40
     penaltyCreditsPercent: 0.15
     penaltyPower: 0
-    penaltyDefense: 0.5
+    penaltyDefense: 1.5
     penaltyAccuracy: 0
     penaltyMorale: 1
-    penaltyIntelligence: 0.5
+    penaltyIntelligence: 1.5
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 0

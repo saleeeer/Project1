@@ -7,10 +7,14 @@ public class EventChoiceButton : MonoBehaviour
     public TextMeshProUGUI buttonText;
 
     [Header("Hint Style")]
-    [Tooltip("Color fijo de terminal/HUD para que la pista tenga estilo propio sin revelar si ganas o perdes.")]
     public string hintHexColor = "#FF9AA2";
     [Tooltip("Muestra en MAYUSCULAS cuando la exigencia es alta (>= 3.5).")]
     public bool uppercaseHighRequirement = true;
+
+    [Header("Win Chance Colors")]
+    public string highChanceHex = "#4ADE80";   // >= 75% (Verde)
+    public string mediumChanceHex = "#FACC15"; // 40% - 74% (Amarillo)
+    public string lowChanceHex = "#F87171";    // < 40% (Rojo)
 
     EventChoiceData currentChoice;
 
@@ -25,6 +29,14 @@ public class EventChoiceButton : MonoBehaviour
             ? EventUIManager.Instance.GetChoiceRequirementMultiplier(choice)
             : 1f;
 
+        float winChance = EventUIManager.Instance != null
+            ? EventUIManager.Instance.CalculateChoiceWinChance(choice)
+            : 1f;
+
+        int chancePercent = Mathf.RoundToInt(winChance * 100f);
+        string chanceColor = GetChanceColorHex(chancePercent);
+        string chanceTag = $"<color={chanceColor}>{chancePercent}%</color>";
+
         string label = EventUIManager.Instance != null
             ? EventUIManager.Instance.FormatEventText(choice.choiceText)
             : choice.choiceText;
@@ -32,9 +44,20 @@ public class EventChoiceButton : MonoBehaviour
         string hintSummary = BuildHintText(choice, mult);
 
         if (string.IsNullOrEmpty(hintSummary))
-            buttonText.text = label;
+        {
+            buttonText.text = $"{label}\n<size=72%><color={hintHexColor}>[ {chanceTag} ]</color></size>";
+        }
         else
-            buttonText.text = $"{label}\n<size=72%><color={hintHexColor}>[ {hintSummary} ]</color></size>";
+        {
+            buttonText.text = $"{label}\n<size=72%><color={hintHexColor}>[ {hintSummary} · {chanceTag} ]</color></size>";
+        }
+    }
+
+    string GetChanceColorHex(int percent)
+    {
+        if (percent >= 75) return highChanceHex;
+        if (percent >= 40) return mediumChanceHex;
+        return lowChanceHex;
     }
 
     string BuildHintText(EventChoiceData choice, float mult)

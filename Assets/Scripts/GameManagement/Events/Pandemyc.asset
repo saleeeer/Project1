@@ -17,13 +17,14 @@ MonoBehaviour:
     infectando
   choices:
   - choiceText: Matar a los infectados
-    requiredPower: 1.5
+    customRequirementHint: 
+    requiredPower: 3
     requiredDefense: 0
-    requiredAccuracy: 0.5
+    requiredAccuracy: 2
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 0
     rewardPower: 2
     rewardDefense: 0
@@ -46,13 +47,14 @@ MonoBehaviour:
     successMessage: Has salvado a los habitantes restantes
     failureMessage: Tu ejercito es destruido por los infectados
   - choiceText: Buscar una cura
+    customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
     requiredAccuracy: 0
-    requiredIntelligence: 1.5
-    requiredMorale: 1
+    requiredIntelligence: 3
+    requiredMorale: 2
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 100
     rewardPower: 0
     rewardDefense: 0

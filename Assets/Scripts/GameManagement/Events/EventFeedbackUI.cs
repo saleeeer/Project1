@@ -11,6 +11,16 @@ public class EventFeedbackUI : MonoBehaviour
     public float shakeMagnitude = 25f;
     public float shakeFrequency = 65f;
 
+    [Header("Suspense Shake (Opciones con Riesgo)")]
+    public float suspenseDuration = 1.15f;
+    public float suspenseStartMagnitude = 2.5f;
+    public float suspenseEndMagnitude = 11f;
+    public float suspenseStartFrequency = 14f;
+    public float suspenseEndFrequency = 48f;
+    public Color suspenseFlashColor = new Color(1f, 0.82f, 0.25f, 1f);
+    [Range(0f, 0.5f)]
+    public float suspenseMaxFlashAlpha = 0.16f;
+
     [Header("Flash Overlay")]
     [Tooltip("Image como ULTIMO hijo del Canvas, con Source Image = Background/UISprite y Raycast Target = false.")]
     public Image flashOverlay;
@@ -48,6 +58,65 @@ public class EventFeedbackUI : MonoBehaviour
             flashOverlay.color = c;
             flashOverlay.raycastTarget = false;
         }
+    }
+
+    public IEnumerator PlaySuspenseRoutine(float customDuration = -1f)
+    {
+        if (feedbackRoutine != null)
+        {
+            StopCoroutine(feedbackRoutine);
+            feedbackRoutine = null;
+        }
+
+        if (panelToShake != null && !hasCachedPos)
+        {
+            originalAnchoredPos = panelToShake.anchoredPosition;
+            hasCachedPos = true;
+        }
+
+        if (flashOverlay != null)
+        {
+            flashOverlay.gameObject.SetActive(true);
+            flashOverlay.transform.SetAsLastSibling();
+        }
+
+        float duration = customDuration > 0f ? customDuration : Mathf.Max(0.2f, suspenseDuration);
+        float elapsed = 0f;
+        float phase = 0f;
+
+        while (elapsed < duration)
+        {
+            float dt = Time.unscaledDeltaTime;
+            elapsed += dt;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float easeIn = t * t;
+
+            float currentFreq = Mathf.Lerp(suspenseStartFrequency, suspenseEndFrequency, easeIn);
+            float currentMag = Mathf.Lerp(suspenseStartMagnitude, suspenseEndMagnitude, easeIn);
+            phase += dt * currentFreq;
+
+            if (panelToShake != null)
+            {
+                float offsetX = Mathf.Sin(phase) * currentMag;
+                float offsetY = Mathf.Cos(phase * 0.7f) * (currentMag * 0.35f);
+                panelToShake.anchoredPosition = new Vector2(
+                    originalAnchoredPos.x + offsetX,
+                    originalAnchoredPos.y + offsetY
+                );
+            }
+
+            if (flashOverlay != null)
+            {
+                float pulse = (Mathf.Sin(phase * 0.5f) + 1f) * 0.5f;
+                Color c = suspenseFlashColor;
+                c.a = pulse * suspenseMaxFlashAlpha * Mathf.Lerp(0.35f, 1f, t);
+                flashOverlay.color = c;
+            }
+
+            yield return null;
+        }
+
+        ResetVisuals();
     }
 
     public void PlaySuccessFeedback()
@@ -99,7 +168,6 @@ public class EventFeedbackUI : MonoBehaviour
         {
             elapsed += Time.unscaledDeltaTime;
 
-            // 1. Shake vertical (exito) u horizontal (fallo)
             if (panelToShake != null)
             {
                 if (elapsed < shakeDuration)
@@ -118,7 +186,6 @@ public class EventFeedbackUI : MonoBehaviour
                 }
             }
 
-            // 2. Flash de color con desvanecimiento suave
             if (flashOverlay != null)
             {
                 float alpha = 0f;
@@ -140,6 +207,17 @@ public class EventFeedbackUI : MonoBehaviour
         feedbackRoutine = null;
     }
 
+    public void StopAndReset()
+    {
+        if (feedbackRoutine != null)
+        {
+            StopCoroutine(feedbackRoutine);
+            feedbackRoutine = null;
+        }
+
+        ResetVisuals();
+    }
+
     void ResetVisuals()
     {
         if (panelToShake != null && hasCachedPos)
@@ -155,12 +233,6 @@ public class EventFeedbackUI : MonoBehaviour
 
     void OnDisable()
     {
-        if (feedbackRoutine != null)
-        {
-            StopCoroutine(feedbackRoutine);
-            feedbackRoutine = null;
-        }
-
-        ResetVisuals();
+        StopAndReset();
     }
 }

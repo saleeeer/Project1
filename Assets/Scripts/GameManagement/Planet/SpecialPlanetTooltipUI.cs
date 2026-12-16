@@ -15,6 +15,8 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
     public GameObject tooltipPanel;
     public TextMeshProUGUI planetNameText;
     public TextMeshProUGUI ownerStatusText;
+    public StatRowUI creditsRow;
+    [Tooltip("Opcional: solo se usa si no asignas Credits Row.")]
     public TextMeshProUGUI creditsText;
     public TextMeshProUGUI footerText;
 
@@ -35,6 +37,10 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
     public float footerTopSpacing = 14f;
     public float bottomPadding = 28f;
 
+    [Header("Credits Row Offset")]
+    [Tooltip("Posicion X del texto de creditos respecto al inicio de CreditsRow (ajustalo para que coincida con el texto de Power/Defense).")]
+    public float creditsValueOffsetX = 48f;
+
     [Header("Position & Offset")]
     public bool followCursor = true;
     public Vector2 cursorOffset = new Vector2(45f, 45f);
@@ -54,11 +60,18 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
     void Awake()
     {
+        NormalizeRowChildren(creditsRow);
         NormalizeRowChildren(powerRow);
         NormalizeRowChildren(defenseRow);
         NormalizeRowChildren(accuracyRow);
         NormalizeRowChildren(intelligenceRow);
         NormalizeRowChildren(moraleRow);
+
+        if (creditsRow != null && creditsRow.valueText != null && creditsValueOffsetX > 0f)
+        {
+            RectTransform valRect = creditsRow.valueText.rectTransform;
+            valRect.anchoredPosition = new Vector2(creditsValueOffsetX, valRect.anchoredPosition.y);
+        }
 
         if (tooltipPanel != null)
         {
@@ -173,7 +186,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
         if (planetNameText != null)
         {
-            planetNameText.text = planet.GetDisplayName();
+            planetNameText.text = StripAccents(planet.GetDisplayName());
             SetTopLeftPosition(planetNameText.rectTransform, leftPadding, currentY);
             currentY -= titleSpacing;
         }
@@ -201,10 +214,27 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         }
 
         PlanetData.PlanetTooltipData data = planet.GetTooltipData(isOwnedByPlayer);
+        string cleanCredits = CleanCreditsText(data.creditsText);
 
-        if (creditsText != null)
+        if (creditsRow != null && creditsRow.rowObject != null)
         {
-            creditsText.text = data.creditsText;
+            bool hasCredits = !string.IsNullOrEmpty(cleanCredits);
+            creditsRow.rowObject.SetActive(hasCredits);
+
+            if (hasCredits)
+            {
+                RectTransform rowRect = creditsRow.rowObject.GetComponent<RectTransform>();
+                SetTopLeftPosition(rowRect, leftPadding, currentY);
+
+                if (creditsRow.valueText != null)
+                    creditsRow.valueText.text = cleanCredits;
+
+                currentY -= creditsSpacing;
+            }
+        }
+        else if (creditsText != null)
+        {
+            creditsText.text = cleanCredits;
             SetTopLeftPosition(creditsText.rectTransform, leftPadding, currentY);
             currentY -= creditsSpacing;
         }
@@ -217,13 +247,14 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
         if (footerText != null)
         {
-            bool hasFooter = !string.IsNullOrEmpty(data.footerText);
+            string cleanFooter = StripAccents(data.footerText);
+            bool hasFooter = !string.IsNullOrEmpty(cleanFooter);
             footerText.gameObject.SetActive(hasFooter);
 
             if (hasFooter)
             {
                 SetTopLeftPosition(footerText.rectTransform, leftPadding, currentY - footerTopSpacing);
-                footerText.text = data.footerText;
+                footerText.text = cleanFooter;
                 currentY -= (rowHeight + footerTopSpacing);
             }
         }
@@ -244,6 +275,51 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
             openRoutine = StartCoroutine(PlayVirtualScreenOpen());
         }
+    }
+
+    string CleanCreditsText(string raw)
+    {
+        if (string.IsNullOrEmpty(raw))
+            return string.Empty;
+
+        string text = StripAccents(raw);
+
+        int colonIndex = text.IndexOf(':');
+        if (colonIndex >= 0 && colonIndex + 1 < text.Length)
+            text = text.Substring(colonIndex + 1);
+
+        // Quitar la palabra CREDITOS/CREDITO (mayusculas o minusculas)
+        text = System.Text.RegularExpressions.Regex.Replace(
+            text,
+            @"\bcreditos?\b",
+            "",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase
+        ).Trim();
+
+        if (string.IsNullOrEmpty(text))
+            return string.Empty;
+
+        // Formatear igual que las filas de stats ("= +4") si viene solo el numero
+        if (!text.StartsWith("="))
+        {
+            if (!text.StartsWith("+") && !text.StartsWith("-"))
+                text = "+" + text;
+
+            text = "= " + text;
+        }
+
+        return text;
+    }
+
+    string StripAccents(string input)
+    {
+        if (string.IsNullOrEmpty(input))
+            return input;
+
+        return input
+            .Replace('á', 'a').Replace('é', 'e').Replace('í', 'i').Replace('ó', 'o').Replace('ú', 'u')
+            .Replace('Á', 'A').Replace('É', 'E').Replace('Í', 'I').Replace('Ó', 'O').Replace('Ú', 'U')
+            .Replace('ü', 'u').Replace('Ü', 'U');
     }
 
     void SetTopLeftPosition(RectTransform rect, float x, float y)
@@ -272,7 +348,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
         if (row.valueText != null)
         {
-            row.valueText.text = entry.formattedValue;
+            row.valueText.text = StripAccents(entry.formattedValue);
             row.valueText.color = entry.valueColor;
         }
 
@@ -356,6 +432,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         if (creditsText != null) creditsText.maxVisibleCharacters = count;
         if (footerText != null) footerText.maxVisibleCharacters = count;
 
+        SetRowTextMaxVisible(creditsRow, count);
         SetRowTextMaxVisible(powerRow, count);
         SetRowTextMaxVisible(defenseRow, count);
         SetRowTextMaxVisible(accuracyRow, count);
@@ -376,6 +453,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         RevealCharacters(creditsText, normalizedTime);
         RevealCharacters(footerText, normalizedTime);
 
+        if (creditsRow != null) RevealCharacters(creditsRow.valueText, normalizedTime);
         if (powerRow != null) RevealCharacters(powerRow.valueText, normalizedTime);
         if (defenseRow != null) RevealCharacters(defenseRow.valueText, normalizedTime);
         if (accuracyRow != null) RevealCharacters(accuracyRow.valueText, normalizedTime);

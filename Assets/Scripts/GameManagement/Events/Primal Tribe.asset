@@ -16,13 +16,14 @@ MonoBehaviour:
   description: Una tribu antigua fue encontrada en {PLANET}
   choices:
   - choiceText: Robarle
-    requiredPower: 2.5
+    customRequirementHint: 
+    requiredPower: 3
     requiredDefense: 0
-    requiredAccuracy: 0
-    requiredIntelligence: 0
+    requiredAccuracy: 2
+    requiredIntelligence: 1
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.2
+    requirementGrowthPerPlanet: 0.41
     rewardCredits: 130
     rewardPower: 1.2
     rewardDefense: 0.5
@@ -45,11 +46,12 @@ MonoBehaviour:
     successMessage: Has robado los recursos
     failureMessage: Tu intento es aplastado, fallaste.
   - choiceText: Trabajar junto a ellos
-    requiredPower: 0
+    customRequirementHint: 
+    requiredPower: 1
     requiredDefense: 0
     requiredAccuracy: 0
-    requiredIntelligence: 0
-    requiredMorale: 2.2
+    requiredIntelligence: 2
+    requiredMorale: 3
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.2
     rewardCredits: 35
@@ -59,7 +61,7 @@ MonoBehaviour:
     rewardMorale: 1.2
     rewardIntelligence: 1.2
     penaltyCredits: 15
-    penaltyCreditsPercent: 0.1
+    penaltyCreditsPercent: 0.41
     penaltyPower: 0
     penaltyDefense: 0.5
     penaltyAccuracy: 0
