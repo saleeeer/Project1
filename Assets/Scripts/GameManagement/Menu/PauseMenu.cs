@@ -5,12 +5,17 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     public GameObject pausePanel;
+    public GameObject optionsPanel;
+
     bool paused = false;
 
     void Start()
     {
         if (pausePanel != null)
             pausePanel.SetActive(false);
+
+        if (optionsPanel != null)
+            optionsPanel.SetActive(false);
     }
 
     void Update()
@@ -28,16 +33,33 @@ public class PauseMenu : MonoBehaviour
                 return;
 
             if (paused)
+            {
+                // Si la pantalla de opciones está abierta, primero vuelve al menú de pausa
+                if (optionsPanel != null && optionsPanel.activeSelf)
+                {
+                    CloseOptions();
+                    return;
+                }
+
                 Resume();
+            }
             else
+            {
                 Pause();
+            }
         }
     }
 
     public void Pause()
     {
         paused = true;
-        pausePanel.SetActive(true);
+
+        if (optionsPanel != null)
+            optionsPanel.SetActive(false);
+
+        if (pausePanel != null)
+            pausePanel.SetActive(true);
+
         Time.timeScale = 0f;
         Cursor.visible = true;
     }
@@ -45,8 +67,32 @@ public class PauseMenu : MonoBehaviour
     public void Resume()
     {
         paused = false;
-        pausePanel.SetActive(false);
+
+        if (optionsPanel != null)
+            optionsPanel.SetActive(false);
+
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
         Time.timeScale = 1f;
+    }
+
+    public void OpenOptions()
+    {
+        if (pausePanel != null)
+            pausePanel.SetActive(false);
+
+        if (optionsPanel != null)
+            optionsPanel.SetActive(true);
+    }
+
+    public void CloseOptions()
+    {
+        if (optionsPanel != null)
+            optionsPanel.SetActive(false);
+
+        if (pausePanel != null)
+            pausePanel.SetActive(true);
     }
 
     public void Restart()
@@ -60,5 +106,4 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("Menu");
     }
-
 }

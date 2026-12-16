@@ -159,6 +159,116 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0, y: 1}
+--- !u!21 &142929842
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &159882482
 GameObject:
   m_ObjectHideFlags: 0
@@ -170,6 +280,7 @@ GameObject:
   - component: {fileID: 159882483}
   - component: {fileID: 159882485}
   - component: {fileID: 159882484}
+  - component: {fileID: 159882486}
   m_Layer: 5
   m_Name: MoraleText
   m_TagString: Untagged
@@ -219,7 +330,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1215398962}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -293,6 +404,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 159882482}
   m_CullTransparentMesh: 1
+--- !u!114 &159882486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159882482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &166499599
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,6 +575,7 @@ GameObject:
   - component: {fileID: 199152678}
   - component: {fileID: 199152680}
   - component: {fileID: 199152679}
+  - component: {fileID: 199152681}
   m_Layer: 5
   m_Name: PriceText (2)
   m_TagString: Untagged
@@ -485,7 +625,7 @@ MonoBehaviour:
   m_text: 30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1892366585}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -559,6 +699,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 199152677}
   m_CullTransparentMesh: 1
+--- !u!114 &199152681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199152677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &200251537
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,6 +737,7 @@ GameObject:
   m_Component:
   - component: {fileID: 200251538}
   - component: {fileID: 200251540}
+  - component: {fileID: 200251541}
   - component: {fileID: 200251539}
   m_Layer: 5
   m_Name: PowerIcon
@@ -634,6 +803,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 200251537}
   m_CullTransparentMesh: 1
+--- !u!114 &200251541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200251537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &206543420
 GameObject:
   m_ObjectHideFlags: 0
@@ -646,6 +843,7 @@ GameObject:
   - component: {fileID: 206543424}
   - component: {fileID: 206543423}
   - component: {fileID: 206543422}
+  - component: {fileID: 206543425}
   m_Layer: 5
   m_Name: Options
   m_TagString: Untagged
@@ -790,6 +988,144 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 206543420}
   m_CullTransparentMesh: 1
+--- !u!114 &206543425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206543420}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
+--- !u!21 &227701268
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &229811535
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,7 +1231,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   planetPrefab: {fileID: 728102551231298994, guid: df627b2d7432a144bb81ca4bf2648171, type: 3}
-  gridWidth: 64
+  gridWidth: 78
   gridHeight: 20
   cellSpacing: {x: 11.24, y: 27.1}
   centerGrid: 1
@@ -916,7 +1252,7 @@ Transform:
   m_GameObject: {fileID: 233988299}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 213, y: 234, z: 0}
+  m_LocalPosition: {x: 252, y: 234, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -999,6 +1335,116 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 1
   m_VerticalFit: 2
+--- !u!21 &286904783
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &294797378
 GameObject:
   m_ObjectHideFlags: 0
@@ -1084,6 +1530,7 @@ GameObject:
   m_Component:
   - component: {fileID: 296716930}
   - component: {fileID: 296716932}
+  - component: {fileID: 296716933}
   - component: {fileID: 296716931}
   m_Layer: 5
   m_Name: PowerText
@@ -1134,7 +1581,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 470077022}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1208,6 +1655,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 296716929}
   m_CullTransparentMesh: 1
+--- !u!114 &296716933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296716929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &299040163
 GameObject:
   m_ObjectHideFlags: 0
@@ -1445,9 +1920,119 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 4.200012, y: -14}
+  m_AnchoredPosition: {x: 4.200012, y: -316.70013}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 1}
+--- !u!21 &401080403
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &432012385
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,6 +2118,7 @@ GameObject:
   m_Component:
   - component: {fileID: 457931443}
   - component: {fileID: 457931445}
+  - component: {fileID: 457931446}
   - component: {fileID: 457931444}
   m_Layer: 5
   m_Name: DefenceText
@@ -1583,7 +2169,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 401080403}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1657,6 +2243,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 457931442}
   m_CullTransparentMesh: 1
+--- !u!114 &457931446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 457931442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &458541466
 GameObject:
   m_ObjectHideFlags: 0
@@ -1759,6 +2373,116 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!21 &470077022
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &491551144
 GameObject:
   m_ObjectHideFlags: 0
@@ -1902,6 +2626,7 @@ GameObject:
   - component: {fileID: 492410845}
   - component: {fileID: 492410847}
   - component: {fileID: 492410846}
+  - component: {fileID: 492410848}
   m_Layer: 5
   m_Name: DefenceIcon
   m_TagString: Untagged
@@ -1927,7 +2652,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 375, y: 152.7}
+  m_AnchoredPosition: {x: -382.5, y: 68.9}
   m_SizeDelta: {x: 31.9818, y: 37.1367}
   m_Pivot: {x: 0.49999988, y: 0.5}
 --- !u!114 &492410846
@@ -1968,6 +2693,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 492410844}
   m_CullTransparentMesh: 1
+--- !u!114 &492410848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 492410844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &494299582
 GameObject:
   m_ObjectHideFlags: 0
@@ -2040,9 +2793,119 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -149.00003, y: -1.0000033}
+  m_AnchoredPosition: {x: 150.99994, y: -1.0000033}
   m_SizeDelta: {x: 253, y: 281}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!21 &512337130
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &512542163
 GameObject:
   m_ObjectHideFlags: 0
@@ -2054,6 +2917,7 @@ GameObject:
   - component: {fileID: 512542164}
   - component: {fileID: 512542166}
   - component: {fileID: 512542165}
+  - component: {fileID: 512542167}
   m_Layer: 5
   m_Name: MusicText
   m_TagString: Untagged
@@ -2103,7 +2967,7 @@ MonoBehaviour:
   m_text: Music
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 512337130}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2177,6 +3041,144 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 512542163}
   m_CullTransparentMesh: 1
+--- !u!114 &512542167
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 512542163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
+--- !u!21 &515595806
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2279,6 +3281,7 @@ GameObject:
   m_Component:
   - component: {fileID: 528297215}
   - component: {fileID: 528297217}
+  - component: {fileID: 528297218}
   - component: {fileID: 528297216}
   m_Layer: 5
   m_Name: AccuracyIcon
@@ -2344,6 +3347,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 528297214}
   m_CullTransparentMesh: 1
+--- !u!114 &528297218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 528297214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &535071791
 GameObject:
   m_ObjectHideFlags: 0
@@ -2632,7 +3663,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -698, y: -20}
+  m_AnchoredPosition: {x: 703.1616, y: -20}
   m_SizeDelta: {x: 249, y: 279}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &601734891
@@ -2745,7 +3776,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1062.9996, y: -32.469044}
+  m_AnchoredPosition: {x: 1107.3766, y: -32.469044}
   m_SizeDelta: {x: 253, y: 281}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &606970366
@@ -2759,6 +3790,7 @@ GameObject:
   - component: {fileID: 606970367}
   - component: {fileID: 606970369}
   - component: {fileID: 606970368}
+  - component: {fileID: 606970370}
   m_Layer: 5
   m_Name: PrecisionIcon
   m_TagString: Untagged
@@ -2784,7 +3816,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 374.99994, y: -1.9000854}
+  m_AnchoredPosition: {x: -382.49997, y: -12.099981}
   m_SizeDelta: {x: 376, y: 368}
   m_Pivot: {x: 0.49999988, y: 0.5}
 --- !u!114 &606970368
@@ -2825,6 +3857,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 606970366}
   m_CullTransparentMesh: 1
+--- !u!114 &606970370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 606970366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &608518146
 GameObject:
   m_ObjectHideFlags: 0
@@ -2875,6 +3935,7 @@ GameObject:
   - component: {fileID: 621797339}
   - component: {fileID: 621797338}
   - component: {fileID: 621797341}
+  - component: {fileID: 621797342}
   m_Layer: 5
   m_Name: Resume
   m_TagString: Untagged
@@ -3016,6 +4077,34 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &621797342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621797336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &623426773
 GameObject:
   m_ObjectHideFlags: 0
@@ -3215,6 +4304,116 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 637422343}
   m_CullTransparentMesh: 1
+--- !u!21 &643069316
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &707410507
 GameObject:
   m_ObjectHideFlags: 0
@@ -3226,6 +4425,7 @@ GameObject:
   - component: {fileID: 707410508}
   - component: {fileID: 707410510}
   - component: {fileID: 707410509}
+  - component: {fileID: 707410511}
   m_Layer: 5
   m_Name: MoraleIcon
   m_TagString: Untagged
@@ -3251,7 +4451,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 375, y: 55.800003}
+  m_AnchoredPosition: {x: -382.4999, y: 16.100016}
   m_SizeDelta: {x: 383, y: 269}
   m_Pivot: {x: 0.49999988, y: 0.5}
 --- !u!114 &707410509
@@ -3292,6 +4492,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 707410507}
   m_CullTransparentMesh: 1
+--- !u!114 &707410511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 707410507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &712594168
 GameObject:
   m_ObjectHideFlags: 0
@@ -3478,6 +4706,116 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 725064653}
   m_CullTransparentMesh: 1
+--- !u!21 &756051411
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &759591410
 GameObject:
   m_ObjectHideFlags: 0
@@ -3512,7 +4850,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1063, y: -18}
+  m_AnchoredPosition: {x: 1107.3762, y: -18}
   m_SizeDelta: {x: 249, y: 279}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &759591412
@@ -3749,6 +5087,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pausePanel: {fileID: 299040163}
+  optionsPanel: {fileID: 780207273}
 --- !u!4 &780311742
 Transform:
   m_ObjectHideFlags: 0
@@ -4226,6 +5565,116 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 837377717}
   m_CullTransparentMesh: 1
+--- !u!21 &864860343
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &865298875
 GameObject:
   m_ObjectHideFlags: 0
@@ -4430,7 +5879,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1056.9999, y: 8.963875}
+  m_AnchoredPosition: {x: 1112.2584, y: 8.963875}
   m_SizeDelta: {x: 253, y: 281}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &932228693
@@ -4469,6 +5918,116 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!21 &952301520
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &963865776
 GameObject:
   m_ObjectHideFlags: 0
@@ -4544,6 +6103,116 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963865776}
   m_CullTransparentMesh: 1
+--- !u!21 &987978570
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1005861784
 GameObject:
   m_ObjectHideFlags: 0
@@ -4633,6 +6302,7 @@ GameObject:
   - component: {fileID: 1012891923}
   - component: {fileID: 1012891922}
   - component: {fileID: 1012891921}
+  - component: {fileID: 1012891924}
   m_Layer: 5
   m_Name: PowerText
   m_TagString: Untagged
@@ -4663,7 +6333,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1824821408}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -4753,9 +6423,37 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 339.6, y: 99.7}
+  m_AnchoredPosition: {x: -342.70004, y: 33.700012}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1012891924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012891920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1051105220
 GameObject:
   m_ObjectHideFlags: 0
@@ -5017,6 +6715,7 @@ GameObject:
   - component: {fileID: 1077524990}
   - component: {fileID: 1077524989}
   - component: {fileID: 1077524992}
+  - component: {fileID: 1077524993}
   m_Layer: 5
   m_Name: FighterButton
   m_TagString: Untagged
@@ -5150,6 +6849,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shipType: 0
+--- !u!114 &1077524993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1077524987}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 0
+  verticalWaveAmplitude: 0
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1081820302
 GameObject:
   m_ObjectHideFlags: 0
@@ -5160,6 +6887,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1081820303}
   - component: {fileID: 1081820305}
+  - component: {fileID: 1081820306}
   - component: {fileID: 1081820304}
   m_Layer: 5
   m_Name: AccuracyText
@@ -5210,7 +6938,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1581265100}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5284,6 +7012,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1081820302}
   m_CullTransparentMesh: 1
+--- !u!114 &1081820306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1081820302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1084091125
 GameObject:
   m_ObjectHideFlags: 0
@@ -5385,6 +7141,7 @@ GameObject:
   - component: {fileID: 1101152846}
   - component: {fileID: 1101152845}
   - component: {fileID: 1101152844}
+  - component: {fileID: 1101152847}
   m_Layer: 5
   m_Name: InteligenceText
   m_TagString: Untagged
@@ -5415,7 +7172,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 286904783}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5505,9 +7262,37 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 339.6, y: -77.4}
+  m_AnchoredPosition: {x: -342.70004, y: -56.29998}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1101152847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101152843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1123045089
 GameObject:
   m_ObjectHideFlags: 0
@@ -5762,6 +7547,116 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!21 &1215398962
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1230633370
 GameObject:
   m_ObjectHideFlags: 0
@@ -5773,6 +7668,7 @@ GameObject:
   - component: {fileID: 1230633371}
   - component: {fileID: 1230633373}
   - component: {fileID: 1230633372}
+  - component: {fileID: 1230633374}
   m_Layer: 5
   m_Name: MoralIcon
   m_TagString: Untagged
@@ -5837,6 +7733,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1230633370}
   m_CullTransparentMesh: 1
+--- !u!114 &1230633374
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1230633370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1230872074
 GameObject:
   m_ObjectHideFlags: 0
@@ -5969,6 +7893,116 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1230872074}
   m_CullTransparentMesh: 1
+--- !u!21 &1233534722
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1238694471
 GameObject:
   m_ObjectHideFlags: 0
@@ -5980,6 +8014,7 @@ GameObject:
   - component: {fileID: 1238694474}
   - component: {fileID: 1238694473}
   - component: {fileID: 1238694472}
+  - component: {fileID: 1238694475}
   m_Layer: 5
   m_Name: CreditsText
   m_TagString: Untagged
@@ -6010,7 +8045,7 @@ MonoBehaviour:
   m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 142929842}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6100,9 +8135,37 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 4.200012, y: 8.000153}
+  m_AnchoredPosition: {x: 4.200012, y: -294.7}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &1238694475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238694471}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1287526029
 GameObject:
   m_ObjectHideFlags: 0
@@ -6305,6 +8368,10 @@ MonoBehaviour:
   openDuration: 0.25
   enableFlicker: 1
   enableTextReveal: 1
+  hologramTextColor: {r: 1, g: 1, b: 1, a: 1}
+  successTextColor: {r: 0.29, g: 0.87, b: 0.5, a: 1}
+  failTextColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  planetHighlightHex: '#38BDF8'
   pulseTargetPlanet: 1
   targetHighlightColor: {r: 0.22, g: 0.74, b: 0.97, a: 1}
   titleText: {fileID: 1751969915}
@@ -6359,6 +8426,7 @@ GameObject:
   - component: {fileID: 1406586528}
   - component: {fileID: 1406586530}
   - component: {fileID: 1406586529}
+  - component: {fileID: 1406586531}
   m_Layer: 5
   m_Name: SFXText
   m_TagString: Untagged
@@ -6410,7 +8478,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 987978570}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6484,6 +8552,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1406586527}
   m_CullTransparentMesh: 1
+--- !u!114 &1406586531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1406586527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1407194481
 GameObject:
   m_ObjectHideFlags: 0
@@ -6586,6 +8682,116 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!21 &1427519068
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1435779300
 GameObject:
   m_ObjectHideFlags: 0
@@ -6597,6 +8803,7 @@ GameObject:
   - component: {fileID: 1435779301}
   - component: {fileID: 1435779303}
   - component: {fileID: 1435779302}
+  - component: {fileID: 1435779304}
   m_Layer: 5
   m_Name: InteligenceIcon
   m_TagString: Untagged
@@ -6622,7 +8829,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 375, y: -66.6}
+  m_AnchoredPosition: {x: -382.4999, y: -45.499985}
   m_SizeDelta: {x: 247, y: 268}
   m_Pivot: {x: 0.49999988, y: 0.5}
 --- !u!114 &1435779302
@@ -6663,6 +8870,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1435779300}
   m_CullTransparentMesh: 1
+--- !u!114 &1435779304
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435779300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1461484457
 GameObject:
   m_ObjectHideFlags: 0
@@ -6711,6 +8946,7 @@ GameObject:
   - component: {fileID: 1512653470}
   - component: {fileID: 1512653472}
   - component: {fileID: 1512653471}
+  - component: {fileID: 1512653473}
   m_Layer: 5
   m_Name: PriceText
   m_TagString: Untagged
@@ -6760,7 +8996,7 @@ MonoBehaviour:
   m_text: 15
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 952301520}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -6834,6 +9070,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1512653469}
   m_CullTransparentMesh: 1
+--- !u!114 &1512653473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1512653469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1514367859
 GameObject:
   m_ObjectHideFlags: 0
@@ -7054,6 +9318,7 @@ GameObject:
   - component: {fileID: 1548135566}
   - component: {fileID: 1548135565}
   - component: {fileID: 1548135564}
+  - component: {fileID: 1548135567}
   m_Layer: 5
   m_Name: MoraleText
   m_TagString: Untagged
@@ -7084,7 +9349,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1427519068}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7174,9 +9439,37 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 339.6, y: 49.300003}
+  m_AnchoredPosition: {x: -342.70004, y: 9.600023}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1548135567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548135563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1558526215
 GameObject:
   m_ObjectHideFlags: 0
@@ -7190,6 +9483,7 @@ GameObject:
   - component: {fileID: 1558526218}
   - component: {fileID: 1558526217}
   - component: {fileID: 1558526220}
+  - component: {fileID: 1558526221}
   m_Layer: 5
   m_Name: BomberButton
   m_TagString: Untagged
@@ -7323,6 +9617,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shipType: 1
+--- !u!114 &1558526221
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558526215}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 0
+  verticalWaveAmplitude: 0
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1572084847
 GameObject:
   m_ObjectHideFlags: 0
@@ -7395,7 +9717,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1145, y: -21.686493}
+  m_AnchoredPosition: {x: 1208.0286, y: -21.686493}
   m_SizeDelta: {x: 253, y: 281}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1576945050
@@ -7473,6 +9795,116 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!21 &1581265100
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1593280921
 GameObject:
   m_ObjectHideFlags: 0
@@ -7507,7 +9939,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1057, y: 23.42548}
+  m_AnchoredPosition: {x: 1112.2583, y: 23.42548}
   m_SizeDelta: {x: 249, y: 279}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1593280923
@@ -7751,6 +10183,7 @@ GameObject:
   - component: {fileID: 1606023534}
   - component: {fileID: 1606023536}
   - component: {fileID: 1606023535}
+  - component: {fileID: 1606023537}
   m_Layer: 5
   m_Name: Credits
   m_TagString: Untagged
@@ -7800,7 +10233,7 @@ MonoBehaviour:
   m_text: Credits
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1916654940}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -7874,6 +10307,144 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1606023533}
   m_CullTransparentMesh: 1
+--- !u!114 &1606023537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1606023533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
+--- !u!21 &1636937594
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1671606681
 GameObject:
   m_ObjectHideFlags: 0
@@ -7908,7 +10479,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -149, y: 1}
+  m_AnchoredPosition: {x: 151, y: 1}
   m_SizeDelta: {x: 249, y: 279}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1671606683
@@ -8382,6 +10953,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1770542909}
   - component: {fileID: 1770542911}
+  - component: {fileID: 1770542912}
   - component: {fileID: 1770542910}
   m_Layer: 5
   m_Name: InteligenceIcon
@@ -8447,6 +11019,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1770542908}
   m_CullTransparentMesh: 1
+--- !u!114 &1770542912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1770542908}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1782413599
 GameObject:
   m_ObjectHideFlags: 0
@@ -8458,6 +11058,7 @@ GameObject:
   - component: {fileID: 1782413600}
   - component: {fileID: 1782413602}
   - component: {fileID: 1782413601}
+  - component: {fileID: 1782413603}
   m_Layer: 5
   m_Name: PowerIcon
   m_TagString: Untagged
@@ -8483,7 +11084,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 375, y: 109.3}
+  m_AnchoredPosition: {x: -382.4999, y: 43.30002}
   m_SizeDelta: {x: 232, y: 314}
   m_Pivot: {x: 0.49999988, y: 0.5}
 --- !u!114 &1782413601
@@ -8524,6 +11125,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1782413599}
   m_CullTransparentMesh: 1
+--- !u!114 &1782413603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782413599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1785503332
 GameObject:
   m_ObjectHideFlags: 0
@@ -8535,6 +11164,7 @@ GameObject:
   - component: {fileID: 1785503333}
   - component: {fileID: 1785503335}
   - component: {fileID: 1785503334}
+  - component: {fileID: 1785503336}
   m_Layer: 5
   m_Name: Footer text
   m_TagString: Untagged
@@ -8586,7 +11216,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 515595806}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8660,6 +11290,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1785503332}
   m_CullTransparentMesh: 1
+--- !u!114 &1785503336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1785503332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1816559953
 GameObject:
   m_ObjectHideFlags: 0
@@ -8752,6 +11410,116 @@ MonoBehaviour:
   openDuration: 0.18
   enableFlicker: 1
   enableTextReveal: 1
+--- !u!21 &1824821408
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1828667290
 GameObject:
   m_ObjectHideFlags: 0
@@ -8763,6 +11531,7 @@ GameObject:
   - component: {fileID: 1828667291}
   - component: {fileID: 1828667293}
   - component: {fileID: 1828667292}
+  - component: {fileID: 1828667294}
   m_Layer: 5
   m_Name: Panel
   m_TagString: Untagged
@@ -8811,7 +11580,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8836,6 +11605,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1828667290}
   m_CullTransparentMesh: 1
+--- !u!114 &1828667294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1828667290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 0
+  verticalWaveAmplitude: 0
+  verticalWaveSpeed: 0
+  imageScanlineSlices: 28
 --- !u!1 &1830366385
 GameObject:
   m_ObjectHideFlags: 0
@@ -8958,6 +11755,7 @@ GameObject:
   - component: {fileID: 1874605753}
   - component: {fileID: 1874605752}
   - component: {fileID: 1874605751}
+  - component: {fileID: 1874605754}
   m_Layer: 5
   m_Name: DefenceText
   m_TagString: Untagged
@@ -8988,7 +11786,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 864860343}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9078,9 +11876,37 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 339.6, y: 143.8}
+  m_AnchoredPosition: {x: -342.69998, y: 60.000015}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1874605754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1874605750}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1881658043
 GameObject:
   m_ObjectHideFlags: 0
@@ -9092,6 +11918,7 @@ GameObject:
   - component: {fileID: 1881658044}
   - component: {fileID: 1881658046}
   - component: {fileID: 1881658045}
+  - component: {fileID: 1881658047}
   m_Layer: 5
   m_Name: OwnerStatus
   m_TagString: Untagged
@@ -9141,7 +11968,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1233534722}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9215,6 +12042,144 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1881658043}
   m_CullTransparentMesh: 1
+--- !u!114 &1881658047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881658043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
+--- !u!21 &1892366585
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1893867616
 GameObject:
   m_ObjectHideFlags: 0
@@ -9249,7 +12214,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1145, y: -6}
+  m_AnchoredPosition: {x: 1208.0286, y: -6}
   m_SizeDelta: {x: 249, y: 279}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1893867618
@@ -9365,6 +12330,116 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1896981845}
   m_CullTransparentMesh: 1
+--- !u!21 &1916654940
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pixel SDF Material_HologramDynamic_HologramDynamic
+  m_Shader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - GLOW_ON
+  - UNDERLAY_ON
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: -6556816474502013497, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OutlineTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ambient: 0.5
+    - _Bevel: 0.5
+    - _BevelClamp: 0
+    - _BevelOffset: 0
+    - _BevelRoundness: 0
+    - _BevelWidth: 0
+    - _BumpFace: 0
+    - _BumpOutline: 0
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Diffuse: 0.5
+    - _FaceDilate: 0
+    - _FaceUVSpeedX: 0
+    - _FaceUVSpeedY: 0
+    - _GlowInner: 0.15
+    - _GlowOffset: 0.15
+    - _GlowOuter: 0.45
+    - _GlowPower: 0.55
+    - _GradientScale: 6
+    - _LightAngle: 3.1416
+    - _MaskSoftnessX: 0
+    - _MaskSoftnessY: 0
+    - _OutlineSoftness: 0
+    - _OutlineUVSpeedX: 0
+    - _OutlineUVSpeedY: 0
+    - _OutlineWidth: 0
+    - _PerspectiveFilter: 0.875
+    - _Reflectivity: 10
+    - _ScaleRatioA: 0.8333333
+    - _ScaleRatioB: 0.6770833
+    - _ScaleRatioC: 0.6770833
+    - _ScaleX: 1
+    - _ScaleY: 1
+    - _ShaderFlags: 0
+    - _Sharpness: 0
+    - _SpecularPower: 2
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TextureHeight: 512
+    - _TextureWidth: 512
+    - _UnderlayDilate: 0.1
+    - _UnderlayOffsetX: 0.6
+    - _UnderlayOffsetY: -0.4
+    - _UnderlaySoftness: 0.25
+    - _VertexOffsetX: 0
+    - _VertexOffsetY: 0
+    - _WeightBold: 0.75
+    - _WeightNormal: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
+    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 0.55}
+    - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
+    - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectFaceColor: {r: 0, g: 0, b: 0, a: 1}
+    - _ReflectOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
+    - _UnderlayColor: {r: 0.45, g: 0.45, b: 0.45, a: 0.45}
+  m_BuildTextureStacks: []
 --- !u!1 &1920567545
 GameObject:
   m_ObjectHideFlags: 0
@@ -9437,7 +12512,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -698.00037, y: -29.340763}
+  m_AnchoredPosition: {x: 703.16125, y: -29.340763}
   m_SizeDelta: {x: 253, y: 281}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1938054754
@@ -9451,6 +12526,7 @@ GameObject:
   - component: {fileID: 1938054755}
   - component: {fileID: 1938054757}
   - component: {fileID: 1938054756}
+  - component: {fileID: 1938054758}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -9500,7 +12576,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 227701268}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9574,6 +12650,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1938054754}
   m_CullTransparentMesh: 1
+--- !u!114 &1938054758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1938054754}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1942823679
 GameObject:
   m_ObjectHideFlags: 0
@@ -9584,6 +12688,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1942823680}
   - component: {fileID: 1942823682}
+  - component: {fileID: 1942823683}
   - component: {fileID: 1942823681}
   m_Layer: 5
   m_Name: InteligenceText
@@ -9634,7 +12739,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 1636937594}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9708,6 +12813,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1942823679}
   m_CullTransparentMesh: 1
+--- !u!114 &1942823683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1942823679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1947564848
 GameObject:
   m_ObjectHideFlags: 0
@@ -9720,6 +12853,7 @@ GameObject:
   - component: {fileID: 1947564852}
   - component: {fileID: 1947564851}
   - component: {fileID: 1947564850}
+  - component: {fileID: 1947564853}
   m_Layer: 5
   m_Name: Exit
   m_TagString: Untagged
@@ -9840,6 +12974,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1947564848}
   m_CullTransparentMesh: 1
+--- !u!114 &1947564853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1947564848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1985806552
 GameObject:
   m_ObjectHideFlags: 0
@@ -9850,6 +13012,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1985806553}
   - component: {fileID: 1985806555}
+  - component: {fileID: 1985806556}
   - component: {fileID: 1985806554}
   m_Layer: 5
   m_Name: DefenceIcon
@@ -9915,6 +13078,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1985806552}
   m_CullTransparentMesh: 1
+--- !u!114 &1985806556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1985806552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1989212939
 GameObject:
   m_ObjectHideFlags: 0
@@ -9926,6 +13117,7 @@ GameObject:
   - component: {fileID: 1989212942}
   - component: {fileID: 1989212941}
   - component: {fileID: 1989212940}
+  - component: {fileID: 1989212943}
   m_Layer: 5
   m_Name: PrecisionText
   m_TagString: Untagged
@@ -9956,7 +13148,7 @@ MonoBehaviour:
   m_text: New Text
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 756051411}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10046,9 +13238,37 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 339.6, y: -9.9}
+  m_AnchoredPosition: {x: -342.70004, y: -20.099897}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1989212943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1989212939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1999139318
 GameObject:
   m_ObjectHideFlags: 0
@@ -10062,6 +13282,7 @@ GameObject:
   - component: {fileID: 1999139321}
   - component: {fileID: 1999139320}
   - component: {fileID: 1999139323}
+  - component: {fileID: 1999139324}
   m_Layer: 5
   m_Name: Restart
   m_TagString: Untagged
@@ -10203,6 +13424,34 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1999139324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1999139318}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &2032567856
 GameObject:
   m_ObjectHideFlags: 0
@@ -10290,6 +13539,7 @@ GameObject:
   - component: {fileID: 2083231257}
   - component: {fileID: 2083231256}
   - component: {fileID: 2083231255}
+  - component: {fileID: 2083231258}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -10306,7 +13556,7 @@ RectTransform:
   m_GameObject: {fileID: 2083231253}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.40779, y: 0.40779, z: 0.40779}
+  m_LocalScale: {x: 0.2275672, y: 0.2275672, z: 0.2275672}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 780207278}
@@ -10434,6 +13684,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2083231253}
   m_CullTransparentMesh: 1
+--- !u!114 &2083231258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2083231253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &2120305071
 GameObject:
   m_ObjectHideFlags: 0
@@ -10581,6 +13859,7 @@ GameObject:
   - component: {fileID: 2131661678}
   - component: {fileID: 2131661677}
   - component: {fileID: 2131661680}
+  - component: {fileID: 2131661681}
   m_Layer: 5
   m_Name: CommanderButton
   m_TagString: Untagged
@@ -10714,6 +13993,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   shipType: 2
+--- !u!114 &2131661681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2131661675}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 0
+  verticalWaveAmplitude: 0
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &2135975524
 GameObject:
   m_ObjectHideFlags: 0
@@ -10857,6 +14164,7 @@ GameObject:
   - component: {fileID: 2136745673}
   - component: {fileID: 2136745675}
   - component: {fileID: 2136745674}
+  - component: {fileID: 2136745676}
   m_Layer: 5
   m_Name: PriceText (3)
   m_TagString: Untagged
@@ -10906,7 +14214,7 @@ MonoBehaviour:
   m_text: 60
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
-  m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
+  m_sharedMaterial: {fileID: 643069316}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -10980,6 +14288,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2136745672}
   m_CullTransparentMesh: 1
+--- !u!114 &2136745676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2136745672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.55}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
