@@ -1137,6 +1137,7 @@ GameObject:
   - component: {fileID: 229811536}
   - component: {fileID: 229811538}
   - component: {fileID: 229811537}
+  - component: {fileID: 229811539}
   m_Layer: 5
   m_Name: BackGround
   m_TagString: Untagged
@@ -1201,6 +1202,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 229811535}
   m_CullTransparentMesh: 1
+--- !u!114 &229811539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229811535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &233988299
 GameObject:
   m_ObjectHideFlags: 0
@@ -2495,6 +2524,7 @@ GameObject:
   - component: {fileID: 491551148}
   - component: {fileID: 491551147}
   - component: {fileID: 491551146}
+  - component: {fileID: 491551149}
   m_Layer: 5
   m_Name: 4
   m_TagString: Untagged
@@ -2615,6 +2645,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 491551144}
   m_CullTransparentMesh: 1
+--- !u!114 &491551149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491551144}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &492410844
 GameObject:
   m_ObjectHideFlags: 0
@@ -4184,6 +4242,7 @@ GameObject:
   - component: {fileID: 637422347}
   - component: {fileID: 637422346}
   - component: {fileID: 637422345}
+  - component: {fileID: 637422348}
   m_Layer: 5
   m_Name: 1
   m_TagString: Untagged
@@ -4304,6 +4363,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 637422343}
   m_CullTransparentMesh: 1
+--- !u!114 &637422348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637422343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!21 &643069316
 Material:
   serializedVersion: 8
@@ -5686,6 +5773,7 @@ GameObject:
   - component: {fileID: 865298879}
   - component: {fileID: 865298878}
   - component: {fileID: 865298877}
+  - component: {fileID: 865298880}
   m_Layer: 5
   m_Name: 8
   m_TagString: Untagged
@@ -5806,6 +5894,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 865298875}
   m_CullTransparentMesh: 1
+--- !u!114 &865298880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 865298875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &910609835
 GameObject:
   m_ObjectHideFlags: 0
@@ -9539,6 +9655,7 @@ GameObject:
   - component: {fileID: 1514367860}
   - component: {fileID: 1514367862}
   - component: {fileID: 1514367861}
+  - component: {fileID: 1514367863}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -9662,6 +9779,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1514367859}
   m_CullTransparentMesh: 1
+--- !u!114 &1514367863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514367859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &1519752119
 GameObject:
   m_ObjectHideFlags: 0
@@ -11074,7 +11219,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1686114797
 MonoBehaviour:
   m_ObjectHideFlags: 0
