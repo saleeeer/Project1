@@ -26,7 +26,7 @@ MonoBehaviour:
     requiredIntelligence: 3
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.41
+    requirementGrowthPerPlanet: 0.83
     rewardCredits: 80
     rewardPower: 0.5
     rewardDefense: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
-    requirementGrowthPerPlanet: 0.41
+    requirementGrowthPerPlanet: 0.83
     rewardCredits: 25
     rewardPower: 1
     rewardDefense: 0

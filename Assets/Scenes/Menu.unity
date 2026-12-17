@@ -285,6 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 0, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 0.45, b: 0.45, a: 1}
@@ -757,6 +758,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 0.0627451, g: 1, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 0.4845098, g: 1, b: 0.45, a: 1}
@@ -918,7 +920,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -94.9}
+  m_AnchoredPosition: {x: 1.0000064, y: -94.9}
   m_SizeDelta: {x: 514, y: 153}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &203115486
@@ -1039,6 +1041,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1496,6 +1499,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -1659,6 +1663,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 0, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 0.45, b: 0.45, a: 1}
@@ -1686,6 +1691,7 @@ GameObject:
   - component: {fileID: 363356922}
   - component: {fileID: 363356921}
   - component: {fileID: 363356920}
+  - component: {fileID: 363356923}
   m_Layer: 5
   m_Name: Button (1)
   m_TagString: Untagged
@@ -1734,8 +1740,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.3301887, g: 0.3301887, b: 0.3301887, a: 1}
+    m_PressedColor: {r: 0.16037738, g: 0.16037738, b: 0.16037738, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -1755,7 +1761,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 363356921}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1601809588}
+        m_TargetAssemblyTypeName: UIButtonSound, Assembly-CSharp
+        m_MethodName: PlayClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &363356921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1776,7 +1794,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3746d83402795004da284e7f580cc627, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ab10eeae5a93d65468be07f082f8294c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1794,6 +1812,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 363356918}
   m_CullTransparentMesh: 1
+--- !u!114 &363356923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363356918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &376686651
 GameObject:
   m_ObjectHideFlags: 0
@@ -1805,6 +1851,7 @@ GameObject:
   - component: {fileID: 376686652}
   - component: {fileID: 376686655}
   - component: {fileID: 376686654}
+  - component: {fileID: 376686656}
   - component: {fileID: 376686653}
   m_Layer: 5
   m_Name: Back
@@ -1822,16 +1869,16 @@ RectTransform:
   m_GameObject: {fileID: 376686651}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.39875168, y: 0.39875168, z: 0.39875168}
+  m_LocalScale: {x: 0.26396284, y: 0.26396284, z: 0.26396284}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1885907518}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300, y: -149}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -0.000030517578, y: 0}
   m_SizeDelta: {x: 326, y: 150}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &376686653
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1950,6 +1997,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 376686651}
   m_CullTransparentMesh: 1
+--- !u!114 &376686656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376686651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &386744324
 GameObject:
   m_ObjectHideFlags: 0
@@ -1962,6 +2037,7 @@ GameObject:
   - component: {fileID: 386744328}
   - component: {fileID: 386744327}
   - component: {fileID: 386744326}
+  - component: {fileID: 386744329}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -1976,16 +2052,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 386744324}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.32129022, y: 0.32129022, z: 0.32129022}
+  m_LocalScale: {x: 0.32129022, y: 0.32129025, z: 0.32129025}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1003192843}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -172, y: -78}
+  m_AnchoredPosition: {x: -175, y: -77}
   m_SizeDelta: {x: 326, y: 150}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &386744326
@@ -2106,6 +2182,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 386744324}
   m_CullTransparentMesh: 1
+--- !u!114 &386744329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386744324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &432220711
 GameObject:
   m_ObjectHideFlags: 0
@@ -2236,6 +2340,7 @@ GameObject:
   - component: {fileID: 434187105}
   - component: {fileID: 434187104}
   - component: {fileID: 434187103}
+  - component: {fileID: 434187106}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -2284,8 +2389,8 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_HighlightedColor: {r: 0.32941177, g: 0.32941177, b: 0.32941177, a: 1}
+    m_PressedColor: {r: 0.16078432, g: 0.16078432, b: 0.16078432, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
@@ -2305,7 +2410,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 434187104}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1601809588}
+        m_TargetAssemblyTypeName: UIButtonSound, Assembly-CSharp
+        m_MethodName: PlayClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &434187104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2326,7 +2443,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2f8e9a1db3f2a3d408eb68c385e89e50, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ab10eeae5a93d65468be07f082f8294c, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2344,6 +2461,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 434187101}
   m_CullTransparentMesh: 1
+--- !u!114 &434187106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434187101}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &438179460
 GameObject:
   m_ObjectHideFlags: 0
@@ -2356,6 +2501,7 @@ GameObject:
   - component: {fileID: 438179463}
   - component: {fileID: 438179462}
   - component: {fileID: 438179464}
+  - component: {fileID: 438179465}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -2435,6 +2581,34 @@ MonoBehaviour:
   amplitude: 6
   frequency: 1.5
   rotationAmplitude: 0.28
+--- !u!114 &438179465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 438179460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  respectGraphicColor: 1
+  hologramColor: {r: 1, g: 1, b: 1, a: 1}
+  autoSyncEffectColors: 1
+  scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowColor: {r: 1, g: 1, b: 1, a: 0.45}
+  scanlineSpeed: 220
+  scanlineDensity: 0.18
+  scanlineDimAmount: 0.26
+  flickerSpeed: 19
+  flickerIntensity: 0.12
+  enableMicroGlitch: 1
+  glitchChancePerChar: 0.012
+  glitchHorizontalOffset: 2.2
+  verticalWaveAmplitude: 0.65
+  verticalWaveSpeed: 5.5
+  imageScanlineSlices: 28
 --- !u!1 &480866019
 GameObject:
   m_ObjectHideFlags: 0
@@ -2738,6 +2912,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -2922,6 +3097,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3303,6 +3479,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 0.0627451, g: 1, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 0.4845098, g: 1, b: 0.45, a: 1}
@@ -3429,7 +3606,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -139.8}
+  m_AnchoredPosition: {x: 1.0000064, y: -139.8}
   m_SizeDelta: {x: 302, y: 140}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &618328460
@@ -3538,6 +3715,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3741,7 +3919,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -51}
+  m_AnchoredPosition: {x: 1.0000064, y: -51}
   m_SizeDelta: {x: 529, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &653139202
@@ -3874,6 +4052,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4350,6 +4529,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4717,6 +4897,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4952,7 +5133,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 48}
+  m_AnchoredPosition: {x: 0, y: 45}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &899157917
@@ -5064,6 +5245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -5242,6 +5424,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 0.0627451, g: 1, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 0.4845098, g: 1, b: 0.45, a: 1}
@@ -5482,6 +5665,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 0, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 0.45, b: 0.45, a: 1}
@@ -5702,6 +5886,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6019,6 +6204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 0, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 0.45, b: 0.45, a: 1}
@@ -6203,6 +6389,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6756,6 +6943,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6940,6 +7128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -7338,6 +7527,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 0.17054713, g: 1, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 0.5438009, g: 1, b: 0.45, a: 1}
@@ -7632,6 +7822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -7792,7 +7983,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 144}
+  m_AnchoredPosition: {x: 0, y: 129}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1353096763
@@ -7906,6 +8097,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8179,6 +8371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 0, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 0.45, b: 0.45, a: 1}
@@ -8307,7 +8500,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -5.6}
+  m_AnchoredPosition: {x: 1, y: -5.6}
   m_SizeDelta: {x: 464, y: 183}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1468622057
@@ -8428,6 +8621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8588,6 +8782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -8800,7 +8995,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 10}
+  m_AnchoredPosition: {x: 0, y: 30.00001}
   m_SizeDelta: {x: 160, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1556050383
@@ -9182,6 +9377,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 0.0627451, g: 1, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 0.4845098, g: 1, b: 0.45, a: 1}
@@ -9547,6 +9743,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 0.0627451, g: 1, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 0.4845098, g: 1, b: 0.45, a: 1}
@@ -9950,6 +10147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 0, b: 0, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 0.45, b: 0.45, a: 1}
@@ -10134,6 +10332,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb5f81d729c770469cd0d17957b558a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  respectGraphicColor: 1
   hologramColor: {r: 1, g: 1, b: 1, a: 1}
   autoSyncEffectColors: 1
   scanlineHighlightColor: {r: 1, g: 1, b: 1, a: 1}
