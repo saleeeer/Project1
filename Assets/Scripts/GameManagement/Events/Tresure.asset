@@ -22,8 +22,8 @@ MonoBehaviour:
     customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
-    requiredAccuracy: 2
-    requiredIntelligence: 3
+    requiredAccuracy: 6
+    requiredIntelligence: 5
     requiredMorale: 0
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.83
@@ -50,9 +50,9 @@ MonoBehaviour:
     failureMessage: La avaricia a condenado a parte de tu civilizacion
   - choiceText: Destruir
     customRequirementHint: 
-    requiredPower: 3
-    requiredDefense: 2
-    requiredAccuracy: 1
+    requiredPower: 7
+    requiredDefense: 5
+    requiredAccuracy: 3
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1

@@ -12,11 +12,12 @@ GameObject:
   - component: {fileID: 4314488078900066055}
   - component: {fileID: -5803167263839452437}
   - component: {fileID: -4548499013200262932}
-  - component: {fileID: -5844843072821870488}
-  - component: {fileID: 2659156686358781333}
-  - component: {fileID: -9080548251664134768}
+  - component: {fileID: -8332007676012147023}
+  - component: {fileID: 1465893148879209269}
+  - component: {fileID: 9048226670989613563}
+  - component: {fileID: 7622390540483605045}
   m_Layer: 0
-  m_Name: PlayerShip_Fighter
+  m_Name: CoallsionShip_Commander
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32,11 +33,11 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -3.9254966, y: 1.972824, z: 0}
-  m_LocalScale: {x: 2.6408567, y: 2.6408567, z: 2.6408567}
+  m_LocalScale: {x: 4.5555496, y: 4.5555496, z: 4.5555496}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 3480934844118745746}
-  - {fileID: 8697048683274694585}
+  - {fileID: 6733881902981715031}
+  - {fileID: 5131189509345586286}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4314488078900066055
@@ -80,7 +81,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 0dd9a0c78a29e9a42a4a53099eeb3ed9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5bf729d4da5c3bf43af6d29c2895a758, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -103,15 +104,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba7085061632a7448b73c861dd7befc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shipType: 0
-  speed: 200
+  shipType: 2
+  speed: 80
   isPlayerControlled: 1
   empireIndex: 0
-  orbitDistance: 30
+  orbitDistance: 40
   orbitSpeed: 50
   maxShipsPerOrbitRing: 8
   spacingScale: 1.15
-  captureTime: 6
+  captureTime: 3
   currentPlanet: {fileID: 0}
   targetPlanet: {fileID: 0}
   path: []
@@ -128,15 +129,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a2f2199ca684ae4a83ea21b929b7902, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  baseDamage: 20
-  baseHealth: 200
+  baseDamage: 10
+  baseHealth: 600
   attackRate: 1
-  attackRange: 90
+  attackRange: 60
   bulletPrefab: {fileID: -28086653702286906, guid: 9d1485c2d151dfc429c7686bb4933e63, type: 3}
-  firePoint: {fileID: 0}
-  customShootSound: {fileID: 0}
+  firePoint: {fileID: 5131189509345586286}
+  customShootSound: {fileID: 8300000, guid: 3f1aa5f01db1a7a4896fe1ccce2b7e39, type: 3}
   explosionPrefab: {fileID: 630356623249911478, guid: 91e0888fed94995498546e71db88ae99, type: 3}
---- !u!114 &-5844843072821870488
+--- !u!114 &-8332007676012147023
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -145,24 +146,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 4912607222141858788}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77355baf8cb678b49893cd3ddd31db36, type: 3}
+  m_Script: {fileID: 11500000, guid: 449631fbabb5ec94e9dfabc84610d53f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedMultiplier: 1.35
-  attackRateMultiplier: 1.2
-  damageMultiplier: 1.15
-  activationChance: 0.451
-  overdriveColor: {r: 1, g: 0.9725491, b: 0, a: 1}
-  overdrivePeakColor: {r: 1, g: 0.98, b: 0.72, a: 1}
-  overdriveAlpha: 1
-  ignitionPunchScale: 1.38
-  activeScaleMultiplier: 1.18
-  engineJitter: 0.08
-  spawnSpeedGhosts: 1
-  ghostSpawnInterval: 0.075
-  ghostLifetime: 0.24
-  spawnSpeedTrail: 1
---- !u!114 &2659156686358781333
+  auraRadius: 100
+  damageMultiplier: 1.2
+  attackRateMultiplier: 1.15
+  referenceRadius: 6
+  visualScaleFactor: 0.09
+  buffPulseImpulse: 1
+  buffPulseCooldown: 0.04
+--- !u!114 &1465893148879209269
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -175,15 +169,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   oneShotPrefab: {fileID: 0}
-  persistentPrefab: {fileID: 0}
+  persistentPrefab: {fileID: 1060750198805535380, guid: de21818e8674efb4080b0dd22f5784e5, type: 3}
   animatePersistentScale: 1
   deployDuration: 0.45
   deployOvershoot: 1.16
   breatheAmplitude: 0.055
   breatheSpeed: 2.6
-  effectAnchor: {fileID: 0}
-  spriteRenderer: {fileID: 4314488078900066055}
---- !u!114 &-9080548251664134768
+  effectAnchor: {fileID: 7596445142858351669}
+  spriteRenderer: {fileID: 0}
+--- !u!114 &9048226670989613563
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -203,7 +197,20 @@ MonoBehaviour:
   planetGlowAlpha: 0.35
   planetRingScale: 1.28
   planetRingAlpha: 0.75
---- !u!1 &7335127511500774236
+--- !u!114 &7622390540483605045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4912607222141858788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53a3319818560974bbb4ed2d654b6e38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  waitBeforeAttack: 6
+--- !u!1 &7646915416330939997
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -211,30 +218,30 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8697048683274694585}
+  - component: {fileID: 5131189509345586286}
   m_Layer: 0
   m_Name: ShootPoint
   m_TagString: Untagged
-  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
+  m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8697048683274694585
+--- !u!4 &5131189509345586286
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7335127511500774236}
+  m_GameObject: {fileID: 7646915416330939997}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.69, y: 0, z: 0}
+  m_LocalPosition: {x: 2.72, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7596445142858351669}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &3645331573763259734
+--- !u!1001 &6893779461087357843
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -315,8 +322,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f13cb24924304a249928372fe0df7214, type: 3}
---- !u!4 &3480934844118745746 stripped
+--- !u!4 &6733881902981715031 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 204933629608394692, guid: f13cb24924304a249928372fe0df7214, type: 3}
-  m_PrefabInstance: {fileID: 3645331573763259734}
+  m_PrefabInstance: {fileID: 6893779461087357843}
   m_PrefabAsset: {fileID: 0}

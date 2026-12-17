@@ -17,10 +17,10 @@ MonoBehaviour:
   choices:
   - choiceText: Robarle
     customRequirementHint: 
-    requiredPower: 3
+    requiredPower: 7
     requiredDefense: 0
-    requiredAccuracy: 2
-    requiredIntelligence: 1
+    requiredAccuracy: 5
+    requiredIntelligence: 3
     requiredMorale: 0
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.83
@@ -47,11 +47,11 @@ MonoBehaviour:
     failureMessage: Tu intento es aplastado, fallaste.
   - choiceText: Trabajar junto a ellos
     customRequirementHint: 
-    requiredPower: 1
+    requiredPower: 4
     requiredDefense: 0
     requiredAccuracy: 0
-    requiredIntelligence: 2
-    requiredMorale: 3
+    requiredIntelligence: 7
+    requiredMorale: 5
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.2
     rewardCredits: 35

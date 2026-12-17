@@ -6,16 +6,16 @@ public class DifficultySettings
 {
     public GameDifficulty difficulty;
 
-    [Tooltip("Multiplica el tiempo entre generación de unidades de la IA (menor = spawnea más rápido)")]
+    [Tooltip("Multiplica el tiempo entre generacion de unidades de la IA (menor = spawnea mas rapido)")]
     public float aiSpawnIntervalMultiplier = 1f;
 
-    [Tooltip("Multiplica el intervalo entre envíos de flota de la IA")]
+    [Tooltip("Multiplica el intervalo entre envios de flota de la IA")]
     public float aiSendIntervalMultiplier = 1f;
 
-    [Tooltip("Multiplica el tamaño máximo de flota que envía la IA por oleada")]
+    [Tooltip("Multiplica el tamano maximo de flota que envia la IA por oleada")]
     public float aiFleetSizeMultiplier = 1f;
 
-    [Tooltip("Multiplica los créditos que gana la IA por ciclo de ingresos")]
+    [Tooltip("Multiplica los creditos que gana la IA por ciclo de ingresos")]
     public float aiIncomeMultiplier = 1f;
 }
 
@@ -76,16 +76,6 @@ public class GameManager : MonoBehaviour
 
     [Header("Ships")]
     public ShipType selectedShipType = ShipType.Fighter;
-
-    [Header("Empire 0 Ship Prefabs")]
-    public GameObject empire0FighterPrefab;
-    public GameObject empire0BomberPrefab;
-    public GameObject empire0CommanderPrefab;
-
-    [Header("Empire 1 Ship Prefabs")]
-    public GameObject empire1FighterPrefab;
-    public GameObject empire1BomberPrefab;
-    public GameObject empire1CommanderPrefab;
 
     [Header("Costs")]
     public List<ShipCostData> shipCosts = new List<ShipCostData>();
@@ -169,7 +159,7 @@ public class GameManager : MonoBehaviour
         return cachedScenePlanets;
     }
 
-    // ================= ECONOMÍA =================
+    // ================= ECONOMIA =================
 
     void GenerateIncome()
     {
@@ -294,29 +284,27 @@ public class GameManager : MonoBehaviour
 
     public GameObject GetShipPrefab(ShipType type, int empireIndex)
     {
-        switch (empireIndex)
+        if (empireIndex < 0 || empireIndex >= empires.Count)
         {
-            case 0:
-                switch (type)
-                {
-                    case ShipType.Fighter: return empire0FighterPrefab;
-                    case ShipType.Bomber: return empire0BomberPrefab;
-                    case ShipType.Commander: return empire0CommanderPrefab;
-                }
-                break;
-
-            case 1:
-                switch (type)
-                {
-                    case ShipType.Fighter: return empire1FighterPrefab;
-                    case ShipType.Bomber: return empire1BomberPrefab;
-                    case ShipType.Commander: return empire1CommanderPrefab;
-                }
-                break;
+            Debug.LogError("Empire index fuera de rango: " + empireIndex);
+            return null;
         }
 
-        Debug.LogError("No existe un prefab para Empire " + empireIndex + " y ShipType " + type);
-        return null;
+        EmpireData empire = empires[empireIndex];
+        if (empire == null)
+        {
+            Debug.LogError("EmpireData es null en el index: " + empireIndex);
+            return null;
+        }
+
+        GameObject prefab = empire.GetShipPrefab(type);
+
+        if (prefab == null)
+        {
+            Debug.LogError("No existe un prefab para Empire " + empireIndex + " y ShipType " + type);
+        }
+
+        return prefab;
     }
 
     public ShipType GetAIShipType(int empireIndex)

@@ -17,11 +17,11 @@ MonoBehaviour:
   choices:
   - choiceText: 'Hacer un ejemplo de ellos '
     customRequirementHint: 
-    requiredPower: 2.5
+    requiredPower: 4
     requiredDefense: 3
-    requiredAccuracy: 0
+    requiredAccuracy: 5
     requiredIntelligence: 0
-    requiredMorale: 0
+    requiredMorale: 6
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.83
     rewardCredits: 0
@@ -48,9 +48,9 @@ MonoBehaviour:
   - choiceText: Buscar la paz
     customRequirementHint: 
     requiredPower: 0
-    requiredDefense: 0
-    requiredAccuracy: 0
-    requiredIntelligence: 3
+    requiredDefense: 5
+    requiredAccuracy: 3
+    requiredIntelligence: 6
     requiredMorale: 4
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.83

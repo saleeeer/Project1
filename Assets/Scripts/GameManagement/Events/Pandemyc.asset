@@ -18,9 +18,9 @@ MonoBehaviour:
   choices:
   - choiceText: Matar a los infectados
     customRequirementHint: 
-    requiredPower: 3
-    requiredDefense: 0
-    requiredAccuracy: 2
+    requiredPower: 7
+    requiredDefense: 5
+    requiredAccuracy: 6
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
@@ -50,9 +50,9 @@ MonoBehaviour:
     customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
-    requiredAccuracy: 0
-    requiredIntelligence: 3
-    requiredMorale: 2
+    requiredAccuracy: 3
+    requiredIntelligence: 6
+    requiredMorale: 4
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.83
     rewardCredits: 100

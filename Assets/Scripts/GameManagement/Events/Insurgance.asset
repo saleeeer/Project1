@@ -17,9 +17,9 @@ MonoBehaviour:
   choices:
   - choiceText: Aplastarla
     customRequirementHint: 
-    requiredPower: 4
-    requiredDefense: 2
-    requiredAccuracy: 0
+    requiredPower: 7
+    requiredDefense: 4
+    requiredAccuracy: 2
     requiredIntelligence: 0
     requiredMorale: 0
     scaleWithEmpireSize: 1
@@ -49,9 +49,9 @@ MonoBehaviour:
     customRequirementHint: 
     requiredPower: 0
     requiredDefense: 0
-    requiredAccuracy: 2
-    requiredIntelligence: 3
-    requiredMorale: 0
+    requiredAccuracy: 5
+    requiredIntelligence: 4
+    requiredMorale: 2
     scaleWithEmpireSize: 1
     requirementGrowthPerPlanet: 0.83
     rewardCredits: 50
