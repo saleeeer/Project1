@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 7060872}
   - component: {fileID: 7060875}
   - component: {fileID: 7060874}
+  - component: {fileID: 7060876}
   - component: {fileID: 7060873}
   m_Layer: 5
   m_Name: Text (TMP)
@@ -360,6 +361,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7060871}
   m_CullTransparentMesh: 1
+--- !u!114 &7060876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7060871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: HABILIDADES
 --- !u!1 &14846087
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,15 +585,15 @@ RectTransform:
   m_GameObject: {fileID: 43096691}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9905439, y: 1.2820376, z: 0.9911619}
+  m_LocalScale: {x: 0.591998, y: 0.38461035, z: 0.5923673}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1189604487}
-  m_Father: {fileID: 1234204553}
+  m_Father: {fileID: 1136268240}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300.2001, y: 27.399994}
+  m_AnchoredPosition: {x: -0.11959839, y: 17.48153}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &43096693
@@ -1163,6 +1177,7 @@ GameObject:
   - component: {fileID: 111882801}
   - component: {fileID: 111882800}
   - component: {fileID: 111882802}
+  - component: {fileID: 111882803}
   m_Layer: 5
   m_Name: Text (TMP) (3)
   m_TagString: Untagged
@@ -1315,6 +1330,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &111882803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 111882798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: DescriptipnRapidFire
 --- !u!21 &141945167
 Material:
   serializedVersion: 8
@@ -1438,6 +1466,7 @@ GameObject:
   - component: {fileID: 148055880}
   - component: {fileID: 148055879}
   - component: {fileID: 148055878}
+  - component: {fileID: 148055882}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1527,7 +1556,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Veil Of The Void-COMANDO
+  m_text: "Velo del vac\xEDo-COMANDO"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 141945167}
@@ -1604,6 +1633,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 148055876}
   m_CullTransparentMesh: 1
+--- !u!114 &148055882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 148055876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COMMANDO3
 --- !u!1 &152230451
 GameObject:
   m_ObjectHideFlags: 0
@@ -1617,6 +1659,7 @@ GameObject:
   - component: {fileID: 152230455}
   - component: {fileID: 152230454}
   - component: {fileID: 152230453}
+  - component: {fileID: 152230457}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1706,7 +1749,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Infection-BOMBARDERO
+  m_text: 'INFECCION-BOMBARDERO
 
 '
   m_isRightToLeft: 0
@@ -1785,6 +1828,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 152230451}
   m_CullTransparentMesh: 1
+--- !u!114 &152230457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 152230451}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: BOMBER3
 --- !u!1 &153629412
 GameObject:
   m_ObjectHideFlags: 0
@@ -1903,6 +1959,7 @@ GameObject:
   - component: {fileID: 154024637}
   - component: {fileID: 154024636}
   - component: {fileID: 154024635}
+  - component: {fileID: 154024638}
   m_Layer: 5
   m_Name: Text (TMP) (4)
   m_TagString: Untagged
@@ -2040,7 +2097,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 123.22694, y: 0, z: 0, w: 30.225468}
+  m_margin: {x: 96.1675, y: 0, z: -27.719482, w: 30.225468}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2054,6 +2111,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 154024633}
   m_CullTransparentMesh: 1
+--- !u!114 &154024638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 154024633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LOSOSCUROS
 --- !u!1 &161171446
 GameObject:
   m_ObjectHideFlags: 0
@@ -2066,6 +2136,7 @@ GameObject:
   - component: {fileID: 161171449}
   - component: {fileID: 161171450}
   - component: {fileID: 161171448}
+  - component: {fileID: 161171451}
   m_Layer: 5
   m_Name: Text (TMP) (5)
   m_TagString: Untagged
@@ -2112,11 +2183,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'oVERDRIVE
+  m_text: 'SOBREMARCHA
 
-    RAPID FIRE
+    FUEGO RAPIDO
 
-    BATTLE AURA
+    AURA
 
 '
   m_isRightToLeft: 0
@@ -2223,6 +2294,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &161171451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 161171446}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COALISIONSKILLS
 --- !u!1 &179852515
 GameObject:
   m_ObjectHideFlags: 0
@@ -2869,6 +2953,7 @@ GameObject:
   - component: {fileID: 259792697}
   - component: {fileID: 259792696}
   - component: {fileID: 259792695}
+  - component: {fileID: 259792698}
   m_Layer: 5
   m_Name: Text (TMP) (5)
   m_TagString: Untagged
@@ -2915,11 +3000,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' Infiltration
+  m_text: 'INFILTRACION
 
-    Infection
+    INFECCION
 
-    Veil Of The Void
+    VELO DEL VACIO
 
 '
   m_isRightToLeft: 0
@@ -3026,6 +3111,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 259792693}
   m_CullTransparentMesh: 1
+--- !u!114 &259792698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 259792693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: OSCUROSSKILLS
 --- !u!1 &276351858
 GameObject:
   m_ObjectHideFlags: 0
@@ -3564,6 +3662,7 @@ GameObject:
   - component: {fileID: 363276826}
   - component: {fileID: 363276825}
   - component: {fileID: 363276827}
+  - component: {fileID: 363276828}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -3715,6 +3814,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &363276828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 363276823}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: HABILIDADES
 --- !u!1 &363356918
 GameObject:
   m_ObjectHideFlags: 0
@@ -3889,6 +4001,7 @@ GameObject:
   - component: {fileID: 376686654}
   - component: {fileID: 376686656}
   - component: {fileID: 376686653}
+  - component: {fileID: 376686657}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -3912,7 +4025,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -0.000030517578, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 326, y: 150}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &376686653
@@ -4061,6 +4174,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &376686657
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376686651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &386744324
 GameObject:
   m_ObjectHideFlags: 0
@@ -4073,6 +4201,7 @@ GameObject:
   - component: {fileID: 386744328}
   - component: {fileID: 386744327}
   - component: {fileID: 386744326}
+  - component: {fileID: 386744330}
   - component: {fileID: 386744329}
   m_Layer: 5
   m_Name: Back
@@ -4246,6 +4375,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &386744330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 386744324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &386901807
 GameObject:
   m_ObjectHideFlags: 0
@@ -4365,6 +4509,7 @@ GameObject:
   - component: {fileID: 396291106}
   - component: {fileID: 396291105}
   - component: {fileID: 396291104}
+  - component: {fileID: 396291108}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -4533,6 +4678,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 396291102}
   m_CullTransparentMesh: 1
+--- !u!114 &396291108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396291102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: BOMBER2
 --- !u!1 &407369335
 GameObject:
   m_ObjectHideFlags: 0
@@ -5513,6 +5671,7 @@ GameObject:
   - component: {fileID: 507243418}
   - component: {fileID: 507243417}
   - component: {fileID: 507243419}
+  - component: {fileID: 507243420}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -5559,7 +5718,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COallision
+  m_text: COALISION
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -5664,6 +5823,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &507243420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 507243415}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COALISION
 --- !u!1 &523901985
 GameObject:
   m_ObjectHideFlags: 0
@@ -6171,6 +6343,7 @@ GameObject:
   - component: {fileID: 536444100}
   - component: {fileID: 536444099}
   - component: {fileID: 536444098}
+  - component: {fileID: 536444102}
   - component: {fileID: 536444101}
   m_Layer: 5
   m_Name: Back
@@ -6344,6 +6517,262 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &536444102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 536444096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
+--- !u!1 &543925916
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 543925918}
+  - component: {fileID: 543925917}
+  m_Layer: 0
+  m_Name: LocalizationManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &543925917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543925916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 785f6cea97af6394f8ba7928d77ca754, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentLanguage: 0
+  entries:
+  - key: Elegi imperio
+    spanish: Elegi imperio
+    english: Choose your empire
+  - key: comando
+    spanish: Aura-Comando
+    english: Aura-Command
+  - key: DescriptionAura
+    spanish: Aumenta un 20% el ataque y un 15% la velocidad de ataque de las naves
+      aliadas cercanas dentro de su radio de influencia.
+    english: Increases the attack of nearby allied ships within its radius of influence
+      by 20% and their attack speed by 15%.
+  - key: Bomber
+    spanish: FUEGO RAPIDO-BOMBARDERO
+    english: RAPID FIRE-BOMBER
+  - key: DescriptipnRapidFire
+    spanish: Otorga un 25% de probabilidad de aumentar un 50% la velocidad de ataque
+      durante 2 segundos, permitiendo disparar mucho mas rapido.
+    english: Grants a 25% chance to increase attack speed by 50% for 2 seconds, allowing
+      you to fire much faster.
+  - key: Fighter
+    spanish: SOBREMARCHA-CAZA
+    english: OVERDRIVE-FIGHTER
+  - key: OverdriveDescription
+    spanish: con un 25% de probabilidades, el caza al entrar en combate mejora todas
+      sus estadisticas en un 15%
+    english: Has a 25% chance upon entering combat to boost all of the fighter's
+      stats by 15%.
+  - key: OverdriveDescription
+    spanish: con un 25% de probabilidades, el caza al entrar en combate mejora todas
+      sus estadisticas en un 15%
+    english: Has a 25% chance upon entering combat to boost all of the fighter's
+      stats by 15%.
+  - key: FIGHTER2
+    spanish: EVADIR-CAZA
+    english: EVADE-FIGHTER
+  - key: EVADEDESCRIPTION
+    spanish: Otorga un 20% de probabilidad de esquivar completamente el ataque recibido,
+      evitando los ataques enemigos de forma automatica.
+    english: Grants a 20% chance to completely dodge an incoming attack, automatically
+      evading enemy attacks.
+  - key: COMMAND2
+    spanish: ESCUDO-COMANDO
+    english: SHIELD-COMMAND
+  - key: SHIELDDESCRIPTION
+    spanish: Reduce un 35% el ataque recibido por las naves aliadas cercanas dentro
+      de su radio de proteccion.
+    english: Reduces incoming damage to nearby allied ships within its protection
+      radius by 35%.
+  - key: BOMBER2
+    spanish: EMP-BOMBARDERO
+    english: EMP-BOMBER
+  - key: EMPDESCRIPTION
+    spanish: Desactiva temporalmente las naves enemigas, reduciendo su velocidad
+      de movimiento y cadencia de disparo durante 3 segundos.
+    english: Temporarily disables enemy ships, reducing their movement speed and
+      fire rate for 3 seconds.
+  - key: FIGHTER3
+    spanish: INFILTRACION-CAZA
+    english: INFILTRATION-FIGHTER
+  - key: INFILTRATIONDESCRIPTION
+    spanish: Puede viajar directamente hacia cualquier planeta libre o neutral sin
+      depender de las rutas establecidas, pero no podra capturar planetas
+    english: Can travel directly to any unclaimed or neutral planet without relying
+      on established routes, but cannot capture planets.
+  - key: COMMANDO3
+    spanish: "Velo del vac\xEDo"
+    english: Veil Of The Void
+  - key: Veil Of The Void Description
+    spanish: Con una probabilidad del 15%, emite un pulso que vuelve invisibles durante
+      5 segundos a todas las naves aliadas a su alrededor.
+    english: Has a 15% chance to emit a pulse that turns all surrounding allied ships
+      invisible for 5 seconds.
+  - key: BOMBER3
+    spanish: INFECCION-BOMBARDERO
+    english: INFECTION-BOMBER
+  - key: INFECTIONDESCRIPTION
+    spanish: Al destruir una nave enemiga, asimila sus restos y la convierte en un
+      Caza aliado.
+    english: Upon destroying an enemy ship, assimilates its wreckage and converts
+      it into an allied Fighter.
+  - key: MUSICA
+    spanish: MUSICA
+    english: MUSIC
+  - key: COALISION
+    spanish: COALISION
+    english: COALLISION
+  - key: LEGION
+    spanish: LEGION
+    english: LEGION
+  - key: LOSOSCUROS
+    spanish: LOS OSCUROS
+    english: THE DARK ONES
+  - key: HABILIDADES
+    spanish: HABILIDADES
+    english: SKILLS
+  - key: COALISIONSKILLS
+    spanish: 'SOBREMARCHA
+
+      FUEGO RAPIDO
+
+      AURA'
+    english: 'OVERDRIVE
+
+      RAPID FIRE
+
+      AURA'
+  - key: OSCUROSSKILLS
+    spanish: 'INFILTRACION
+
+      INFECCION
+
+      VELO DEL VACIO'
+    english: 'INFILTRATION
+
+      INFECTION
+
+      VEIL OF THE VOID
+
+'
+  - key: LOSOSCUROSDESCRIPCION
+    spanish: 'Una entidad parasitaria de origen desconocido que no conquista mundos,
+      sino que los consume y los infecta. Sus naves se adaptan al terreno y tejen
+      redes de control sobre sistemas enteros, agotando lentamente a sus victimas
+      antes de lanzar el golpe final. No buscan gloria ni supervivencia politica:
+      existen unicamente para propagarse y asimilar todo a su paso.
+
+      Estilo:
+      Control de zona, desgaste estrategico, ofensiva oportunista.
+
+      Filosofia:
+      "Todo lo que toca el vacio nos pertenece"'
+    english: 'A parasitic entity of unknown origin that does not conquer worlds,
+      but consumes and infects them. Its ships adapt to the terrain and weave webs
+      of control across entire systems, slowly wearing down their victims before
+      delivering the final blow. They seek neither glory nor political survival:
+      they exist solely to spread and assimilate everything in their path.
+
+      Style:
+      Area control, strategic attrition, opportunistic offense.
+
+      Philosophy:
+      "Everything the void touches belongs to us."'
+  - key: LEGIONSKILLS
+    spanish: 'EVADIR
+
+      ESCUDO
+
+      EMP'
+    english: 'EVADE
+
+      SHIELD
+
+      EMP'
+  - key: COALISIONDESCRIPTION
+    spanish: ' Una alianza militar formada por antiguos sistemas fronterizos. Su
+      flota se caracteriza por naves de gran potencia ofensiva y tacticas de asedio
+      prolongado. Creen que la expansion es la unica forma de garantizar la supervivencia
+      de la humanidad entre las estrellas.
+
+      Estilo: Agresivo, expansion rapida,
+      alto poder militar.
+
+      Filosofia: "Dominar antes de ser dominados".'
+    english: 'A military alliance formed by former frontier systems. Its fleet is
+      characterized by ships with high offensive firepower and prolonged siege tactics.
+      They believe expansion is the only way to guarantee humanity''s survival among
+      the stars.
+
+      Style: Aggressive, rapid expansion, high military might.
+
+      Philosophy:
+      "Dominate before being dominated."'
+  - key: LEGIONDESCRITION
+    spanish: ' Un imperio tecnocrAtico que combina inteligencia artificial avanzada
+      con comandantes estrategicos. Sus ejercitos priorizan la eficiencia absoluta,
+      sacrificando la moral y la individualidad en favor del control total y la optimizacion
+      belica.
+
+      Estilo: Estrategico, defensivo-ofensivo balanceado, uso intensivo
+      de tecnologia.
+
+      Filosofia: "El orden perfecto es la forma mas alta de
+      poder".'
+    english: 'A technocratic empire that combines advanced artificial intelligence
+      with strategic commanders. Its armies prioritize absolute efficiency, sacrificing
+      morale and individuality in favor of total control and military optimization.
+
+      Style:
+      Strategic, balanced offensive-defensive, heavy use of technology.
+
+      Philosophy:
+      "Perfect order is the highest form of power."'
+  - key: FLOTA
+    spanish: FLOTA
+    english: FLEET SIZE
+--- !u!4 &543925918
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 543925916}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1097.1475, y: 375.38892, z: -2.2277143}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &564645062
 GameObject:
   m_ObjectHideFlags: 0
@@ -6574,6 +7003,7 @@ GameObject:
   - component: {fileID: 600393356}
   - component: {fileID: 600393355}
   - component: {fileID: 600393357}
+  - component: {fileID: 600393358}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -6726,6 +7156,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &600393358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 600393353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: OverdriveDescription
 --- !u!1 &602935698
 GameObject:
   m_ObjectHideFlags: 0
@@ -6813,6 +7256,7 @@ GameObject:
   - component: {fileID: 609279112}
   - component: {fileID: 609279111}
   - component: {fileID: 609279110}
+  - component: {fileID: 609279113}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -6887,7 +7331,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dark ones
+  m_text: LOS OSCUROS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -6914,8 +7358,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15.9
-  m_fontSizeBase: 15.9
+  m_fontSize: 14
+  m_fontSizeBase: 14
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6950,7 +7394,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 6.5998545, y: 0, z: 8.579819, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -6964,6 +7408,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 609279108}
   m_CullTransparentMesh: 1
+--- !u!114 &609279113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 609279108}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LOSOSCUROS
 --- !u!1 &614076909
 GameObject:
   m_ObjectHideFlags: 0
@@ -7080,6 +7537,7 @@ GameObject:
   - component: {fileID: 616290034}
   - component: {fileID: 616290033}
   - component: {fileID: 616290032}
+  - component: {fileID: 616290035}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -7231,6 +7689,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 616290030}
   m_CullTransparentMesh: 1
+--- !u!114 &616290035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616290030}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: HABILIDADES
 --- !u!1 &618328458
 GameObject:
   m_ObjectHideFlags: 0
@@ -7770,6 +8241,7 @@ GameObject:
   - component: {fileID: 658818354}
   - component: {fileID: 658818353}
   - component: {fileID: 658818352}
+  - component: {fileID: 658818355}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -7921,6 +8393,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 658818350}
   m_CullTransparentMesh: 1
+--- !u!114 &658818355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658818350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LEGION
 --- !u!1 &673445931
 GameObject:
   m_ObjectHideFlags: 0
@@ -9225,6 +9710,7 @@ GameObject:
   - component: {fileID: 828256026}
   - component: {fileID: 828256025}
   - component: {fileID: 828256024}
+  - component: {fileID: 828256027}
   - component: {fileID: 828256023}
   m_Layer: 5
   m_Name: Back
@@ -9398,6 +9884,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 828256021}
   m_CullTransparentMesh: 1
+--- !u!114 &828256027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 828256021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &832376395
 GameObject:
   m_ObjectHideFlags: 0
@@ -9515,6 +10016,7 @@ GameObject:
   - component: {fileID: 836250086}
   - component: {fileID: 836250085}
   - component: {fileID: 836250084}
+  - component: {fileID: 836250087}
   m_Layer: 5
   m_Name: Text (TMP) (5)
   m_TagString: Untagged
@@ -9561,11 +10063,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'evade
+  m_text: 'EVADIR
 
-    shield
+    ESCUDO
 
-    emp'
+    EMP'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -9670,6 +10172,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 836250082}
   m_CullTransparentMesh: 1
+--- !u!114 &836250087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836250082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LEGIONSKILLS
 --- !u!1 &836276699
 GameObject:
   m_ObjectHideFlags: 0
@@ -9682,6 +10197,7 @@ GameObject:
   - component: {fileID: 836276703}
   - component: {fileID: 836276702}
   - component: {fileID: 836276701}
+  - component: {fileID: 836276704}
   m_Layer: 5
   m_Name: Text (TMP) (6)
   m_TagString: Untagged
@@ -9844,6 +10360,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 836276699}
   m_CullTransparentMesh: 1
+--- !u!114 &836276704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836276699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COALISIONDESCRIPTION
 --- !u!1 &848613299
 GameObject:
   m_ObjectHideFlags: 0
@@ -10054,6 +10583,7 @@ GameObject:
   - component: {fileID: 880857527}
   - component: {fileID: 880857526}
   - component: {fileID: 880857525}
+  - component: {fileID: 880857529}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -10143,7 +10673,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SHIELD-COMANDO
+  m_text: ESCUDO-COMANDO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 141945167}
@@ -10220,6 +10750,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 880857523}
   m_CullTransparentMesh: 1
+--- !u!114 &880857529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 880857523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COMMAND2
 --- !u!21 &882460263
 Material:
   serializedVersion: 8
@@ -10521,6 +11064,7 @@ GameObject:
   - component: {fileID: 899157918}
   - component: {fileID: 899157917}
   - component: {fileID: 899157919}
+  - component: {fileID: 899157920}
   m_Layer: 5
   m_Name: MusicText
   m_TagString: Untagged
@@ -10672,6 +11216,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &899157920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 899157915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: MUSICA
 --- !u!1 &901827845
 GameObject:
   m_ObjectHideFlags: 0
@@ -10685,6 +11242,7 @@ GameObject:
   - component: {fileID: 901827847}
   - component: {fileID: 901827849}
   - component: {fileID: 901827850}
+  - component: {fileID: 901827851}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -10731,7 +11289,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: RAPID FIRE-BOMBARDERO
+  m_text: FUEGO RAPIDO-BOMBARDERO
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 1593528792}
@@ -10851,6 +11409,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &901827851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 901827845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Bomber
 --- !u!1 &919367902
 GameObject:
   m_ObjectHideFlags: 0
@@ -11005,6 +11576,7 @@ GameObject:
   - component: {fileID: 965134569}
   - component: {fileID: 965134568}
   - component: {fileID: 965134567}
+  - component: {fileID: 965134571}
   - component: {fileID: 965134570}
   m_Layer: 5
   m_Name: Back
@@ -11178,6 +11750,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &965134571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 965134565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &965954944
 GameObject:
   m_ObjectHideFlags: 0
@@ -11461,6 +12048,7 @@ GameObject:
   - component: {fileID: 1028341093}
   - component: {fileID: 1028341092}
   - component: {fileID: 1028341091}
+  - component: {fileID: 1028341094}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -11535,7 +12123,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COallision
+  m_text: COALISION
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -11612,6 +12200,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1028341089}
   m_CullTransparentMesh: 0
+--- !u!114 &1028341094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028341089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COALISION
 --- !u!1 &1082601763
 GameObject:
   m_ObjectHideFlags: 0
@@ -11624,6 +12225,7 @@ GameObject:
   - component: {fileID: 1082601767}
   - component: {fileID: 1082601766}
   - component: {fileID: 1082601765}
+  - component: {fileID: 1082601769}
   - component: {fileID: 1082601768}
   m_Layer: 5
   m_Name: Easy
@@ -11797,6 +12399,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1082601769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1082601763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &1085611894
 GameObject:
   m_ObjectHideFlags: 0
@@ -11809,6 +12426,7 @@ GameObject:
   - component: {fileID: 1085611897}
   - component: {fileID: 1085611896}
   - component: {fileID: 1085611898}
+  - component: {fileID: 1085611899}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -11855,7 +12473,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COallision
+  m_text: COALISION
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -11960,6 +12578,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1085611899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1085611894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COALISION
 --- !u!1 &1109820991
 GameObject:
   m_ObjectHideFlags: 0
@@ -12047,6 +12678,7 @@ GameObject:
   - component: {fileID: 1117425213}
   - component: {fileID: 1117425212}
   - component: {fileID: 1117425211}
+  - component: {fileID: 1117425214}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -12122,7 +12754,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: Otorga un 20% de probabilidad de esquivar completamente el ataque recibido,
-    evitando los ataques enemigos de forma automAtica
+    evitando los ataques enemigos de forma automatica
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 1230801998}
@@ -12199,6 +12831,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1117425209}
   m_CullTransparentMesh: 1
+--- !u!114 &1117425214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1117425209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: EVADEDESCRIPTION
 --- !u!1 &1136268239
 GameObject:
   m_ObjectHideFlags: 0
@@ -12233,6 +12878,7 @@ RectTransform:
   - {fileID: 1409598092}
   - {fileID: 1348639558}
   - {fileID: 2018705839}
+  - {fileID: 43096692}
   m_Father: {fileID: 1234204553}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -13172,6 +13818,7 @@ GameObject:
   - component: {fileID: 1184153130}
   - component: {fileID: 1184153129}
   - component: {fileID: 1184153132}
+  - component: {fileID: 1184153133}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -13218,7 +13865,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ELegi imperio
+  m_text: Elegi imperio
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 1503642799}
@@ -13323,6 +13970,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1184153133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1184153127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Elegi imperio
 --- !u!1 &1189604486
 GameObject:
   m_ObjectHideFlags: 0
@@ -13335,6 +13995,7 @@ GameObject:
   - component: {fileID: 1189604490}
   - component: {fileID: 1189604489}
   - component: {fileID: 1189604488}
+  - component: {fileID: 1189604491}
   m_Layer: 5
   m_Name: Text (TMP) (4)
   m_TagString: Untagged
@@ -13409,7 +14070,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dark ONES
+  m_text: LOS OSCUROS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -13472,7 +14133,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 123.22694, y: 0, z: 0, w: 30.225468}
+  m_margin: {x: 95.50764, y: 0, z: -27.7193, w: 30.225468}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -13486,6 +14147,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1189604486}
   m_CullTransparentMesh: 1
+--- !u!114 &1189604491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1189604486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LOSOSCUROS
 --- !u!1 &1196804804
 GameObject:
   m_ObjectHideFlags: 0
@@ -13693,6 +14367,7 @@ GameObject:
   - component: {fileID: 1223530239}
   - component: {fileID: 1223530238}
   - component: {fileID: 1223530241}
+  - component: {fileID: 1223530242}
   m_Layer: 5
   m_Name: Back
   m_TagString: Untagged
@@ -13865,6 +14540,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1223530242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223530236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &1225773390
 GameObject:
   m_ObjectHideFlags: 0
@@ -13983,6 +14673,7 @@ GameObject:
   - component: {fileID: 1227559128}
   - component: {fileID: 1227559127}
   - component: {fileID: 1227559126}
+  - component: {fileID: 1227559130}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -14072,7 +14763,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'EVADE-CAZA
+  m_text: 'EVADIR-CAZA
 
 '
   m_isRightToLeft: 0
@@ -14151,6 +14842,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1227559124}
   m_CullTransparentMesh: 1
+--- !u!114 &1227559130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1227559124}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: FIGHTER2
 --- !u!21 &1230801998
 Material:
   serializedVersion: 8
@@ -14273,6 +14977,7 @@ GameObject:
   - component: {fileID: 1232364179}
   - component: {fileID: 1232364178}
   - component: {fileID: 1232364177}
+  - component: {fileID: 1232364180}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -14425,6 +15130,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1232364175}
   m_CullTransparentMesh: 1
+--- !u!114 &1232364180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1232364175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: INFECTIONDESCRIPTION
 --- !u!1 &1234204552
 GameObject:
   m_ObjectHideFlags: 0
@@ -14459,7 +15177,6 @@ RectTransform:
   - {fileID: 683509314}
   - {fileID: 428808311}
   - {fileID: 1136268240}
-  - {fileID: 43096692}
   - {fileID: 1930415121}
   - {fileID: 532127540}
   - {fileID: 1968823751}
@@ -14659,6 +15376,7 @@ GameObject:
   - component: {fileID: 1252132827}
   - component: {fileID: 1252132830}
   - component: {fileID: 1252132829}
+  - component: {fileID: 1252132831}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -14825,6 +15543,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1252132831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1252132825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: comando
 --- !u!21 &1266988343
 Material:
   serializedVersion: 8
@@ -15050,6 +15781,7 @@ GameObject:
   - component: {fileID: 1289173949}
   - component: {fileID: 1289173952}
   - component: {fileID: 1289173951}
+  - component: {fileID: 1289173953}
   - component: {fileID: 1289173950}
   m_Layer: 5
   m_Name: Text (TMP) (4)
@@ -15125,7 +15857,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Dark ONES
+  m_text: LOS OSCUROS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -15188,7 +15920,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 123.22694, y: 0, z: 0, w: 30.225468}
+  m_margin: {x: 96.1676, y: 0, z: -27.719406, w: 30.225468}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -15202,6 +15934,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1289173948}
   m_CullTransparentMesh: 1
+--- !u!114 &1289173953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289173948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LOSOSCUROS
 --- !u!1 &1304043808
 GameObject:
   m_ObjectHideFlags: 0
@@ -15586,6 +16331,7 @@ GameObject:
   - component: {fileID: 1334886808}
   - component: {fileID: 1334886807}
   - component: {fileID: 1334886810}
+  - component: {fileID: 1334886811}
   m_Layer: 5
   m_Name: Medium
   m_TagString: Untagged
@@ -15758,6 +16504,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1334886811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334886805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!21 &1341479040
 Material:
   serializedVersion: 8
@@ -16742,6 +17503,7 @@ GameObject:
   - component: {fileID: 1407476096}
   - component: {fileID: 1407476095}
   - component: {fileID: 1407476094}
+  - component: {fileID: 1407476097}
   - component: {fileID: 1407476093}
   m_Layer: 5
   m_Name: Back
@@ -16915,6 +17677,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1407476091}
   m_CullTransparentMesh: 1
+--- !u!114 &1407476097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1407476091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!21 &1409462250
 Material:
   serializedVersion: 8
@@ -17725,6 +18502,7 @@ GameObject:
   - component: {fileID: 1437946614}
   - component: {fileID: 1437946613}
   - component: {fileID: 1437946612}
+  - component: {fileID: 1437946615}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -17877,6 +18655,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437946610}
   m_CullTransparentMesh: 1
+--- !u!114 &1437946615
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437946610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: INFILTRATIONDESCRIPTION
 --- !u!1 &1468622055
 GameObject:
   m_ObjectHideFlags: 0
@@ -17890,6 +18681,7 @@ GameObject:
   - component: {fileID: 1468622058}
   - component: {fileID: 1468622057}
   - component: {fileID: 1468622060}
+  - component: {fileID: 1468622061}
   m_Layer: 0
   m_Name: StartButton
   m_TagString: Untagged
@@ -18050,6 +18842,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1468622061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1468622055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!1 &1476735903
 GameObject:
   m_ObjectHideFlags: 0
@@ -18223,6 +19030,7 @@ GameObject:
   - component: {fileID: 1478749768}
   - component: {fileID: 1478749767}
   - component: {fileID: 1478749766}
+  - component: {fileID: 1478749769}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -18297,7 +19105,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: COallision
+  m_text: COALISION
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
@@ -18374,6 +19182,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1478749764}
   m_CullTransparentMesh: 0
+--- !u!114 &1478749769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478749764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: COALISION
 --- !u!1 &1479461059
 GameObject:
   m_ObjectHideFlags: 0
@@ -19126,6 +19947,7 @@ GameObject:
   - component: {fileID: 1545529977}
   - component: {fileID: 1545529976}
   - component: {fileID: 1545529975}
+  - component: {fileID: 1545529978}
   m_Layer: 5
   m_Name: Text (TMP) (6)
   m_TagString: Untagged
@@ -19287,6 +20109,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1545529973}
   m_CullTransparentMesh: 1
+--- !u!114 &1545529978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1545529973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LOSOSCUROSDESCRIPCION
 --- !u!1 &1575579523
 GameObject:
   m_ObjectHideFlags: 0
@@ -19403,6 +20238,7 @@ GameObject:
   - component: {fileID: 1583000582}
   - component: {fileID: 1583000581}
   - component: {fileID: 1583000580}
+  - component: {fileID: 1583000583}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -19555,6 +20391,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1583000578}
   m_CullTransparentMesh: 1
+--- !u!114 &1583000583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1583000578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: SHIELDDESCRIPTION
 --- !u!1 &1585862773
 GameObject:
   m_ObjectHideFlags: 0
@@ -19801,6 +20650,7 @@ GameObject:
   - component: {fileID: 1615613563}
   - component: {fileID: 1615613562}
   - component: {fileID: 1615613564}
+  - component: {fileID: 1615613565}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -19953,6 +20803,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1615613565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1615613560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: DescriptionAura
 --- !u!21 &1636750713
 Material:
   serializedVersion: 8
@@ -20150,6 +21013,7 @@ GameObject:
   - component: {fileID: 1658409358}
   - component: {fileID: 1658409357}
   - component: {fileID: 1658409356}
+  - component: {fileID: 1658409359}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -20302,6 +21166,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1658409354}
   m_CullTransparentMesh: 1
+--- !u!114 &1658409359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1658409354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Veil Of The Void Description
 --- !u!1 &1668256829
 GameObject:
   m_ObjectHideFlags: 0
@@ -20421,6 +21298,7 @@ GameObject:
   - component: {fileID: 1718400729}
   - component: {fileID: 1718400731}
   - component: {fileID: 1718400732}
+  - component: {fileID: 1718400733}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -20590,6 +21468,19 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1718400733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718400727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Fighter
 --- !u!1 &1728161340
 GameObject:
   m_ObjectHideFlags: 0
@@ -20602,6 +21493,7 @@ GameObject:
   - component: {fileID: 1728161344}
   - component: {fileID: 1728161343}
   - component: {fileID: 1728161342}
+  - component: {fileID: 1728161345}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -20754,6 +21646,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1728161340}
   m_CullTransparentMesh: 1
+--- !u!114 &1728161345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1728161340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: EMPDESCRIPTION
 --- !u!1 &1729951447
 GameObject:
   m_ObjectHideFlags: 0
@@ -21337,6 +22242,7 @@ GameObject:
   - component: {fileID: 1846081493}
   - component: {fileID: 1846081492}
   - component: {fileID: 1846081491}
+  - component: {fileID: 1846081494}
   m_Layer: 5
   m_Name: Text (TMP) (6)
   m_TagString: Untagged
@@ -21360,7 +22266,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 96.2, y: -4.5}
+  m_AnchoredPosition: {x: 96.2, y: -3.2}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1846081491
@@ -21457,7 +22363,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -273.83807, w: -106.55929}
+  m_margin: {x: 0, y: 0, z: -215.75928, w: -106.55929}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -21499,6 +22405,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1846081489}
   m_CullTransparentMesh: 1
+--- !u!114 &1846081494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1846081489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: LEGIONDESCRITION
 --- !u!1 &1850539668
 GameObject:
   m_ObjectHideFlags: 0
@@ -21698,6 +22617,7 @@ GameObject:
   - component: {fileID: 1850890846}
   - component: {fileID: 1850890845}
   - component: {fileID: 1850890848}
+  - component: {fileID: 1850890849}
   m_Layer: 5
   m_Name: Hard
   m_TagString: Untagged
@@ -21870,6 +22790,21 @@ MonoBehaviour:
   verticalWaveAmplitude: 0.65
   verticalWaveSpeed: 5.5
   imageScanlineSlices: 28
+--- !u!114 &1850890849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1850890843}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df42051265911204eba647d85e909536, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spanishSprite: {fileID: 0}
+  englishSprite: {fileID: 0}
+  setNativeSizeOnChange: 0
 --- !u!21 &1858354107
 Material:
   serializedVersion: 8
@@ -23934,7 +24869,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2048694942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24348,6 +25283,7 @@ GameObject:
   - component: {fileID: 2101873875}
   - component: {fileID: 2101873874}
   - component: {fileID: 2101873873}
+  - component: {fileID: 2101873877}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -24437,9 +25373,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Infiltration-CAZA
-
-'
+  m_text: INFILTRACION-CAZA
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 1858354107}
@@ -24516,6 +25450,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2101873871}
   m_CullTransparentMesh: 1
+--- !u!114 &2101873877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2101873871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330dba635ce90324186b9c22622270a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: FIGHTER3
 --- !u!1 &2132330964
 GameObject:
   m_ObjectHideFlags: 0
@@ -24741,3 +25688,4 @@ SceneRoots:
   - {fileID: 93296707}
   - {fileID: 2091342609}
   - {fileID: 2048694945}
+  - {fileID: 543925918}
