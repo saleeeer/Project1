@@ -253,7 +253,6 @@ public class PlanetData : MonoBehaviour
         }
         else if (progress < 1f && sovereigntyMaxTriggered)
         {
-            // Se reseteo ownershipTime (por ejemplo desde un evento)
             StopSovereigntyParticles(true);
         }
     }
@@ -575,6 +574,23 @@ public class PlanetData : MonoBehaviour
 
     // ================= FLEET =================
 
+    bool HasBypassShipAtPlanet(int empireIdx)
+    {
+        if (GameManager.Instance == null)
+            return false;
+
+        foreach (ShipMovement ship in GameManager.Instance.allShips)
+        {
+            if (ship == null || ship.empireIndex != empireIdx)
+                continue;
+
+            if (ship.currentPlanet == this && ship.CanReceiveFleetOrder && ship.CanBypassStarlanes())
+                return true;
+        }
+
+        return false;
+    }
+
     public void SendFleet(PlanetData target)
     {
         if (target == null || target == this)
@@ -584,22 +600,32 @@ public class PlanetData : MonoBehaviour
             return;
 
         GameManager gm = GameManager.Instance;
-        if (gm == null || ownerEmpireIndex == -1)
+        if (gm == null)
             return;
 
+        int playerEmpire = gm.playerEmpireIndex;
+        bool isPlayerBypassFromNeutral = (ownerEmpireIndex == -1) && HasBypassShipAtPlanet(playerEmpire);
+
+        if (ownerEmpireIndex == -1 && !isPlayerBypassFromNeutral)
+            return;
+
+        int actingEmpire = isPlayerBypassFromNeutral ? playerEmpire : ownerEmpireIndex;
+
         List<PlanetData> route = StarlaneNetwork.Instance != null
-            ? StarlaneNetwork.Instance.FindPath(this, target, ownerEmpireIndex)
+            ? StarlaneNetwork.Instance.FindPath(this, target, actingEmpire)
             : (neighbors != null && neighbors.Contains(target) ? new List<PlanetData> { target } : null);
 
-        if (route == null || route.Count == 0)
+        bool canBypassToNeutral = (target.ownerEmpireIndex == -1) && HasBypassShipAtPlanet(actingEmpire);
+
+        if ((route == null || route.Count == 0) && !canBypassToNeutral)
         {
-            if (ownerEmpireIndex == gm.playerEmpireIndex && AudioManager.Instance != null)
+            if (actingEmpire == playerEmpire && AudioManager.Instance != null)
                 AudioManager.Instance.PlaySFX(AudioManager.Instance.buttonClick, true, 0.6f);
 
             return;
         }
 
-        if (ownerEmpireIndex == gm.playerEmpireIndex)
+        if (actingEmpire == playerEmpire)
         {
             int requestedAmount = FleetSelectorUI.Instance != null
                 ? FleetSelectorUI.Instance.SelectedFleetSize
@@ -610,10 +636,14 @@ public class PlanetData : MonoBehaviour
             foreach (ShipMovement ship in gm.allShips)
             {
                 if (ship == null) continue;
-                if (ship.empireIndex != ownerEmpireIndex) continue;
+                if (ship.empireIndex != playerEmpire) continue;
                 if (!ship.isPlayerControlled) continue;
                 if (ship.currentPlanet != this) continue;
                 if (!ship.CanReceiveFleetOrder) continue;
+
+                // Si no hay ruta normal, solo mandar naves con bypass hacia planetas neutrales
+                if ((route == null || route.Count == 0) && !(target.ownerEmpireIndex == -1 && ship.CanBypassStarlanes()))
+                    continue;
 
                 ship.SetTarget(target);
 
@@ -630,7 +660,7 @@ public class PlanetData : MonoBehaviour
             return;
         }
 
-        PlanetData immediateTarget = route[0];
+        PlanetData immediateTarget = (route != null && route.Count > 0) ? route[0] : target;
         int amount = Mathf.Min(units, gm.GetAIMaxFleetSize());
         int spawned = 0;
 
@@ -833,7 +863,7 @@ public class PlanetData : MonoBehaviour
         if (cfg == null)
             return data;
 
-        data.creditsText = $"Ingresos: +{cfg.baseIncome} créditos";
+        data.creditsText = $"Ingresos: +{cfg.baseIncome} creditos";
 
         float interval = Mathf.Max(1f, cfg.sovereigntyScalingInterval);
         float maxStacks = Mathf.Max(0f, cfg.maxSovereigntyStacks);
@@ -851,7 +881,7 @@ public class PlanetData : MonoBehaviour
         if (isOwnedByPlayer && stacks > 0.05f)
         {
             int percent = Mathf.RoundToInt((stacks / Mathf.Max(0.01f, maxStacks)) * 100f);
-            data.footerText = $"Soberanía activa: {percent}%";
+            data.footerText = $"Soberania activa: {percent}%";
         }
         else if (!isOwnedByPlayer)
         {
@@ -889,7 +919,7 @@ public class PlanetData : MonoBehaviour
         if (!isOwnedByPlayer && growthPerInterval > 0f)
         {
             float maxDelta = (baseMult - 1f) + growthPerInterval * maxSovereigntyStacks;
-            entry.formattedValue = $"= {sign}{delta:0.0} (máx +{maxDelta:0.0})";
+            entry.formattedValue = $"= {sign}{delta:0.0} (max +{maxDelta:0.0})";
         }
         else
         {
@@ -932,7 +962,9 @@ public class PlanetData : MonoBehaviour
 
         if (Input.GetMouseButtonDown(0))
         {
-            if (ownerEmpireIndex != playerEmpire)
+            bool canSelectNeutralWithBypass = (ownerEmpireIndex == -1) && HasBypassShipAtPlanet(playerEmpire);
+
+            if (ownerEmpireIndex != playerEmpire && !canSelectNeutralWithBypass)
                 return;
 
             GameManager.Instance.selectedOriginPlanet = this;
@@ -950,7 +982,9 @@ public class PlanetData : MonoBehaviour
             if (origin == null)
                 return;
 
-            if (origin.ownerEmpireIndex != playerEmpire)
+            bool originIsValidNeutral = (origin.ownerEmpireIndex == -1) && origin.HasBypassShipAtPlanet(playerEmpire);
+
+            if (origin.ownerEmpireIndex != playerEmpire && !originIsValidNeutral)
             {
                 GameManager.Instance.selectedOriginPlanet = null;
                 return;

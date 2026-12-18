@@ -27,6 +27,8 @@ public class AudioManager : MonoBehaviour
     public AudioClip battleAuraSound;
     public AudioClip empSound;
     public AudioClip rapidFireSound;
+    public AudioClip infectionSound;
+    public AudioClip cloakSound;
     public AudioClip victorySound;
     public AudioClip defeatSound;
     public AudioClip eventVideoSound;
@@ -122,7 +124,7 @@ public class AudioManager : MonoBehaviour
             musicSource.Stop();
     }
 
-    public void PlaySFX(AudioClip clip, bool bypassLimit = false, float pitch = 1f)
+    public void PlaySFX(AudioClip clip, bool bypassLimit = false, float pitch = 1f, float volumeScale = 1f)
     {
         if (clip == null || sfxSource == null)
             return;
@@ -144,7 +146,7 @@ public class AudioManager : MonoBehaviour
         activeSFX++;
 
         sfxSource.pitch = Mathf.Clamp(pitch, 0.5f, 2f);
-        sfxSource.PlayOneShot(clip, sfxVolumeMultiplier);
+        sfxSource.PlayOneShot(clip, sfxVolumeMultiplier * Mathf.Max(0f, volumeScale));
         StartCoroutine(ReleaseSFXSlot(clip.length));
     }
 

@@ -18,6 +18,10 @@ public class VisualLegibilityAura : MonoBehaviour
     public float planetRingScale = 1.28f;
     [Range(0f, 1f)] public float planetRingAlpha = 0.75f;
 
+    [Header("Safety Clamps")]
+    public float minSpriteSize = 0.5f;
+    public float maxSpriteSize = 3.0f;
+
     SpriteRenderer mainSr;
     SpriteRenderer glowSr;
     SpriteRenderer ringSr;
@@ -28,6 +32,10 @@ public class VisualLegibilityAura : MonoBehaviour
     int capturingEmpireIndex = -1;
     float captureProgress = 0f;
     bool captureContested = false;
+    float lastCaptureUpdateTime = -999f;
+    int lastOwnerIndex = -999;
+
+    float cachedBaseSize = 1f;
 
     static Sprite cachedGlowSprite;
     static Sprite cachedRingSprite;
@@ -39,20 +47,60 @@ public class VisualLegibilityAura : MonoBehaviour
         planetData = GetComponent<PlanetData>();
 
         if (planetData != null)
+        {
             entityKind = EntityKind.Planet;
+            lastOwnerIndex = planetData.ownerEmpireIndex;
+        }
         else if (shipMovement != null)
+        {
             entityKind = EntityKind.Ship;
+        }
     }
 
     void Start()
     {
+        CacheSpriteSize();
         BuildVisualLayers();
         UpdateVisualColors();
     }
 
     void LateUpdate()
     {
+        if (entityKind == EntityKind.Planet && planetData != null)
+        {
+            // Si cambio el dueno del planeta, limpiar el progreso de captura viejo
+            if (planetData.ownerEmpireIndex != lastOwnerIndex)
+            {
+                lastOwnerIndex = planetData.ownerEmpireIndex;
+                ClearCaptureProgress();
+            }
+
+            // Si nadie actualizo el progreso de captura recientemente, limpiar
+            if (capturingEmpireIndex != -1 && Time.time - lastCaptureUpdateTime > 0.35f)
+            {
+                ClearCaptureProgress();
+            }
+
+            // Si el que capturaba ya es el dueno, limpiar
+            if (capturingEmpireIndex != -1 && capturingEmpireIndex == planetData.ownerEmpireIndex)
+            {
+                ClearCaptureProgress();
+            }
+        }
+
         UpdateVisualColors();
+    }
+
+    void CacheSpriteSize()
+    {
+        float size = 1f;
+        if (mainSr != null && mainSr.sprite != null)
+        {
+            Vector3 boundsSize = mainSr.sprite.bounds.size;
+            size = Mathf.Max(boundsSize.x, boundsSize.y);
+        }
+
+        cachedBaseSize = Mathf.Clamp(size, minSpriteSize, maxSpriteSize);
     }
 
     public void SetCaptureProgress(int empireIndex, float progress, bool contested)
@@ -60,6 +108,7 @@ public class VisualLegibilityAura : MonoBehaviour
         capturingEmpireIndex = empireIndex;
         captureProgress = Mathf.Clamp01(progress);
         captureContested = contested;
+        lastCaptureUpdateTime = Time.time;
     }
 
     public void ClearCaptureProgress()
@@ -67,6 +116,7 @@ public class VisualLegibilityAura : MonoBehaviour
         capturingEmpireIndex = -1;
         captureProgress = 0f;
         captureContested = false;
+        lastCaptureUpdateTime = -999f;
     }
 
     void BuildVisualLayers()
@@ -74,19 +124,12 @@ public class VisualLegibilityAura : MonoBehaviour
         int layerId = mainSr != null ? mainSr.sortingLayerID : 0;
         int baseOrder = mainSr != null ? mainSr.sortingOrder : 0;
 
-        float spriteWorldSize = 1f;
-        if (mainSr != null && mainSr.sprite != null)
-        {
-            Vector3 boundsSize = mainSr.sprite.bounds.size;
-            spriteWorldSize = Mathf.Max(boundsSize.x, boundsSize.y);
-        }
-
         GameObject glowObj = new GameObject("LegibilityGlow");
         glowObj.transform.SetParent(transform, false);
         glowObj.transform.localPosition = Vector3.zero;
 
         float glowMult = entityKind == EntityKind.Planet ? planetGlowScale : shipGlowScale;
-        glowObj.transform.localScale = Vector3.one * (spriteWorldSize * glowMult);
+        glowObj.transform.localScale = Vector3.one * (cachedBaseSize * glowMult);
 
         glowSr = glowObj.AddComponent<SpriteRenderer>();
         glowSr.sprite = GetOrCreateGlowSprite();
@@ -98,7 +141,7 @@ public class VisualLegibilityAura : MonoBehaviour
             GameObject ringObj = new GameObject("PlanetOwnershipRing");
             ringObj.transform.SetParent(transform, false);
             ringObj.transform.localPosition = Vector3.zero;
-            ringObj.transform.localScale = Vector3.one * (spriteWorldSize * planetRingScale);
+            ringObj.transform.localScale = Vector3.one * (cachedBaseSize * planetRingScale);
 
             ringSr = ringObj.AddComponent<SpriteRenderer>();
             ringSr.sprite = GetOrCreateRingSprite();
@@ -134,7 +177,6 @@ public class VisualLegibilityAura : MonoBehaviour
             if (owner != -1 && gm != null)
                 ownerColor = gm.GetEmpireColor(owner);
 
-            // Transicion gradual hacia el color del imperio que esta capturando
             Color effectiveColor = ownerColor;
             bool isBeingCaptured = capturingEmpireIndex != -1 && captureProgress > 0f && gm != null;
 
@@ -170,10 +212,7 @@ public class VisualLegibilityAura : MonoBehaviour
                 else if (isBeingCaptured && !captureContested)
                     pulse = 1f + Mathf.Sin(Time.time * 8f) * (0.03f * captureProgress);
 
-                float spriteWorldSize = mainSr != null && mainSr.sprite != null
-                    ? Mathf.Max(mainSr.sprite.bounds.size.x, mainSr.sprite.bounds.size.y)
-                    : 1f;
-                ringSr.transform.localScale = Vector3.one * (spriteWorldSize * planetRingScale * pulse);
+                ringSr.transform.localScale = Vector3.one * (cachedBaseSize * planetRingScale * pulse);
             }
         }
     }

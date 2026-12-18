@@ -27,4 +27,7 @@ public class ShipAbility : MonoBehaviour
     public virtual float GetAllyAttackRateMultiplier(Vector3 allyPosition) => 1f;
     public virtual float GetIncomingDamageMultiplier(Vector3 allyPosition) => 1f;
     public virtual void OnAttackFired() { }
+    public virtual bool CanBypassStarlanes() => false;
+    public virtual bool CanCapturePlanets() => true;
+    public virtual void OnEnemyKilled(ShipMovement victim) { }
 }

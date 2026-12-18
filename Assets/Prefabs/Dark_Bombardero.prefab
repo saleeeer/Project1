@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 8888725122451273858}
   - component: {fileID: 8299921883720345738}
   - component: {fileID: -757991381585363979}
+  - component: {fileID: 5471036845297654127}
+  - component: {fileID: 7113476396615128140}
   m_Layer: 0
   m_Name: Dark_Bombardero
   m_TagString: Untagged
@@ -168,6 +170,49 @@ MonoBehaviour:
   planetGlowAlpha: 0.35
   planetRingScale: 1.28
   planetRingAlpha: 0.75
+--- !u!114 &5471036845297654127
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119108115871718362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2687a484c2bfda4c81fd26c36a79a38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  infectionChance: 1
+  debugLogs: 0
+  infectionSoundVolume: 2
+  infectionVfxPrefab: {fileID: 0}
+  bomberColor: {r: 0.85, g: 0.1, b: 1, a: 1}
+  bomberScalePop: 1.5
+  bomberEffectDuration: 0.45
+  infectedColor: {r: 0.2, g: 1, b: 0.2, a: 1}
+  infectedScalePop: 2.2
+  infectedEffectDuration: 0.7
+--- !u!114 &7113476396615128140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1119108115871718362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4142ea2673af8334abd41fa1496853c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  oneShotPrefab: {fileID: 0}
+  persistentPrefab: {fileID: 0}
+  animatePersistentScale: 1
+  deployDuration: 0.45
+  deployOvershoot: 1.16
+  breatheAmplitude: 0.055
+  breatheSpeed: 2.6
+  effectAnchor: {fileID: 9192315956061356409}
+  spriteRenderer: {fileID: 716292757204325912}
 --- !u!1 &4100693542583336264
 GameObject:
   m_ObjectHideFlags: 0

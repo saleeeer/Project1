@@ -64,7 +64,7 @@ public class Bullet : MonoBehaviour
                 }
             }
 
-            targetCombat.TakeDamage(damage);
+            targetCombat.TakeDamage(damage, shooter);
         }
 
         Destroy(gameObject);

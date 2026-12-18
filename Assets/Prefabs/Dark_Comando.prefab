@@ -45,6 +45,8 @@ GameObject:
   - component: {fileID: 8389167249030049540}
   - component: {fileID: 2512932781988378515}
   - component: {fileID: -8452125387214850836}
+  - component: {fileID: 3498505550697866446}
+  - component: {fileID: 5854805215344688939}
   m_Layer: 0
   m_Name: Dark_Comando
   m_TagString: Untagged
@@ -199,6 +201,46 @@ MonoBehaviour:
   planetGlowAlpha: 0.35
   planetRingScale: 1.28
   planetRingAlpha: 0.75
+--- !u!114 &3498505550697866446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3884048838198783305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b53eb175e41db734e9fe9fc7b871388a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cloakChance: 0.216
+  cloakDuration: 5
+  cloakRadius: 90
+  checkInterval: 2
+  pulseColor: {r: 0.85, g: 0.2, b: 1, a: 1}
+  commanderScalePop: 1.8
+  pulseDuration: 0.6
+--- !u!114 &5854805215344688939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3884048838198783305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4142ea2673af8334abd41fa1496853c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  oneShotPrefab: {fileID: 986452642635453724, guid: d336121fae1c5a744a42c8aa1d6b8da7, type: 3}
+  persistentPrefab: {fileID: 0}
+  animatePersistentScale: 1
+  deployDuration: 0.45
+  deployOvershoot: 1.16
+  breatheAmplitude: 0.055
+  breatheSpeed: 2.6
+  effectAnchor: {fileID: 3232200610096249386}
+  spriteRenderer: {fileID: 8447773611182120860}
 --- !u!1001 &2983648388704933942
 PrefabInstance:
   m_ObjectHideFlags: 0

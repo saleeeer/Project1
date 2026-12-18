@@ -30,6 +30,8 @@ public class ShipCombat : MonoBehaviour
     float empSpeedMultiplier = 1f;
     float empAttackRateMultiplier = 1f;
 
+    float cloakEndTime;
+
     void Awake()
     {
         movement = GetComponent<ShipMovement>();
@@ -45,6 +47,14 @@ public class ShipCombat : MonoBehaviour
     void Start()
     {
         SyncMaxHealthWithStats(true);
+    }
+
+    void Update()
+    {
+        if (IsCloaked() && feedback != null)
+        {
+            feedback.SetFrameTint(new Color(0.55f, 0.35f, 0.85f, 1f), 0.45f, 0.35f);
+        }
     }
 
     void SyncMaxHealthWithStats(bool fullHeal)
@@ -183,7 +193,7 @@ public class ShipCombat : MonoBehaviour
 
     // ================= DAMAGE =================
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount, ShipCombat attacker = null)
     {
         SyncMaxHealthWithStats(false);
 
@@ -205,7 +215,7 @@ public class ShipCombat : MonoBehaviour
         TriggerFlash(new Color(1f, 0.35f, 0.35f, 1f), 0.88f);
 
         if (currentHealth <= 0f)
-            Die();
+            Die(attacker);
     }
 
     void TriggerFlash(Color flashColor, float scalePunch)
@@ -349,10 +359,32 @@ public class ShipCombat : MonoBehaviour
         return empAttackRateMultiplier;
     }
 
+    // ================= CLOAK (INVISIBILIDAD) =================
+
+    public void ApplyCloak(float duration)
+    {
+        cloakEndTime = Mathf.Max(cloakEndTime, Time.time + duration);
+    }
+
+    public bool IsCloaked()
+    {
+        return Time.time < cloakEndTime;
+    }
+
     // ================= DEATH =================
 
-    void Die()
+    void Die(ShipCombat killer = null)
     {
+        if (killer != null && movement != null)
+        {
+            ShipAbility[] killerAbilities = killer.GetComponents<ShipAbility>();
+            for (int i = 0; i < killerAbilities.Length; i++)
+            {
+                if (killerAbilities[i] != null)
+                    killerAbilities[i].OnEnemyKilled(movement);
+            }
+        }
+
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlaySFX(AudioManager.Instance.shipDestroyed, false, Random.Range(0.85f, 1.15f));
 

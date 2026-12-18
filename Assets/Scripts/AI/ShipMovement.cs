@@ -22,7 +22,7 @@ public class ShipMovement : MonoBehaviour
     public int maxShipsPerOrbitRing = 8;
 
     [Header("Fleet Spacing")]
-    [Tooltip("Multiplica el tamaño visual del sprite para definir la distancia minima entre naves.")]
+    [Tooltip("Multiplica el tamano visual del sprite para definir la distancia minima entre naves.")]
     public float spacingScale = 1.15f;
 
     [Header("Capture")]
@@ -49,12 +49,37 @@ public class ShipMovement : MonoBehaviour
 
     public bool HasCombatTarget => currentTarget != null;
 
+    public bool CanBypassStarlanes()
+    {
+        if (abilities == null) return false;
+        for (int i = 0; i < abilities.Length; i++)
+        {
+            if (abilities[i] != null && abilities[i].CanBypassStarlanes())
+                return true;
+        }
+        return false;
+    }
+
+    public bool CanCapturePlanets()
+    {
+        if (abilities == null) return true;
+        for (int i = 0; i < abilities.Length; i++)
+        {
+            if (abilities[i] != null && !abilities[i].CanCapturePlanets())
+                return false;
+        }
+        return true;
+    }
+
     public bool CanReceiveFleetOrder
     {
         get
         {
-            return currentPlanet != null &&
-                   currentPlanet.ownerEmpireIndex == empireIndex &&
+            bool allowedPlanet = currentPlanet != null &&
+                                 (currentPlanet.ownerEmpireIndex == empireIndex ||
+                                  (CanBypassStarlanes() && currentPlanet.ownerEmpireIndex == -1));
+
+            return allowedPlanet &&
                    isOrbiting &&
                    !isCapturing &&
                    path.Count == 0;
@@ -167,6 +192,10 @@ public class ShipMovement : MonoBehaviour
             if (other == null || other == this || other.empireIndex == empireIndex)
                 continue;
 
+            ShipCombat otherCombat = other.GetComponent<ShipCombat>();
+            if (otherCombat != null && otherCombat.IsCloaked())
+                continue;
+
             float dist = Vector2.Distance(transform.position, other.transform.position);
 
             if (dist <= combat.attackRange && dist < closestDistance)
@@ -239,16 +268,24 @@ public class ShipMovement : MonoBehaviour
         if (isCapturing)
             return;
 
-        // Bloqueo: no puede irse hasta capturar el planeta en el que esta
-        if (currentPlanet.ownerEmpireIndex != empireIndex)
+        if (newTarget == currentPlanet)
             return;
 
-        if (newTarget == currentPlanet)
+        bool canBypass = CanBypassStarlanes();
+
+        // Bloqueo normal: no puede irse hasta capturar el planeta en el que esta (salvo infiltrador en neutral)
+        if (currentPlanet.ownerEmpireIndex != empireIndex &&
+            !(canBypass && currentPlanet.ownerEmpireIndex == -1))
             return;
 
         List<PlanetData> computedPath = null;
 
-        if (StarlaneNetwork.Instance != null)
+        // Habilidad Caza Dark Ones: ir a cualquier planeta libre/neutral sin rutas
+        if (canBypass && newTarget.ownerEmpireIndex == -1 && newTarget.CanBeTargeted)
+        {
+            computedPath = new List<PlanetData> { newTarget };
+        }
+        else if (StarlaneNetwork.Instance != null)
         {
             computedPath = StarlaneNetwork.Instance.FindPath(currentPlanet, newTarget, empireIndex);
         }
@@ -320,7 +357,7 @@ public class ShipMovement : MonoBehaviour
 
             SnapToOrbit(currentPlanet);
 
-            if (!isCapturing && currentPlanet.ownerEmpireIndex != empireIndex)
+            if (!isCapturing && currentPlanet.ownerEmpireIndex != empireIndex && CanCapturePlanets())
             {
                 StartCoroutine(CaptureRoutine());
             }
