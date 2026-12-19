@@ -66,12 +66,38 @@ public class TutorialManager : MonoBehaviour
 
     TutorialStep currentStep;
 
+    string currentMessageEs = "";
+    string currentMessageEn = "";
+    string currentButtonEs = "";
+    string currentButtonEn = "";
+    bool currentShowButton = false;
+
+    string L(string spanish, string english)
+    {
+        bool isEn = LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+        return isEn ? english : spanish;
+    }
+
     void Start()
     {
         if (actionButton != null)
             actionButton.onClick.AddListener(OnActionButtonPressed);
 
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
+
         StartCoroutine(InitializeTutorial());
+    }
+
+    void HandleLanguageChanged(GameLanguage newLanguage)
+    {
+        if (tutorialPanel == null || !tutorialPanel.activeSelf)
+            return;
+
+        if (instructionText != null)
+            instructionText.text = L(currentMessageEs, currentMessageEn);
+
+        if (actionButtonText != null && currentShowButton)
+            actionButtonText.text = L(currentButtonEs, currentButtonEn);
     }
 
     IEnumerator InitializeTutorial()
@@ -139,8 +165,14 @@ public class TutorialManager : MonoBehaviour
             "mover tu flota, conquistar planetas y combatir " +
             "contra el imperio rival.\n\n" +
             "Completa cada objetivo para avanzar.",
+            "Welcome to Battle in the Stars!\n\n" +
+            "In this tutorial you will learn how to build ships, " +
+            "move your fleet, conquer planets, and fight " +
+            "against the rival empire.\n\n" +
+            "Complete each objective to advance.",
             true,
-            "Comenzar"
+            "Comenzar",
+            "Start"
         );
     }
 
@@ -242,6 +274,10 @@ public class TutorialManager : MonoBehaviour
                         "Tus naves viajaran al planeta neutral. " +
                         "Cuando lleguen, comenzaran a capturarlo. " +
                         "Espera a que el planeta pase a ser tuyo.",
+                        "Move order received!\n\n" +
+                        "Your ships will travel to the neutral planet. " +
+                        "When they arrive, they will start capturing it. " +
+                        "Wait until the planet becomes yours.",
                         false
                     );
                 }
@@ -282,6 +318,13 @@ public class TutorialManager : MonoBehaviour
                         "Destrui la nave defensora del otro imperio. " +
                         "Si necesitas refuerzos, podes construir mas " +
                         "naves y volver a dar la orden de ataque.",
+                        "The fleet is on its way!\n\n" +
+                        "When enemy ships are within " +
+                        "attack range, they will start firing " +
+                        "automatically.\n\n" +
+                        "Destroy the defending ship from the other empire. " +
+                        "If you need reinforcements, you can build more " +
+                        "ships and give the attack order again.",
                         false
                     );
                 }
@@ -301,8 +344,13 @@ public class TutorialManager : MonoBehaviour
                         "Ya sabes construir naves, moverlas, " +
                         "capturar planetas estrategicos y combatir contra otro imperio.\n\n" +
                         "Ahora estas listo para conquistar la galaxia.",
+                        "Tutorial completed!\n\n" +
+                        "You now know how to build ships, move them, " +
+                        "capture strategic planets, and fight against another empire.\n\n" +
+                        "Now you are ready to conquer the galaxy.",
                         true,
-                        "Ir a la partida"
+                        "Ir a la partida",
+                        "Go to match"
                     );
                 }
 
@@ -323,6 +371,11 @@ public class TutorialManager : MonoBehaviour
             "y utiliza el boton de spawn del HUD para construir naves.\n\n" +
             "Necesitas construir 8 naves para continuar.\n\n" +
             "Recorda que necesitas unidades disponibles y creditos.",
+            "OBJECTIVE 1: BUILD YOUR FLEET\n\n" +
+            "Left-click on your home planet " +
+            "and use the HUD spawn button to build ships.\n\n" +
+            "You need to build 8 ships to continue.\n\n" +
+            "Remember you need available units and credits.",
             false
         );
 
@@ -341,8 +394,13 @@ public class TutorialManager : MonoBehaviour
             "- CAZA: Barata, rapida y precisa pero fragil. Ideal para explorar temprano y atacar en numero.\n" +
             "- BOMBARDERO: Gran poder destructivo y resistencia media. Perfecto para romper defensas pesadas.\n" +
             "- COMANDO: Nave capital con muchisima vida y habilidades de apoyo. Usala para liderar asaltos grandes.",
+            "SHIP TYPES AND WHEN TO USE THEM\n\n" +
+            "- FIGHTER: Cheap, fast, and accurate but fragile. Ideal for early scouting and swarming.\n" +
+            "- BOMBER: High destructive power and medium durability. Perfect for breaking heavy defenses.\n" +
+            "- COMMANDER: Capital ship with very high health and support abilities. Use it to lead large assaults.",
             true,
-            "Continuar"
+            "Continuar",
+            "Continue"
         );
     }
 
@@ -366,6 +424,11 @@ public class TutorialManager : MonoBehaviour
             "1. Presiona CTRL para abrir el selector de flotas.\n" +
             "2. Elegi entre enviar 1, 4 u 8 naves.\n\n" +
             "Selecciona una de las opciones para continuar.",
+            "OBJECTIVE 2: SELECT YOUR FLEET SIZE\n\n" +
+            "Now that you have several ships, you can choose how many to send!\n\n" +
+            "1. Press CTRL to open the fleet selector.\n" +
+            "2. Choose between sending 1, 4, or 8 ships.\n\n" +
+            "Select one of the options to continue.",
             false
         );
     }
@@ -379,6 +442,11 @@ public class TutorialManager : MonoBehaviour
             "del mapa para enviar la cantidad de naves que elegiste.\n\n" +
             "Las naves viajaran automaticamente y comenzaran " +
             "a capturar el planeta cuando lleguen.",
+            "OBJECTIVE 3: MOVE YOUR FLEET\n\n" +
+            "Right-click on the neutral planet " +
+            "on the map to send the number of ships you chose.\n\n" +
+            "Your ships will travel automatically and begin " +
+            "capturing the planet upon arrival.",
             false
         );
 
@@ -398,8 +466,14 @@ public class TutorialManager : MonoBehaviour
             "- Dan muchos mas creditos y potenciadores altos.\n" +
             "- Sus bonificaciones crecen mientras los mantengas.\n" +
             "- Te permiten superar eventos galacticos dificiles.",
+            "NEUTRAL PLANET CAPTURED!\n\n" +
+            "Neutral planets give a small boost, but the key is SPECIAL PLANETS:\n\n" +
+            "- They grant far more credits and stronger buffs.\n" +
+            "- Their bonuses grow the longer you hold them.\n" +
+            "- They help you pass difficult galactic events.",
             true,
-            "Continuar"
+            "Continuar",
+            "Continue"
         );
     }
 
@@ -413,8 +487,12 @@ public class TutorialManager : MonoBehaviour
             "EVENTOS GALACTICOS\n\n" +
             "En partida aparecen eventos que te obligan a elegir una opcion.\n" +
             "Cada opcion muestra tu probabilidad de exito segun tus estadisticas: si cumplis ganas premios; si fallas, sufris penalizaciones.",
+            "GALACTIC EVENTS\n\n" +
+            "During a match, events appear forcing you to choose an option.\n" +
+            "Each option shows your success chance based on your stats: succeed to earn rewards; fail and suffer penalties.",
             true,
-            "Iniciar evento"
+            "Iniciar evento",
+            "Start event"
         );
     }
 
@@ -474,8 +552,11 @@ public class TutorialManager : MonoBehaviour
                 TutorialStep.TutorialEventOutcome,
                 "EVENTO SUPERADO!\n\n" +
                 "Cumpliste los requisitos y ganaste recompensas para tu imperio.",
+                "EVENT PASSED!\n\n" +
+                "You met the requirements and earned rewards for your empire.",
                 true,
-                "Continuar"
+                "Continuar",
+                "Continue"
             );
         }
         else
@@ -484,8 +565,11 @@ public class TutorialManager : MonoBehaviour
                 TutorialStep.TutorialEventOutcome,
                 "FALLASTE EL EVENTO!\n\n" +
                 "No alcanzaste las estadisticas minimas y sufriste una penalizacion. Conquista planetas especiales para hacerte mas fuerte.",
+                "EVENT FAILED!\n\n" +
+                "You did not reach the minimum stats and suffered a penalty. Conquer special planets to grow stronger.",
                 true,
-                "Continuar"
+                "Continuar",
+                "Continue"
             );
         }
     }
@@ -502,8 +586,12 @@ public class TutorialManager : MonoBehaviour
                 "No se pudo crear la nave enemiga de practica.\n\n" +
                 "Revisa que los prefabs de ambos imperios esten " +
                 "asignados en el GameManager.",
+                "Could not spawn the practice enemy ship.\n\n" +
+                "Check that the prefabs for both empires are " +
+                "assigned in GameManager.",
                 true,
-                "Ir a la partida"
+                "Ir a la partida",
+                "Go to match"
             );
 
             return;
@@ -520,6 +608,13 @@ public class TutorialManager : MonoBehaviour
             "Hay una nave defensora esperando. " +
             "Las naves comenzaran a combatir automaticamente " +
             "cuando entren en rango.",
+            "OBJECTIVE 4: ATTACK THE OTHER EMPIRE\n\n" +
+            "The enemy controls a strategic planet. " +
+            "Left-click on your new planet to control the ships there " +
+            "and right-click on the enemy planet to order the attack.\n\n" +
+            "A defending ship is waiting. " +
+            "Your ships will start fighting automatically " +
+            "once they enter range.",
             false
         );
 
@@ -682,24 +777,31 @@ public class TutorialManager : MonoBehaviour
 
     void ShowStep(
         TutorialStep step,
-        string message,
+        string messageEs,
+        string messageEn,
         bool showButton,
-        string buttonLabel = ""
+        string buttonLabelEs = "",
+        string buttonLabelEn = ""
     )
     {
         currentStep = step;
+        currentMessageEs = messageEs;
+        currentMessageEn = messageEn;
+        currentShowButton = showButton;
+        currentButtonEs = buttonLabelEs;
+        currentButtonEn = buttonLabelEn;
 
         if (tutorialPanel != null)
             tutorialPanel.SetActive(true);
 
         if (instructionText != null)
-            instructionText.text = message;
+            instructionText.text = L(messageEs, messageEn);
 
         if (actionButton != null)
             actionButton.gameObject.SetActive(showButton);
 
         if (actionButtonText != null && showButton)
-            actionButtonText.text = buttonLabel;
+            actionButtonText.text = L(buttonLabelEs, buttonLabelEn);
     }
 
     public void OnActionButtonPressed()
@@ -734,6 +836,8 @@ public class TutorialManager : MonoBehaviour
     {
         if (actionButton != null)
             actionButton.onClick.RemoveListener(OnActionButtonPressed);
+
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
 
         if (EventUIManager.Instance != null)
         {

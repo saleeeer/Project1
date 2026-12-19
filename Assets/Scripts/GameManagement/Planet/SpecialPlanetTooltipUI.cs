@@ -58,6 +58,19 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
     PlanetData currentPlanet;
     Coroutine openRoutine;
 
+    bool IsEnglish()
+    {
+        return LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+    }
+
+    string TranslateIfKey(string raw)
+    {
+        if (string.IsNullOrEmpty(raw) || LocalizationManager.Instance == null)
+            return raw;
+
+        return LocalizationManager.Instance.GetText(raw, raw, raw);
+    }
+
     void Awake()
     {
         NormalizeRowChildren(creditsRow);
@@ -181,12 +194,14 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
         int playerIndex = GameManager.Instance.playerEmpireIndex;
         bool isOwnedByPlayer = planet.ownerEmpireIndex == playerIndex;
+        bool isEn = IsEnglish();
 
         float currentY = -Mathf.Abs(topPadding);
 
         if (planetNameText != null)
         {
-            planetNameText.text = StripAccents(planet.GetDisplayName());
+            string displayName = TranslateIfKey(planet.GetDisplayName());
+            planetNameText.text = StripAccents(displayName);
             SetTopLeftPosition(planetNameText.rectTransform, leftPadding, currentY);
             currentY -= titleSpacing;
         }
@@ -195,17 +210,17 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         {
             if (isOwnedByPlayer)
             {
-                ownerStatusText.text = "BAJO TU CONTROL";
+                ownerStatusText.text = isEn ? "UNDER YOUR CONTROL" : "BAJO TU CONTROL";
                 ownerStatusText.color = new Color(0.4f, 1f, 0.5f);
             }
             else if (planet.ownerEmpireIndex == -1)
             {
-                ownerStatusText.text = "SIN CONQUISTAR";
+                ownerStatusText.text = isEn ? "UNCONQUERED" : "SIN CONQUISTAR";
                 ownerStatusText.color = new Color(0.8f, 0.8f, 0.8f);
             }
             else
             {
-                ownerStatusText.text = "CONTROLADO POR RIVAL";
+                ownerStatusText.text = isEn ? "CONTROLLED BY RIVAL" : "CONTROLADO POR RIVAL";
                 ownerStatusText.color = new Color(1f, 0.45f, 0.45f);
             }
 
@@ -247,7 +262,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
         if (footerText != null)
         {
-            string cleanFooter = StripAccents(data.footerText);
+            string cleanFooter = StripAccents(TranslateIfKey(data.footerText));
             bool hasFooter = !string.IsNullOrEmpty(cleanFooter);
             footerText.gameObject.SetActive(hasFooter);
 
@@ -288,10 +303,10 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         if (colonIndex >= 0 && colonIndex + 1 < text.Length)
             text = text.Substring(colonIndex + 1);
 
-        // Quitar la palabra CREDITOS/CREDITO (mayusculas o minusculas)
+        // Quitar la palabra CREDITOS/CREDITO/CREDITS/CREDIT (mayusculas o minusculas)
         text = System.Text.RegularExpressions.Regex.Replace(
             text,
-            @"\bcreditos?\b",
+            @"\b(creditos?|credits?)\b",
             "",
             System.Text.RegularExpressions.RegexOptions.IgnoreCase
         ).Trim();

@@ -14,9 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eventTitle: Tribu Desconocida
   description: Una tribu antigua fue encontrada en {PLANET}
+  eventTitleEn: Unknown Tribe
+  descriptionEn: An ancient tribe was found on {PLANET}
   choices:
   - choiceText: Robarle
     customRequirementHint: 
+    successMessage: Has robado los recursos
+    failureMessage: Tu intento es aplastado, fallaste.
+    choiceTextEn: Rob them.
+    customRequirementHintEn: 
+    successMessageEn: You have stolen the resources.
+    failureMessageEn: Your attempt is crushed; you failed.
     requiredPower: 7
     requiredDefense: 0
     requiredAccuracy: 5
@@ -28,25 +36,29 @@ MonoBehaviour:
     rewardPower: 1.2
     rewardDefense: 0.5
     rewardAccuracy: 1
-    rewardMorale: 2
     rewardIntelligence: 0
+    rewardMorale: 2
     penaltyCredits: 0
     penaltyCreditsPercent: 0
     penaltyPower: 1.5
     penaltyDefense: 0.5
     penaltyAccuracy: 0
-    penaltyMorale: 0.5
     penaltyIntelligence: 0
+    penaltyMorale: 0.5
     loseRandomPlanetOnFail: 0
     destroyShipsPercentOnFail: 0.25
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 25
-    successMessage: Has robado los recursos
-    failureMessage: Tu intento es aplastado, fallaste.
   - choiceText: Trabajar junto a ellos
     customRequirementHint: 
+    successMessage: Estan contentos de trabajar contigo.
+    failureMessage: Te traicionaron.
+    choiceTextEn: Work alongside them.
+    customRequirementHintEn: 
+    successMessageEn: They are happy to work with you.
+    failureMessageEn: They betrayed you.
     requiredPower: 4
     requiredDefense: 0
     requiredAccuracy: 0
@@ -58,20 +70,18 @@ MonoBehaviour:
     rewardPower: 0
     rewardDefense: 0
     rewardAccuracy: 0
-    rewardMorale: 1.2
     rewardIntelligence: 1.2
+    rewardMorale: 1.2
     penaltyCredits: 15
     penaltyCreditsPercent: 0.83
     penaltyPower: 0
     penaltyDefense: 0.5
     penaltyAccuracy: 0
-    penaltyMorale: 1
     penaltyIntelligence: 0.5
+    penaltyMorale: 1
     loseRandomPlanetOnFail: 0
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 1
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 25
-    successMessage: Estan contentos de trabajar contigo.
-    failureMessage: Te traicionaron.

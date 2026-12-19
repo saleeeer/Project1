@@ -15,9 +15,18 @@ MonoBehaviour:
   eventTitle: Pandemia Planetaria
   description: el tesoro libero un enfermedad en {PLANET} y sus habitantes se estan
     infectando
+  eventTitleEn: Planetary Pandemic
+  descriptionEn: The treasure unleashed a disease on {PLANET}, and its inhabitants
+    are getting infected.
   choices:
   - choiceText: Matar a los infectados
     customRequirementHint: 
+    successMessage: Has salvado a los habitantes restantes
+    failureMessage: Tu ejercito es destruido por los infectados
+    choiceTextEn: Kill the infected.
+    customRequirementHintEn: 
+    successMessageEn: You have saved the remaining inhabitants.
+    failureMessageEn: Your army is destroyed by the infected.
     requiredPower: 7
     requiredDefense: 5
     requiredAccuracy: 6
@@ -29,25 +38,29 @@ MonoBehaviour:
     rewardPower: 2
     rewardDefense: 0
     rewardAccuracy: 1.5
-    rewardMorale: 0
     rewardIntelligence: 0
+    rewardMorale: 0
     penaltyCredits: 0
     penaltyCreditsPercent: 0
     penaltyPower: 1.5
     penaltyDefense: 1
     penaltyAccuracy: 0.5
-    penaltyMorale: 0
     penaltyIntelligence: 0
+    penaltyMorale: 0
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 0
-    successMessage: Has salvado a los habitantes restantes
-    failureMessage: Tu ejercito es destruido por los infectados
   - choiceText: Buscar una cura
     customRequirementHint: 
+    successMessage: Encontraste la salvacion
+    failureMessage: Has fallado....
+    choiceTextEn: Search for a cure.
+    customRequirementHintEn: 
+    successMessageEn: You found salvation.
+    failureMessageEn: You have failed...
     requiredPower: 0
     requiredDefense: 0
     requiredAccuracy: 3
@@ -59,20 +72,18 @@ MonoBehaviour:
     rewardPower: 0
     rewardDefense: 0
     rewardAccuracy: 0
-    rewardMorale: 1.5
     rewardIntelligence: 2.5
+    rewardMorale: 1.5
     penaltyCredits: 30
     penaltyCreditsPercent: 0.1
     penaltyPower: 0
     penaltyDefense: 0
     penaltyAccuracy: 1.5
-    penaltyMorale: 0.5
     penaltyIntelligence: 0.5
+    penaltyMorale: 0.5
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 0
-    successMessage: Encontraste la salvacion
-    failureMessage: Has fallado....

@@ -64,6 +64,19 @@ public class EventUIManager : MonoBehaviour
     public bool IsEventOpen => eventPanel != null && eventPanel.activeSelf;
     public PlanetData CurrentTargetPlanet => currentTargetPlanet;
 
+    bool IsEnglish()
+    {
+        return LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+    }
+
+    string TranslateIfKey(string raw)
+    {
+        if (string.IsNullOrEmpty(raw) || LocalizationManager.Instance == null)
+            return raw;
+
+        return LocalizationManager.Instance.GetText(raw, raw, raw);
+    }
+
     void Awake()
     {
         Instance = this;
@@ -223,6 +236,8 @@ public class EventUIManager : MonoBehaviour
 
         formatted = Regex.Replace(formatted, @"uno de tus planetas", coloredName, RegexOptions.IgnoreCase);
         formatted = Regex.Replace(formatted, @"tu planeta", coloredName, RegexOptions.IgnoreCase);
+        formatted = Regex.Replace(formatted, @"one of your planets", coloredName, RegexOptions.IgnoreCase);
+        formatted = Regex.Replace(formatted, @"your planet", coloredName, RegexOptions.IgnoreCase);
 
         return formatted;
     }
@@ -247,8 +262,8 @@ public class EventUIManager : MonoBehaviour
 
         eventPanel.SetActive(true);
 
-        titleText.text = FormatEventText(data.eventTitle);
-        descriptionText.text = FormatEventText(data.description);
+        titleText.text = FormatEventText(TranslateIfKey(data.GetTitle()));
+        descriptionText.text = FormatEventText(TranslateIfKey(data.GetDescription()));
         resultText.text = "";
 
         ClearChoices();
@@ -457,13 +472,17 @@ public class EventUIManager : MonoBehaviour
         float winChance = CalculateChoiceWinChance(choice);
         int chancePercent = Mathf.RoundToInt(winChance * 100f);
         bool isRisky = winChance < 1f;
+        bool isEn = IsEnglish();
 
-        // Si la opcion no es 100% segura, hace temblor lento de suspenso antes de revelar
         if (isRisky)
         {
             ApplyHologramEffect(resultText, suspenseTextColor);
             if (resultText != null)
-                resultText.text = $"ANALIZANDO PROBABILIDAD ({chancePercent}%)...";
+            {
+                resultText.text = isEn
+                    ? $"ANALYZING PROBABILITY ({chancePercent}%)..."
+                    : $"ANALIZANDO PROBABILIDAD ({chancePercent}%)...";
+            }
 
             if (eventFeedback != null)
                 yield return StartCoroutine(eventFeedback.PlaySuspenseRoutine(riskySuspenseDuration));
@@ -483,6 +502,8 @@ public class EventUIManager : MonoBehaviour
         Color outcomeColor = success ? successTextColor : failTextColor;
         SetAllEventTextsColor(outcomeColor);
 
+        string probWord = isEn ? "PROBABILITY" : "PROBABILIDAD";
+
         if (success)
         {
             gm.AddCredits(player, choice.rewardCredits);
@@ -493,9 +514,9 @@ public class EventUIManager : MonoBehaviour
             baseStats.morale += choice.rewardMorale;
             baseStats.intelligence += choice.rewardIntelligence;
 
-            string formattedSuccess = FormatEventText(choice.successMessage);
+            string formattedSuccess = FormatEventText(TranslateIfKey(choice.GetSuccessMessage()));
             if (chancePercent < 100)
-                resultText.text = $"{formattedSuccess}\n<size=80%>[ PROBABILIDAD: {chancePercent}% ]</size>";
+                resultText.text = $"{formattedSuccess}\n<size=80%>[ {probWord}: {chancePercent}% ]</size>";
             else
                 resultText.text = formattedSuccess;
 
@@ -536,18 +557,18 @@ public class EventUIManager : MonoBehaviour
             {
                 int lostShips = gm.DestroyEmpireShipsPercent(player, choice.destroyShipsPercentOnFail);
                 if (lostShips > 0)
-                    consequences.Add($"-{lostShips} Naves");
+                    consequences.Add(isEn ? $"-{lostShips} Ships" : $"-{lostShips} Naves");
             }
 
             if (choice.resetSovereigntyOnFail)
             {
                 int resetPlanets = gm.ResetEmpireSovereignty(player);
                 if (resetPlanets > 0)
-                    consequences.Add("-Soberania");
+                    consequences.Add(isEn ? "-Sovereignty" : "-Soberania");
             }
 
-            string formattedFail = FormatEventText(choice.failureMessage);
-            string probTag = $"PROBABILIDAD: {chancePercent}%";
+            string formattedFail = FormatEventText(TranslateIfKey(choice.GetFailureMessage()));
+            string probTag = $"{probWord}: {chancePercent}%";
 
             if (consequences.Count > 0)
                 resultText.text = $"{formattedFail}\n<size=80%>[ {probTag} ] {string.Join(", ", consequences)}</size>";

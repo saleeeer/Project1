@@ -14,9 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eventTitle: La resistencia vuelve....
   description: La resistencia se a vuelto a armar en {PLANET}
+  eventTitleEn: The resistance returns...
+  descriptionEn: The resistance has rearmed on {PLANET}
   choices:
   - choiceText: 'Hacer un ejemplo de ellos '
     customRequirementHint: 
+    successMessage: Con eso aprenderan
+    failureMessage: has mostrado debilidad
+    choiceTextEn: Make an example of them.
+    customRequirementHintEn: 
+    successMessageEn: That'll teach them.
+    failureMessageEn: You have shown weakness.
     requiredPower: 4
     requiredDefense: 3
     requiredAccuracy: 5
@@ -28,25 +36,29 @@ MonoBehaviour:
     rewardPower: 1.2
     rewardDefense: 0
     rewardAccuracy: 0
-    rewardMorale: 1.5
     rewardIntelligence: 0
+    rewardMorale: 1.5
     penaltyCredits: 30
     penaltyCreditsPercent: 0.15
     penaltyPower: 1.5
     penaltyDefense: 0.5
     penaltyAccuracy: 0
-    penaltyMorale: 1.5
     penaltyIntelligence: 0
+    penaltyMorale: 1.5
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0.2
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 0
-    successMessage: Con eso aprenderan
-    failureMessage: has mostrado debilidad
   - choiceText: Buscar la paz
     customRequirementHint: 
+    successMessage: Han detenido su acometida
+    failureMessage: mostraste debilidad
+    choiceTextEn: Seek peace.
+    customRequirementHintEn: 
+    successMessageEn: They have halted their onslaught.
+    failureMessageEn: You have shown weakness.
     requiredPower: 0
     requiredDefense: 5
     requiredAccuracy: 3
@@ -58,20 +70,18 @@ MonoBehaviour:
     rewardPower: 0
     rewardDefense: 0
     rewardAccuracy: 0
-    rewardMorale: 1.5
     rewardIntelligence: 2
+    rewardMorale: 1.5
     penaltyCredits: 30
     penaltyCreditsPercent: 0.15
     penaltyPower: 0
     penaltyDefense: 0.5
     penaltyAccuracy: 0
-    penaltyMorale: 1.5
     penaltyIntelligence: 1.5
+    penaltyMorale: 1.5
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0.2
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 0
-    successMessage: Han detenido su acometida
-    failureMessage: mostraste debilidad

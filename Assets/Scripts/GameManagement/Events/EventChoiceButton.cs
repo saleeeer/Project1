@@ -18,6 +18,11 @@ public class EventChoiceButton : MonoBehaviour
 
     EventChoiceData currentChoice;
 
+    bool IsEnglish()
+    {
+        return LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+    }
+
     public void Setup(EventChoiceData choice)
     {
         currentChoice = choice;
@@ -37,9 +42,15 @@ public class EventChoiceButton : MonoBehaviour
         string chanceColor = GetChanceColorHex(chancePercent);
         string chanceTag = $"<color={chanceColor}>{chancePercent}%</color>";
 
+        string rawChoiceText = choice.GetChoiceText();
+        if (LocalizationManager.Instance != null && !string.IsNullOrEmpty(rawChoiceText))
+        {
+            rawChoiceText = LocalizationManager.Instance.GetText(rawChoiceText, rawChoiceText, rawChoiceText);
+        }
+
         string label = EventUIManager.Instance != null
-            ? EventUIManager.Instance.FormatEventText(choice.choiceText)
-            : choice.choiceText;
+            ? EventUIManager.Instance.FormatEventText(rawChoiceText)
+            : rawChoiceText;
 
         string hintSummary = BuildHintText(choice, mult);
 
@@ -65,11 +76,16 @@ public class EventChoiceButton : MonoBehaviour
         if (!HasAnyRequirement(choice))
             return "";
 
-        if (!string.IsNullOrWhiteSpace(choice.customRequirementHint))
+        string rawHint = choice.GetCustomRequirementHint();
+        if (!string.IsNullOrWhiteSpace(rawHint))
         {
+            string customHint = rawHint.Trim();
+            if (LocalizationManager.Instance != null)
+                customHint = LocalizationManager.Instance.GetText(customHint, customHint, customHint);
+
             return EventUIManager.Instance != null
-                ? EventUIManager.Instance.FormatEventText(choice.customRequirementHint.Trim())
-                : choice.customRequirementHint.Trim();
+                ? EventUIManager.Instance.FormatEventText(customHint)
+                : customHint;
         }
 
         return GenerateAutomaticHint(choice, mult);
@@ -116,6 +132,13 @@ public class EventChoiceButton : MonoBehaviour
 
     string GetPowerWord(float req)
     {
+        if (IsEnglish())
+        {
+            if (req >= 3.5f) return "Devastation";
+            if (req >= 2.0f) return "Power";
+            return "Strength";
+        }
+
         if (req >= 3.5f) return "Devastacion";
         if (req >= 2.0f) return "Potencia";
         return "Fuerza";
@@ -123,6 +146,13 @@ public class EventChoiceButton : MonoBehaviour
 
     string GetDefenseWord(float req)
     {
+        if (IsEnglish())
+        {
+            if (req >= 3.5f) return "Fortress";
+            if (req >= 2.0f) return "Armor";
+            return "Resistance";
+        }
+
         if (req >= 3.5f) return "Fortaleza";
         if (req >= 2.0f) return "Blindaje";
         return "Resistencia";
@@ -130,6 +160,13 @@ public class EventChoiceButton : MonoBehaviour
 
     string GetAccuracyWord(float req)
     {
+        if (IsEnglish())
+        {
+            if (req >= 3.5f) return "Lethality";
+            if (req >= 2.0f) return "Precision";
+            return "Aim";
+        }
+
         if (req >= 3.5f) return "Letalidad";
         if (req >= 2.0f) return "Precision";
         return "Punteria";
@@ -137,6 +174,13 @@ public class EventChoiceButton : MonoBehaviour
 
     string GetIntelligenceWord(float req)
     {
+        if (IsEnglish())
+        {
+            if (req >= 3.5f) return "Genius";
+            if (req >= 2.0f) return "Tactics";
+            return "Cunning";
+        }
+
         if (req >= 3.5f) return "Genio";
         if (req >= 2.0f) return "Tactica";
         return "Astucia";
@@ -144,6 +188,13 @@ public class EventChoiceButton : MonoBehaviour
 
     string GetMoraleWord(float req)
     {
+        if (IsEnglish())
+        {
+            if (req >= 3.5f) return "Fanaticism";
+            if (req >= 2.0f) return "Courage";
+            return "Morale";
+        }
+
         if (req >= 3.5f) return "Fanatismo";
         if (req >= 2.0f) return "Coraje";
         return "Moral";

@@ -14,9 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eventTitle: Insurgencia
   description: Un grupo se puso rebelde en {PLANET}
+  eventTitleEn: insurgance
+  descriptionEn: A group has gone rogue on {PLANET}
   choices:
   - choiceText: Aplastarla
     customRequirementHint: 
+    successMessage: La has aplastado.
+    failureMessage: Derrotan a tus tropas.
+    choiceTextEn: ' Crush it'
+    customRequirementHintEn: 
+    successMessageEn: "You\u2019ve crushed it."
+    failureMessageEn: They defeat your troops.
     requiredPower: 7
     requiredDefense: 4
     requiredAccuracy: 2
@@ -28,25 +36,29 @@ MonoBehaviour:
     rewardPower: 1
     rewardDefense: 1
     rewardAccuracy: 1.5
-    rewardMorale: 0
     rewardIntelligence: 0
+    rewardMorale: 0
     penaltyCredits: 25
     penaltyCreditsPercent: 0.1
     penaltyPower: 1
     penaltyDefense: 1.5
     penaltyAccuracy: 0
-    penaltyMorale: 1
     penaltyIntelligence: 0
+    penaltyMorale: 1
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0.2
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 11400000, guid: 8add810a39a5b72468ccf3ddc8f41f7b, type: 2}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 25
-    successMessage: La has aplastado.
-    failureMessage: Derrotan a tus tropas.
   - choiceText: Negociar
     customRequirementHint: 
+    successMessage: Funciono, reino la paz
+    failureMessage: Su rebelion continua......
+    choiceTextEn: Negotiate
+    customRequirementHintEn: 
+    successMessageEn: It worked; peace prevailed.
+    failureMessageEn: Their rebellion continues...
     requiredPower: 0
     requiredDefense: 0
     requiredAccuracy: 5
@@ -58,20 +70,18 @@ MonoBehaviour:
     rewardPower: 0
     rewardDefense: 1.5
     rewardAccuracy: 0
-    rewardMorale: 1
     rewardIntelligence: 1
+    rewardMorale: 1
     penaltyCredits: 40
     penaltyCreditsPercent: 0.15
     penaltyPower: 0
     penaltyDefense: 1.5
     penaltyAccuracy: 0
-    penaltyMorale: 1
     penaltyIntelligence: 1.5
+    penaltyMorale: 1
     loseRandomPlanetOnFail: 1
     destroyShipsPercentOnFail: 0
     resetSovereigntyOnFail: 0
     nextEventOnSuccess: {fileID: 0}
     nextEventOnFail: {fileID: 0}
     followUpDelay: 25
-    successMessage: Funciono, reino la paz
-    failureMessage: Su rebelion continua......

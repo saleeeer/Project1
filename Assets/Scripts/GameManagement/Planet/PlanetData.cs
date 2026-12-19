@@ -844,6 +844,8 @@ public class PlanetData : MonoBehaviour
 
     public string GetDisplayName()
     {
+        bool isEn = LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+
         switch (planetType)
         {
             case PlanetType.AstraPrime: return "ASTRA PRIME";
@@ -852,7 +854,7 @@ public class PlanetData : MonoBehaviour
             case PlanetType.HeliosIX: return "HELIOS IX";
             case PlanetType.Orionis: return "ORIONIS";
             case PlanetType.Dominia: return "DOMINIA";
-            default: return "PLANETA NEUTRAL";
+            default: return isEn ? "NEUTRAL PLANET" : "PLANETA NEUTRAL";
         }
     }
 
@@ -863,7 +865,11 @@ public class PlanetData : MonoBehaviour
         if (cfg == null)
             return data;
 
-        data.creditsText = $"Ingresos: +{cfg.baseIncome} creditos";
+        bool isEn = LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+
+        data.creditsText = isEn
+            ? $"Income: +{cfg.baseIncome} credits"
+            : $"Ingresos: +{cfg.baseIncome} creditos";
 
         float interval = Mathf.Max(1f, cfg.sovereigntyScalingInterval);
         float maxStacks = Mathf.Max(0f, cfg.maxSovereigntyStacks);
@@ -881,11 +887,15 @@ public class PlanetData : MonoBehaviour
         if (isOwnedByPlayer && stacks > 0.05f)
         {
             int percent = Mathf.RoundToInt((stacks / Mathf.Max(0.01f, maxStacks)) * 100f);
-            data.footerText = $"Soberania activa: {percent}%";
+            data.footerText = isEn
+                ? $"Active sovereignty: {percent}%"
+                : $"Soberania activa: {percent}%";
         }
         else if (!isOwnedByPlayer)
         {
-            data.footerText = "Bono crece mientras lo controles";
+            data.footerText = isEn
+                ? "Bonus grows while you control it"
+                : "Bono crece mientras lo controles";
         }
         else
         {
