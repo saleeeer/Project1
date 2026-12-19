@@ -831,7 +831,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 780311741}
         m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
         m_MethodName: Restart
         m_Mode: 1
@@ -2593,7 +2593,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 780311741}
         m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
         m_MethodName: Resume
         m_Mode: 1
@@ -6045,6 +6045,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 829bbddc374ddff44a400052ec679a62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fighterButtonImage: {fileID: 1077524990}
+  bomberButtonImage: {fileID: 1558526218}
+  commanderButtonImage: {fileID: 2131661678}
+  empireSprites:
+  - empireName: Coallision
+    fighterSprite: {fileID: 21300000, guid: b3747ce2969f5c942b4486336310a520, type: 3}
+    bomberSprite: {fileID: 21300000, guid: 61b953de01e6abb46ae768be6b74428d, type: 3}
+    commanderSprite: {fileID: 21300000, guid: 6dde888ae6b238f4a9ff598d8f8907f0, type: 3}
+  - empireName: Legion
+    fighterSprite: {fileID: 21300000, guid: faf319e1ef66e554b91a7e7bda4de980, type: 3}
+    bomberSprite: {fileID: 21300000, guid: 27feefc32a9babe40a7d8b574f51b48d, type: 3}
+    commanderSprite: {fileID: 21300000, guid: 162b978c1a4ab4e419d7c1531abdd2d1, type: 3}
+  - empireName: The dark ones
+    fighterSprite: {fileID: 21300000, guid: 598cba210d744714489fef9d8c0108f4, type: 3}
+    bomberSprite: {fileID: 21300000, guid: 48c62ef418b29d04bb60c69a42fccb55, type: 3}
+    commanderSprite: {fileID: 21300000, guid: 1cbf51875014d944fa9785ff293cad7f, type: 3}
 --- !u!114 &817479471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8183,7 +8199,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1082875211
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9908,7 +9924,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 780311741}
         m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
         m_MethodName: MainMenu
         m_Mode: 1

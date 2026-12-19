@@ -8,11 +8,12 @@ public class LanguageToggleButton : MonoBehaviour
     public Sprite spanishSprite;
     public Sprite englishSprite;
 
+    [Header("Respaldo si LocalizationManager aun no cargo (misma key que usas en LocalizationManager)")]
+    public string languagePrefKey = "GameLanguage";
+
     void OnEnable()
     {
-        if (LocalizationManager.Instance != null)
-            LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
-
+        LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
         UpdateSprite();
     }
 
@@ -23,8 +24,7 @@ public class LanguageToggleButton : MonoBehaviour
 
     void OnDisable()
     {
-        if (LocalizationManager.Instance != null)
-            LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
+        LocalizationManager.OnLanguageChanged -= HandleLanguageChanged;
     }
 
     void HandleLanguageChanged(GameLanguage newLanguage)
@@ -40,7 +40,13 @@ public class LanguageToggleButton : MonoBehaviour
         if (targetImage == null)
             return;
 
-        bool isEn = LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
+        bool isEn = false;
+
+        if (LocalizationManager.Instance != null)
+            isEn = LocalizationManager.Instance.IsEnglish();
+        else
+            isEn = PlayerPrefs.GetInt(languagePrefKey, 0) == 1;
+
         Sprite chosen = isEn ? englishSprite : spanishSprite;
 
         if (chosen != null)
