@@ -22181,7 +22181,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: Puede viajar directamente hacia cualquier planeta libre o neutral sin depender
-    de las rutas establecidas, pero no podra capturar planetas
+    de las rutas establecidas, pero no podra capturar planetas que salgan de las
+    rutas
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: -1710559813990243957, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}

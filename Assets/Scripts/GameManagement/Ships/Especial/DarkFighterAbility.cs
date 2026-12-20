@@ -47,5 +47,5 @@ public class DarkFighterAbility : ShipAbility
     }
 
     public override bool CanBypassStarlanes() => true;
-    public override bool CanCapturePlanets() => false;
+    public override bool CanCapturePlanets() => true;
 }

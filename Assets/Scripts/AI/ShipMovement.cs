@@ -44,6 +44,7 @@ public class ShipMovement : MonoBehaviour
     ShipMovement currentTarget;
 
     bool isCapturing = false;
+    bool arrivedViaBypass = false;
 
     ShipAbility[] abilities;
 
@@ -279,11 +280,16 @@ public class ShipMovement : MonoBehaviour
             return;
 
         List<PlanetData> computedPath = null;
+        bool usedBypass = false;
 
         // Habilidad Caza Dark Ones: ir a cualquier planeta libre/neutral sin rutas
         if (canBypass && newTarget.ownerEmpireIndex == -1 && newTarget.CanBeTargeted)
         {
             computedPath = new List<PlanetData> { newTarget };
+
+            // Solo se considera bypass si NO es un vecino directo / conectado por ruta normal
+            bool isNormalNeighbor = currentPlanet.neighbors != null && currentPlanet.neighbors.Contains(newTarget);
+            usedBypass = !isNormalNeighbor;
         }
         else if (StarlaneNetwork.Instance != null)
         {
@@ -298,6 +304,7 @@ public class ShipMovement : MonoBehaviour
             return;
 
         targetPlanet = newTarget;
+        arrivedViaBypass = usedBypass;
         flightLaneOffset = Random.Range(-1.4f, 1.4f);
 
         path.Clear();
@@ -357,7 +364,10 @@ public class ShipMovement : MonoBehaviour
 
             SnapToOrbit(currentPlanet);
 
-            if (!isCapturing && currentPlanet.ownerEmpireIndex != empireIndex && CanCapturePlanets())
+            if (!isCapturing &&
+                currentPlanet.ownerEmpireIndex != empireIndex &&
+                CanCapturePlanets() &&
+                !arrivedViaBypass)
             {
                 StartCoroutine(CaptureRoutine());
             }

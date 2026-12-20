@@ -6881,9 +6881,10 @@ MonoBehaviour:
     english: INFILTRATION-FIGHTER
   - key: INFILTRATIONDESCRIPTION
     spanish: Puede viajar directamente hacia cualquier planeta libre o neutral sin
-      depender de las rutas establecidas, pero no podra capturar planetas
+      depender de las rutas establecidas, pero no podra capturar planetas que salgan
+      de las rutas
     english: Can travel directly to any unclaimed or neutral planet without relying
-      on established routes, but cannot capture planets.
+      on established routes, but cannot capture planets off the routes.
   - key: COMMANDO3
     spanish: "Velo del vac\xEDo"
     english: Veil Of The Void
@@ -19558,7 +19559,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: Puede viajar directamente hacia cualquier planeta libre o neutral sin depender
-    de las rutas establecidas, pero no podra capturar planetas
+    de las rutas establecidas, pero no podra capturar planetas que salgan de las
+    rutas
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 62ad3a13d6424984ba3fcfdb11ccbf6c, type: 2}
   m_sharedMaterial: {fileID: 1230801998}
