@@ -344,6 +344,11 @@ public class GameManager : MonoBehaviour
         }
 
         total.ClampMinimums();
+
+        // Aplica la penalizacion de Autoestima/Moral al resto de las estadisticas
+        total.ApplyMoralePenalty();
+        total.ClampMinimums();
+
         return total;
     }
 

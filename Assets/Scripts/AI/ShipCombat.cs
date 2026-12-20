@@ -165,11 +165,8 @@ public class ShipCombat : MonoBehaviour
 
         float damage = baseDamage;
 
-        // Poder
+        // Poder (ya incluye la penalizacion de Moral desde GetEmpireTotalStats)
         damage *= Mathf.Clamp(0.5f + (attackerStats.power * 0.25f), 0.4f, 5f);
-
-        // Autoestima (multiplicador global)
-        damage *= attackerStats.GetGlobalMultiplier();
 
         // Precision (probabilidad y multiplicador de dano critico)
         if (Random.value < attackerStats.GetCritChance())

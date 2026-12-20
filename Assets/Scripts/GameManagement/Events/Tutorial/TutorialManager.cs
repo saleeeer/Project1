@@ -72,6 +72,11 @@ public class TutorialManager : MonoBehaviour
     string currentButtonEn = "";
     bool currentShowButton = false;
 
+    const string HighlightStart = "<b><color=#FFD95A>";
+    const string HighlightEnd = "</color></b>";
+
+    string H(string text) => HighlightStart + text + HighlightEnd;
+
     string L(string spanish, string english)
     {
         bool isEn = LocalizationManager.Instance != null && LocalizationManager.Instance.IsEnglish();
@@ -367,14 +372,14 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.SpawnShip,
             "OBJETIVO 1: CONSTRUIR TU FLOTA\n\n" +
-            "Hace click izquierdo sobre tu planeta base " +
-            "y utiliza el boton de spawn del HUD para construir naves.\n\n" +
-            "Necesitas construir 8 naves para continuar.\n\n" +
+            $"Hace {H("CLICK IZQUIERDO")} sobre tu planeta base " +
+            $"y usa el {H("BOTON DE SPAWN")} del HUD para construir naves.\n\n" +
+            $"Necesitas construir {H("8 NAVES")} para continuar.\n\n" +
             "Recorda que necesitas unidades disponibles y creditos.",
             "OBJECTIVE 1: BUILD YOUR FLEET\n\n" +
-            "Left-click on your home planet " +
-            "and use the HUD spawn button to build ships.\n\n" +
-            "You need to build 8 ships to continue.\n\n" +
+            $"{H("LEFT-CLICK")} on your home planet " +
+            $"and use the HUD {H("SPAWN BUTTON")} to build ships.\n\n" +
+            $"You need to build {H("8 SHIPS")} to continue.\n\n" +
             "Remember you need available units and credits.",
             false
         );
@@ -391,13 +396,13 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.ExplainShipTypes,
             "TIPOS DE NAVES Y CUANDO USARLAS\n\n" +
-            "- CAZA: Barata, rapida y precisa pero fragil. Ideal para explorar temprano y atacar en numero.\n" +
-            "- BOMBARDERO: Gran poder destructivo y resistencia media. Perfecto para romper defensas pesadas.\n" +
-            "- COMANDO: Nave capital con muchisima vida y habilidades de apoyo. Usala para liderar asaltos grandes.",
+            $"- {H("CAZA")}: Barata, rapida y precisa pero fragil. Ideal para explorar temprano y atacar en numero.\n" +
+            $"- {H("BOMBARDERO")}: Gran poder destructivo y resistencia media. Perfecto para romper defensas pesadas.\n" +
+            $"- {H("COMANDO")}: Nave capital con muchisima vida y habilidades de apoyo. Usala para liderar asaltos grandes.",
             "SHIP TYPES AND WHEN TO USE THEM\n\n" +
-            "- FIGHTER: Cheap, fast, and accurate but fragile. Ideal for early scouting and swarming.\n" +
-            "- BOMBER: High destructive power and medium durability. Perfect for breaking heavy defenses.\n" +
-            "- COMMANDER: Capital ship with very high health and support abilities. Use it to lead large assaults.",
+            $"- {H("FIGHTER")}: Cheap, fast, and accurate but fragile. Ideal for early scouting and swarming.\n" +
+            $"- {H("BOMBER")}: High destructive power and medium durability. Perfect for breaking heavy defenses.\n" +
+            $"- {H("COMMANDER")}: Capital ship with very high health and support abilities. Use it to lead large assaults.",
             true,
             "Continuar",
             "Continue"
@@ -421,13 +426,13 @@ public class TutorialManager : MonoBehaviour
             TutorialStep.FleetSelection,
             "OBJETIVO 2: SELECCIONAR LA CANTIDAD DE NAVES DE TU FLOTA\n\n" +
             "Ahora que tenes varias naves, podes elegir cuantas enviar!\n\n" +
-            "1. Presiona CTRL para abrir el selector de flotas.\n" +
-            "2. Elegi entre enviar 1, 4 u 8 naves.\n\n" +
+            $"1. Presiona {H("CTRL")} para abrir el selector de flotas.\n" +
+            $"2. Elegi entre enviar {H("1, 4 u 8")} naves.\n\n" +
             "Selecciona una de las opciones para continuar.",
             "OBJECTIVE 2: SELECT YOUR FLEET SIZE\n\n" +
             "Now that you have several ships, you can choose how many to send!\n\n" +
-            "1. Press CTRL to open the fleet selector.\n" +
-            "2. Choose between sending 1, 4, or 8 ships.\n\n" +
+            $"1. Press {H("CTRL")} to open the fleet selector.\n" +
+            $"2. Choose between sending {H("1, 4, or 8")} ships.\n\n" +
             "Select one of the options to continue.",
             false
         );
@@ -438,12 +443,12 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.MoveToNeutral,
             "OBJETIVO 3: MOVER TU FLOTA\n\n" +
-            "Hace click derecho sobre el planeta neutral " +
+            $"Hace {H("CLICK DERECHO")} sobre el planeta neutral " +
             "del mapa para enviar la cantidad de naves que elegiste.\n\n" +
             "Las naves viajaran automaticamente y comenzaran " +
             "a capturar el planeta cuando lleguen.",
             "OBJECTIVE 3: MOVE YOUR FLEET\n\n" +
-            "Right-click on the neutral planet " +
+            $"{H("RIGHT-CLICK")} on the neutral planet " +
             "on the map to send the number of ships you chose.\n\n" +
             "Your ships will travel automatically and begin " +
             "capturing the planet upon arrival.",
@@ -462,12 +467,12 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.ExplainSpecialPlanets,
             "PLANETA NEUTRAL CAPTURADO!\n\n" +
-            "Los planetas neutrales dan una mejora leve, pero la clave son los PLANETAS ESPECIALES:\n\n" +
+            $"Los planetas neutrales dan una mejora leve, pero la clave son los {H("PLANETAS ESPECIALES")}:\n\n" +
             "- Dan muchos mas creditos y potenciadores altos.\n" +
             "- Sus bonificaciones crecen mientras los mantengas.\n" +
             "- Te permiten superar eventos galacticos dificiles.",
             "NEUTRAL PLANET CAPTURED!\n\n" +
-            "Neutral planets give a small boost, but the key is SPECIAL PLANETS:\n\n" +
+            $"Neutral planets give a small boost, but the key is {H("SPECIAL PLANETS")}:\n\n" +
             "- They grant far more credits and stronger buffs.\n" +
             "- Their bonuses grow the longer you hold them.\n" +
             "- They help you pass difficult galactic events.",
@@ -485,11 +490,17 @@ public class TutorialManager : MonoBehaviour
         ShowStep(
             TutorialStep.TutorialEventIntro,
             "EVENTOS GALACTICOS\n\n" +
-            "En partida aparecen eventos que te obligan a elegir una opcion.\n" +
-            "Cada opcion muestra tu probabilidad de exito segun tus estadisticas: si cumplis ganas premios; si fallas, sufris penalizaciones.",
+            "En partida aparecen eventos donde tenes que elegir una opcion.\n\n" +
+            $"Los eventos usan las {H("ESTADISTICAS DE TU IMPERIO")} " +
+            "(Poder, Aguante, Precision, Autoestima e Inteligencia) " +
+            "para calcular tu probabilidad de exito.\n\n" +
+            "Si cumplis los requisitos ganas premios; si fallas, sufris penalizaciones.",
             "GALACTIC EVENTS\n\n" +
-            "During a match, events appear forcing you to choose an option.\n" +
-            "Each option shows your success chance based on your stats: succeed to earn rewards; fail and suffer penalties.",
+            "During a match, events appear forcing you to choose an option.\n\n" +
+            $"Events use your {H("EMPIRE STATS")} " +
+            "(Power, Defense, Accuracy, Morale, and Intelligence) " +
+            "to calculate your chance of success.\n\n" +
+            "Meet the requirements to earn rewards; fail and suffer penalties.",
             true,
             "Iniciar evento",
             "Start event"
@@ -603,15 +614,15 @@ public class TutorialManager : MonoBehaviour
             TutorialStep.OrderAttack,
             "OBJETIVO 4: ATACAR AL OTRO IMPERIO\n\n" +
             "El enemigo controla un planeta estrategico. " +
-            "Hace click izquierdo sobre tu nuevo planeta para controlar las naves de ahi " +
-            "y click derecho sobre el planeta enemigo para ordenar el ataque.\n\n" +
+            $"Hace {H("CLICK IZQUIERDO")} sobre tu nuevo planeta para controlar las naves de ahi " +
+            $"y {H("CLICK DERECHO")} sobre el planeta enemigo para ordenar el ataque.\n\n" +
             "Hay una nave defensora esperando. " +
             "Las naves comenzaran a combatir automaticamente " +
             "cuando entren en rango.",
             "OBJECTIVE 4: ATTACK THE OTHER EMPIRE\n\n" +
             "The enemy controls a strategic planet. " +
-            "Left-click on your new planet to control the ships there " +
-            "and right-click on the enemy planet to order the attack.\n\n" +
+            $"{H("LEFT-CLICK")} on your new planet to control the ships there " +
+            $"and {H("RIGHT-CLICK")} on the enemy planet to order the attack.\n\n" +
             "A defending ship is waiting. " +
             "Your ships will start fighting automatically " +
             "once they enter range.",

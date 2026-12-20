@@ -4,6 +4,8 @@ using System.Collections;
 
 public class SpecialPlanetTooltipUI : MonoBehaviour
 {
+    public static SpecialPlanetTooltipUI Instance;
+
     [System.Serializable]
     public class StatRowUI
     {
@@ -56,6 +58,8 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
     Vector3 baseScale = Vector3.one;
     PlanetData currentPlanet;
+    EmpireStatType? hoveredStat = null;
+    EmpireStatType? currentStat = null;
     Coroutine openRoutine;
 
     bool IsEnglish()
@@ -73,6 +77,8 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
 
     void Awake()
     {
+        Instance = this;
+
         NormalizeRowChildren(creditsRow);
         NormalizeRowChildren(powerRow);
         NormalizeRowChildren(defenseRow);
@@ -130,6 +136,17 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         }
     }
 
+    public void SetHoveredStat(EmpireStatType statType)
+    {
+        hoveredStat = statType;
+    }
+
+    public void ClearHoveredStat(EmpireStatType statType)
+    {
+        if (hoveredStat == statType)
+            hoveredStat = null;
+    }
+
     void Update()
     {
         if (tooltipPanel == null)
@@ -141,6 +158,17 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
             return;
         }
 
+        // Prioridad 1: Icono de estadistica en la interfaz
+        if (hoveredStat.HasValue)
+        {
+            if (followCursor)
+                UpdatePosition();
+
+            ShowStatTooltip(hoveredStat.Value);
+            return;
+        }
+
+        // Prioridad 2: Planeta especial en el mapa
         PlanetData hoveredSpecialPlanet = GetHoveredSpecialPlanet();
 
         if (hoveredSpecialPlanet == null)
@@ -184,10 +212,149 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         return null;
     }
 
+    void ShowStatTooltip(EmpireStatType statType)
+    {
+        bool isNewTarget = currentStat != statType || currentPlanet != null || !tooltipPanel.activeSelf;
+        currentStat = statType;
+        currentPlanet = null;
+
+        if (!tooltipPanel.activeSelf)
+            tooltipPanel.SetActive(true);
+
+        bool isEn = IsEnglish();
+        EmpireStats stats = GameManager.Instance.GetEmpireTotalStats(GameManager.Instance.playerEmpireIndex);
+
+        string title = "";
+        string valueHeader = "";
+        string description = "";
+        Color statusColor = new Color(0.55f, 0.85f, 1f);
+
+        switch (statType)
+        {
+            case EmpireStatType.Power:
+                float dmgMult = Mathf.Clamp(0.5f + (stats.power * 0.25f), 0.4f, 5f);
+                title = isEn ? "POWER" : "PODER";
+                valueHeader = $"{stats.power:0.0} (x{dmgMult:0.00} DMG)";
+                description = isEn
+                    ? "Increases ship base damage."
+                    : "Sube el dano base de tus naves.";
+                statusColor = new Color(1f, 0.55f, 0.45f);
+                break;
+
+            case EmpireStatType.Defense:
+                float hpMult = Mathf.Clamp(0.5f + (stats.defense * 0.25f), 0.5f, 5f);
+                title = isEn ? "DEFENSE" : "AGUANTE";
+                valueHeader = $"{stats.defense:0.0} (x{hpMult:0.00} HP)";
+                description = isEn
+                    ? "Increases ship max health."
+                    : "Sube la vida maxima de tus naves.";
+                statusColor = new Color(0.45f, 0.85f, 1f);
+                break;
+
+            case EmpireStatType.Accuracy:
+                int critChance = Mathf.RoundToInt(stats.GetCritChance() * 100f);
+                float critDmg = stats.GetCritDamageMultiplier();
+                title = isEn ? "ACCURACY" : "PRECISION";
+                valueHeader = $"{stats.accuracy:0.0} ({critChance}% · x{critDmg:0.0})";
+                description = isEn
+                    ? "Boosts crit chance & crit damage."
+                    : "Sube probabilidad y dano critico.";
+                statusColor = new Color(0.95f, 0.9f, 0.4f);
+                break;
+
+            case EmpireStatType.Morale:
+                float moraleMult = stats.GetMoralePenaltyMultiplier();
+                int penaltyPct = Mathf.RoundToInt((1f - moraleMult) * 100f);
+                title = isEn ? "MORALE" : "AUTOESTIMA";
+                valueHeader = penaltyPct > 0
+                    ? $"{stats.morale:0.0} (-{penaltyPct}% STATS)"
+                    : $"{stats.morale:0.0} (OK)";
+                description = isEn
+                    ? "Low morale penalizes all other stats."
+                    : "Si baja, penaliza las demas stats.";
+                statusColor = penaltyPct > 0
+                    ? new Color(1f, 0.42f, 0.42f)
+                    : new Color(0.45f, 1f, 0.65f);
+                break;
+
+            case EmpireStatType.Intelligence:
+                float incMult = stats.GetIncomeMultiplier();
+                title = isEn ? "INTELLIGENCE" : "INTELIGENCIA";
+                valueHeader = $"{stats.intelligence:0.0} (x{incMult:0.00} CR)";
+                description = isEn
+                    ? "Multiplies income & helps in events."
+                    : "Multiplica creditos y ayuda en eventos.";
+                statusColor = new Color(0.55f, 0.95f, 0.85f);
+                break;
+        }
+
+        float currentY = -Mathf.Abs(topPadding);
+
+        if (planetNameText != null)
+        {
+            planetNameText.text = StripAccents(title);
+            SetTopLeftPosition(planetNameText.rectTransform, leftPadding, currentY);
+            currentY -= titleSpacing;
+        }
+
+        if (ownerStatusText != null)
+        {
+            ownerStatusText.text = StripAccents(valueHeader);
+            ownerStatusText.color = statusColor;
+            SetTopLeftPosition(ownerStatusText.rectTransform, leftPadding, currentY);
+            currentY -= statusSpacing;
+        }
+
+        // Ocultar filas de planetas
+        if (creditsRow != null && creditsRow.rowObject != null) creditsRow.rowObject.SetActive(false);
+        if (creditsText != null) creditsText.gameObject.SetActive(false);
+        if (powerRow != null && powerRow.rowObject != null) powerRow.rowObject.SetActive(false);
+        if (defenseRow != null && defenseRow.rowObject != null) defenseRow.rowObject.SetActive(false);
+        if (accuracyRow != null && accuracyRow.rowObject != null) accuracyRow.rowObject.SetActive(false);
+        if (intelligenceRow != null && intelligenceRow.rowObject != null) intelligenceRow.rowObject.SetActive(false);
+        if (moraleRow != null && moraleRow.rowObject != null) moraleRow.rowObject.SetActive(false);
+
+        if (footerText != null)
+        {
+            footerText.gameObject.SetActive(true);
+            footerText.enableWordWrapping = true;
+
+            if (panelRect != null)
+            {
+                float maxTextWidth = Mathf.Max(80f, panelRect.rect.width - (leftPadding * 2f));
+                footerText.rectTransform.sizeDelta = new Vector2(maxTextWidth, footerText.rectTransform.sizeDelta.y);
+            }
+
+            footerText.text = StripAccents(description);
+            SetTopLeftPosition(footerText.rectTransform, leftPadding, currentY - footerTopSpacing);
+            footerText.ForceMeshUpdate();
+            float textHeight = Mathf.Max(rowHeight, footerText.preferredHeight);
+            currentY -= (textHeight + footerTopSpacing);
+        }
+
+        if (panelRect != null)
+        {
+            float totalHeight = Mathf.Abs(currentY) + bottomPadding;
+            panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, totalHeight);
+        }
+
+        if (isNewTarget)
+        {
+            if (AudioManager.Instance != null)
+                AudioManager.Instance.PlaySFX(AudioManager.Instance.tooltipOpen, true);
+
+            if (openRoutine != null)
+                StopCoroutine(openRoutine);
+
+            openRoutine = StartCoroutine(PlayVirtualScreenOpen());
+        }
+    }
+
     void ShowTooltip(PlanetData planet)
     {
-        bool isNewTarget = currentPlanet != planet || !tooltipPanel.activeSelf;
+        bool isNewTarget = currentPlanet != planet || currentStat != null || !tooltipPanel.activeSelf;
         currentPlanet = planet;
+        currentStat = null;
 
         if (!tooltipPanel.activeSelf)
             tooltipPanel.SetActive(true);
@@ -249,6 +416,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
         }
         else if (creditsText != null)
         {
+            creditsText.gameObject.SetActive(true);
             creditsText.text = cleanCredits;
             SetTopLeftPosition(creditsText.rectTransform, leftPadding, currentY);
             currentY -= creditsSpacing;
@@ -498,6 +666,7 @@ public class SpecialPlanetTooltipUI : MonoBehaviour
             panelRect.localScale = baseScale;
 
         currentPlanet = null;
+        currentStat = null;
 
         if (tooltipPanel != null && tooltipPanel.activeSelf)
             tooltipPanel.SetActive(false);
