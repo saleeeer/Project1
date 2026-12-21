@@ -18,6 +18,7 @@ public class LocalizedEntry
     public string english;
 }
 
+[DefaultExecutionOrder(-100)]
 public class LocalizationManager : MonoBehaviour
 {
     public static LocalizationManager Instance;
@@ -49,6 +50,12 @@ public class LocalizationManager : MonoBehaviour
         currentLanguage = (GameLanguage)Mathf.Clamp(saved, 0, 1);
 
         BuildDictionary();
+    }
+
+    void Start()
+    {
+        // Avisa a cualquier botón o texto que se haya suscrito en Awake/OnEnable
+        OnLanguageChanged?.Invoke(currentLanguage);
     }
 
     public void BuildDictionary()

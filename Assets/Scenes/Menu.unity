@@ -6818,7 +6818,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 785f6cea97af6394f8ba7928d77ca754, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  currentLanguage: 1
+  currentLanguage: 0
   entries:
   - key: Elegi imperio
     spanish: Elegi imperio
@@ -7013,9 +7013,36 @@ MonoBehaviour:
 
       Philosophy:
       "Perfect order is the highest form of power."'
+  - key: Titulovida
+    spanish: 'Puntos de vida '
+    english: Health
   - key: FLOTA
     spanish: FLOTA
     english: FLEET SIZE
+  - key: TituloVelocidad
+    spanish: Velocidad
+    english: Speed
+  - key: "Tituloda\xF1o"
+    spanish: Dano
+    english: damage
+  - key: BomberDT
+    spanish: Gran poder destructivo, velocidad media y aguante medio
+    english: High destructive power, medium speed, and medium durability
+  - key: FighterDT
+    spanish: Gran poder destructivo, velocidad alta y aguante bajo
+    english: High destructive power, high speed, and low durability
+  - key: bombardero
+    spanish: bombardero
+    english: bomber
+  - key: CommandoDT
+    spanish: Bajo poder destructivo, velocidad baja y aguante alto
+    english: Low destructive power, low speed, and high durability
+  - key: caza
+    spanish: caza
+    english: fighter
+  - key: comandoT
+    spanish: comando
+    english: command
 --- !u!4 &543925918
 Transform:
   m_ObjectHideFlags: 0

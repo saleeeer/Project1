@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 
 public class TutorialManager : MonoBehaviour
 {
@@ -11,6 +12,7 @@ public class TutorialManager : MonoBehaviour
         Intro,
         SpawnShip,
         ExplainShipTypes,
+        ShowingShipBanners,
         FleetSelection,
         MoveToNeutral,
         CaptureNeutral,
@@ -28,6 +30,26 @@ public class TutorialManager : MonoBehaviour
     public TextMeshProUGUI instructionText;
     public Button actionButton;
     public TextMeshProUGUI actionButtonText;
+
+    [Header("Bloqueo de Interfaz (Opcional)")]
+    [Tooltip("Arrastra aca el Canvas que queres bloquear durante las pancartas.")]
+    public Canvas uiCanvasToBlock;
+
+    [Header("Pancartas de Naves (Secuencia Automatica)")]
+    [Tooltip("Opcional: contenedor padre de las pancartas.")]
+    public GameObject shipBannersContainer;
+    public GameObject fighterBanner;
+    public GameObject bomberBanner;
+    public GameObject commanderBanner;
+    [Tooltip("Segundos que permanece visible cada pancarta antes de pasar a la siguiente.")]
+    public float bannerDisplayDuration = 4f;
+
+    [Header("Efecto Holograma (Igual al Tooltip)")]
+    public float bannerOpenDuration = 0.18f;
+    public float bannerCloseDuration = 0.14f;
+    public float barFillDuration = 0.6f;
+    public bool enableBannerFlicker = true;
+    public bool playBannerSound = true;
 
     [Header("Pointer / Guided UI (Opcional)")]
     public TutorialPointer pointer;
@@ -65,6 +87,9 @@ public class TutorialManager : MonoBehaviour
     bool lastEventSucceeded = false;
 
     TutorialStep currentStep;
+    Coroutine shipBannersRoutine;
+
+    readonly Dictionary<Image, float> bannerBarTargets = new Dictionary<Image, float>();
 
     string currentMessageEs = "";
     string currentMessageEn = "";
@@ -87,6 +112,13 @@ public class TutorialManager : MonoBehaviour
     {
         if (actionButton != null)
             actionButton.onClick.AddListener(OnActionButtonPressed);
+
+        CacheBannerBarTargets(fighterBanner);
+        CacheBannerBarTargets(bomberBanner);
+        CacheBannerBarTargets(commanderBanner);
+
+        HideAllShipBanners();
+        SetInputBlocked(false);
 
         LocalizationManager.OnLanguageChanged += HandleLanguageChanged;
 
@@ -119,26 +151,19 @@ public class TutorialManager : MonoBehaviour
 
         if (gm.empires.Count < 2)
         {
-            Debug.LogError(
-                "TutorialManager necesita dos imperios configurados."
-            );
+            Debug.LogError("TutorialManager necesita dos imperios configurados.");
             yield break;
         }
 
-        if (playerHome == null ||
-            neutralPlanet == null ||
-            enemyPlanet == null)
+        if (playerHome == null || neutralPlanet == null || enemyPlanet == null)
         {
-            Debug.LogError(
-                "Asigna Player Home, Neutral Planet y Enemy Planet."
-            );
+            Debug.LogError("Asigna Player Home, Neutral Planet y Enemy Planet.");
             yield break;
         }
 
         playerEmpireIndex = gm.playerEmpireIndex;
 
-        if (playerEmpireIndex < 0 ||
-            playerEmpireIndex >= gm.empires.Count)
+        if (playerEmpireIndex < 0 || playerEmpireIndex >= gm.empires.Count)
         {
             Debug.LogError("El imperio del jugador no es valido.");
             yield break;
@@ -189,25 +214,15 @@ public class TutorialManager : MonoBehaviour
         neutralPlanet.SetOwner(-1);
         enemyPlanet.SetOwner(enemyEmpireIndex);
 
-        playerHome.units = Mathf.Clamp(
-            startingUnits,
-            0,
-            playerHome.maxUnits
-        );
-
+        playerHome.units = Mathf.Clamp(startingUnits, 0, playerHome.maxUnits);
         neutralPlanet.units = 0;
         enemyPlanet.units = 0;
 
-        int creditsNeeded =
-            startingCredits - gm.GetCredits(playerEmpireIndex);
-
+        int creditsNeeded = startingCredits - gm.GetCredits(playerEmpireIndex);
         if (creditsNeeded > 0)
-        {
             gm.AddCredits(playerEmpireIndex, creditsNeeded);
-        }
 
         enemyPlanet.minUnitsToSend = int.MaxValue;
-
         enemyPlanet.SetTutorialVisibility(false, false);
 
         gm.selectedOriginPlanet = null;
@@ -222,7 +237,6 @@ public class TutorialManager : MonoBehaviour
         switch (currentStep)
         {
             case TutorialStep.SpawnShip:
-
                 if (pointer != null)
                 {
                     if (gm.selectedPlanet == playerHome && spawnButtonTarget != null)
@@ -238,11 +252,9 @@ public class TutorialManager : MonoBehaviour
 
                     BeginShipTypesStep();
                 }
-
                 break;
 
             case TutorialStep.FleetSelection:
-
                 if (pointer != null)
                 {
                     if (fleetSelectorTarget != null && fleetSelectorTarget.gameObject.activeInHierarchy)
@@ -252,19 +264,16 @@ public class TutorialManager : MonoBehaviour
                 }
 
                 if (FleetSelectorUI.Instance != null &&
-                    FleetSelectorUI.Instance.SelectionVersion >
-                    fleetSelectionVersionBefore)
+                    FleetSelectorUI.Instance.SelectionVersion > fleetSelectionVersionBefore)
                 {
                     if (pointer != null)
                         pointer.Hide();
 
                     BeginMoveStep();
                 }
-
                 break;
 
             case TutorialStep.MoveToNeutral:
-
                 if (pointer != null)
                     pointer.PointAtWorld(neutralPlanet.transform);
 
@@ -286,21 +295,16 @@ public class TutorialManager : MonoBehaviour
                         false
                     );
                 }
-
                 break;
 
             case TutorialStep.CaptureNeutral:
-
-                if (neutralPlanet.ownerEmpireIndex ==
-                    playerEmpireIndex)
+                if (neutralPlanet.ownerEmpireIndex == playerEmpireIndex)
                 {
                     BeginSpecialPlanetsInfoStep();
                 }
-
                 break;
 
             case TutorialStep.OrderAttack:
-
                 if (pointer != null)
                 {
                     if (gm.selectedPlanet == neutralPlanet || gm.selectedOriginPlanet == neutralPlanet)
@@ -333,11 +337,9 @@ public class TutorialManager : MonoBehaviour
                         false
                     );
                 }
-
                 break;
 
             case TutorialStep.Combat:
-
                 if (enemySpawned && tutorialEnemyShip == null)
                 {
                     if (pointer != null)
@@ -358,9 +360,319 @@ public class TutorialManager : MonoBehaviour
                         "Go to match"
                     );
                 }
-
                 break;
         }
+    }
+
+    // ================= BLOQUEO DE INTERFAZ =================
+
+    void SetInputBlocked(bool blocked)
+    {
+        if (uiCanvasToBlock == null)
+            return;
+
+        GraphicRaycaster raycaster = uiCanvasToBlock.GetComponent<GraphicRaycaster>();
+        if (raycaster != null)
+            raycaster.enabled = !blocked;
+    }
+
+    // ================= PANCARTAS AUTOMATICAS CON EFECTO HOLOGRAMA =================
+
+    void HideAllShipBanners()
+    {
+        if (fighterBanner != null) fighterBanner.SetActive(false);
+        if (bomberBanner != null) bomberBanner.SetActive(false);
+        if (commanderBanner != null) commanderBanner.SetActive(false);
+        if (shipBannersContainer != null) shipBannersContainer.SetActive(false);
+    }
+
+    bool IsFillBar(Image img, GameObject banner)
+    {
+        if (img == null || img.gameObject == banner)
+            return false;
+
+        if (img.type != Image.Type.Filled)
+            return false;
+
+        // Ignorar si tiene otra Image Filled como hija (es un fondo/padre, no el fill)
+        Image[] children = img.GetComponentsInChildren<Image>(true);
+        foreach (Image child in children)
+        {
+            if (child != img && child.type == Image.Type.Filled)
+                return false;
+        }
+
+        return true;
+    }
+
+    void CacheBannerBarTargets(GameObject banner)
+    {
+        if (banner == null)
+            return;
+
+        Image[] images = banner.GetComponentsInChildren<Image>(true);
+        foreach (Image img in images)
+        {
+            if (IsFillBar(img, banner) && !bannerBarTargets.ContainsKey(img))
+            {
+                bannerBarTargets[img] = img.fillAmount;
+            }
+        }
+    }
+
+    void ResetBannerBars(GameObject banner)
+    {
+        if (banner == null)
+            return;
+
+        Image[] images = banner.GetComponentsInChildren<Image>(true);
+        foreach (Image img in images)
+        {
+            if (IsFillBar(img, banner) && bannerBarTargets.ContainsKey(img))
+            {
+                img.fillAmount = 0f;
+            }
+        }
+    }
+
+    IEnumerator AnimateBannerBars(GameObject banner)
+    {
+        if (banner == null)
+            yield break;
+
+        Image[] images = banner.GetComponentsInChildren<Image>(true);
+        List<Image> barsToAnimate = new List<Image>();
+
+        foreach (Image img in images)
+        {
+            if (IsFillBar(img, banner) && bannerBarTargets.ContainsKey(img))
+            {
+                img.fillAmount = 0f;
+                barsToAnimate.Add(img);
+            }
+        }
+
+        if (barsToAnimate.Count == 0)
+            yield break;
+
+        float duration = Mathf.Max(0.05f, barFillDuration);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float eased = 1f - Mathf.Pow(1f - t, 3f);
+
+            foreach (Image img in barsToAnimate)
+            {
+                img.fillAmount = Mathf.Lerp(0f, bannerBarTargets[img], eased);
+            }
+
+            yield return null;
+        }
+
+        foreach (Image img in barsToAnimate)
+        {
+            img.fillAmount = bannerBarTargets[img];
+        }
+    }
+
+    IEnumerator PlayShipBannersSequence()
+    {
+        currentStep = TutorialStep.ShowingShipBanners;
+
+        // Bloquear la interfaz mientras duren las pancartas
+        SetInputBlocked(true);
+
+        // Ocultar el panel de instrucciones mientras se muestran las pancartas
+        if (tutorialPanel != null)
+            tutorialPanel.SetActive(false);
+
+        if (shipBannersContainer != null)
+            shipBannersContainer.SetActive(true);
+
+        float duration = Mathf.Max(0.5f, bannerDisplayDuration);
+        GameObject[] banners = { fighterBanner, bomberBanner, commanderBanner };
+
+        for (int i = 0; i < banners.Length; i++)
+        {
+            GameObject banner = banners[i];
+            if (banner == null)
+                continue;
+
+            // Asegurarse de que solo esta pancarta este activa
+            for (int j = 0; j < banners.Length; j++)
+            {
+                if (banners[j] != null)
+                    banners[j].SetActive(j == i);
+            }
+
+            // Arrancar barras en 0 antes de desplegar el holograma
+            ResetBannerBars(banner);
+
+            // Efecto de apertura holografica + sonido de tooltip
+            yield return StartCoroutine(PlayBannerOpen(banner));
+
+            // Llenar las barras hasta el limite que les pusiste en el Inspector
+            yield return StartCoroutine(AnimateBannerBars(banner));
+
+            // Esperar el tiempo configurado en el Inspector
+            yield return new WaitForSecondsRealtime(duration);
+
+            // Efecto de cierre holografico en reversa
+            yield return StartCoroutine(PlayBannerClose(banner));
+
+            banner.SetActive(false);
+        }
+
+        // Apagar contenedor, desbloquear interfaz y volver al panel de instrucciones
+        HideAllShipBanners();
+        SetInputBlocked(false);
+        shipBannersRoutine = null;
+
+        BeginFleetSelectionStep();
+    }
+
+    IEnumerator PlayBannerOpen(GameObject banner)
+    {
+        RectTransform rect = banner.GetComponent<RectTransform>();
+        CanvasGroup cg = banner.GetComponent<CanvasGroup>();
+        if (cg == null)
+            cg = banner.AddComponent<CanvasGroup>();
+
+        Vector3 baseScale = rect != null ? rect.localScale : banner.transform.localScale;
+        if (baseScale == Vector3.zero)
+            baseScale = Vector3.one;
+
+        if (playBannerSound && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.tooltipOpen, true);
+
+        float duration = Mathf.Max(0.05f, bannerOpenDuration);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            float multX;
+            float multY;
+
+            if (t < 0.35f)
+            {
+                float p = t / 0.35f;
+                multX = Mathf.Lerp(0.15f, 1.03f, p);
+                multY = 0.04f;
+            }
+            else
+            {
+                float p = (t - 0.35f) / 0.65f;
+                float easeOut = 1f - Mathf.Pow(1f - p, 3f);
+                multX = Mathf.Lerp(1.03f, 1f, easeOut);
+                multY = Mathf.Lerp(0.04f, 1f, easeOut);
+            }
+
+            Vector3 newScale = new Vector3(
+                baseScale.x * multX,
+                baseScale.y * multY,
+                baseScale.z
+            );
+
+            if (rect != null)
+                rect.localScale = newScale;
+            else
+                banner.transform.localScale = newScale;
+
+            if (cg != null)
+            {
+                if (enableBannerFlicker && t < 0.45f)
+                    cg.alpha = Mathf.Sin(t * 75f) > 0f ? 0.95f : 0.35f;
+                else
+                    cg.alpha = Mathf.Lerp(0.75f, 1f, t);
+            }
+
+            yield return null;
+        }
+
+        if (rect != null)
+            rect.localScale = baseScale;
+        else
+            banner.transform.localScale = baseScale;
+
+        if (cg != null)
+            cg.alpha = 1f;
+    }
+
+    IEnumerator PlayBannerClose(GameObject banner)
+    {
+        RectTransform rect = banner.GetComponent<RectTransform>();
+        CanvasGroup cg = banner.GetComponent<CanvasGroup>();
+        if (cg == null)
+            cg = banner.AddComponent<CanvasGroup>();
+
+        Vector3 baseScale = rect != null ? rect.localScale : banner.transform.localScale;
+        if (baseScale == Vector3.zero)
+            baseScale = Vector3.one;
+
+        if (playBannerSound && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(AudioManager.Instance.tooltipOpen, true, 0.85f);
+
+        float duration = Mathf.Max(0.05f, bannerCloseDuration);
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            float multX;
+            float multY;
+
+            if (t < 0.65f)
+            {
+                float p = t / 0.65f;
+                float easeIn = p * p;
+                multX = Mathf.Lerp(1f, 1.03f, easeIn);
+                multY = Mathf.Lerp(1f, 0.04f, easeIn);
+            }
+            else
+            {
+                float p = (t - 0.65f) / 0.35f;
+                multX = Mathf.Lerp(1.03f, 0.15f, p);
+                multY = 0.04f;
+            }
+
+            Vector3 newScale = new Vector3(
+                baseScale.x * multX,
+                baseScale.y * multY,
+                baseScale.z
+            );
+
+            if (rect != null)
+                rect.localScale = newScale;
+            else
+                banner.transform.localScale = newScale;
+
+            if (cg != null)
+            {
+                if (enableBannerFlicker && t > 0.55f)
+                    cg.alpha = Mathf.Sin(t * 75f) > 0f ? 0.65f : 0.15f;
+                else
+                    cg.alpha = Mathf.Lerp(1f, 0.6f, t);
+            }
+
+            yield return null;
+        }
+
+        // Restaurar la escala base para la proxima vez que se active
+        if (rect != null)
+            rect.localScale = baseScale;
+        else
+            banner.transform.localScale = baseScale;
+
+        if (cg != null)
+            cg.alpha = 1f;
     }
 
     // ================= PASOS =================
@@ -393,16 +705,21 @@ public class TutorialManager : MonoBehaviour
         if (pointer != null)
             pointer.Hide();
 
+        HideAllShipBanners();
+        SetInputBlocked(false);
+
         ShowStep(
             TutorialStep.ExplainShipTypes,
             "TIPOS DE NAVES Y CUANDO USARLAS\n\n" +
-            $"- {H("CAZA")}: Barata, rapida y precisa pero fragil. Ideal para explorar temprano y atacar en numero.\n" +
-            $"- {H("BOMBARDERO")}: Gran poder destructivo y resistencia media. Perfecto para romper defensas pesadas.\n" +
-            $"- {H("COMANDO")}: Nave capital con muchisima vida y habilidades de apoyo. Usala para liderar asaltos grandes.",
+            $"- {H("CAZA")}: Ideal para explorar temprano y atacar en numero.\n" +
+            $"- {H("BOMBARDERO")}: Perfecto para romper defensas pesadas.\n" +
+            $"- {H("COMANDO")}: Usala para liderar asaltos grandes.\n\n" +
+            "",
             "SHIP TYPES AND WHEN TO USE THEM\n\n" +
-            $"- {H("FIGHTER")}: Cheap, fast, and accurate but fragile. Ideal for early scouting and swarming.\n" +
-            $"- {H("BOMBER")}: High destructive power and medium durability. Perfect for breaking heavy defenses.\n" +
-            $"- {H("COMMANDER")}: Capital ship with very high health and support abilities. Use it to lead large assaults.",
+            $"- {H("FIGHTER")}: Ideal for early scouting and swarming.\n" +
+            $"- {H("BOMBER")}: Perfect for breaking heavy defenses.\n" +
+            $"- {H("COMMANDER")}: Use it to lead large assaults.\n\n" +
+            "",
             true,
             "Continuar",
             "Continue"
@@ -411,16 +728,16 @@ public class TutorialManager : MonoBehaviour
 
     void BeginFleetSelectionStep()
     {
+        HideAllShipBanners();
+        SetInputBlocked(false);
+
         if (FleetSelectorUI.Instance == null)
         {
-            Debug.LogError(
-                "TutorialManager: no se encontro FleetSelectorUI."
-            );
+            Debug.LogError("TutorialManager: no se encontro FleetSelectorUI.");
             return;
         }
 
-        fleetSelectionVersionBefore =
-            FleetSelectorUI.Instance.SelectionVersion;
+        fleetSelectionVersionBefore = FleetSelectorUI.Instance.SelectionVersion;
 
         ShowStep(
             TutorialStep.FleetSelection,
@@ -637,51 +954,36 @@ public class TutorialManager : MonoBehaviour
 
     void ConnectTutorialPlanets()
     {
-        if (playerHome == null ||
-            neutralPlanet == null ||
-            enemyPlanet == null)
+        if (playerHome == null || neutralPlanet == null || enemyPlanet == null)
         {
-            Debug.LogError(
-                "TutorialManager: no se pudieron conectar los planetas. Revisa las referencias."
-            );
+            Debug.LogError("TutorialManager: no se pudieron conectar los planetas. Revisa las referencias.");
             return;
         }
 
-        // Player Home <-> Neutral Planet
         if (!playerHome.neighbors.Contains(neutralPlanet))
             playerHome.neighbors.Add(neutralPlanet);
 
         if (!neutralPlanet.neighbors.Contains(playerHome))
             neutralPlanet.neighbors.Add(playerHome);
 
-        // Neutral Planet <-> Enemy Planet
         if (!neutralPlanet.neighbors.Contains(enemyPlanet))
             neutralPlanet.neighbors.Add(enemyPlanet);
 
         if (!enemyPlanet.neighbors.Contains(neutralPlanet))
             enemyPlanet.neighbors.Add(neutralPlanet);
 
-        Debug.Log(
-            "TutorialManager: conexiones entre planetas del tutorial configuradas correctamente."
-        );
+        Debug.Log("TutorialManager: conexiones entre planetas del tutorial configuradas correctamente.");
     }
 
     // ================= ENEMIGO DE PRACTICA =================
 
     bool SpawnTutorialEnemy()
     {
-        GameObject prefab =
-            gm.GetShipPrefab(
-                enemyTutorialShipType,
-                enemyEmpireIndex
-            );
+        GameObject prefab = gm.GetShipPrefab(enemyTutorialShipType, enemyEmpireIndex);
 
         if (prefab == null)
         {
-            Debug.LogError(
-                "TutorialManager: no se encontro el prefab enemigo."
-            );
-
+            Debug.LogError("TutorialManager: no se encontro el prefab enemigo.");
             return false;
         }
 
@@ -691,17 +993,12 @@ public class TutorialManager : MonoBehaviour
             Quaternion.identity
         );
 
-        tutorialEnemyShip =
-            enemyObject.GetComponent<ShipMovement>();
+        tutorialEnemyShip = enemyObject.GetComponent<ShipMovement>();
 
         if (tutorialEnemyShip == null)
         {
             Destroy(enemyObject);
-
-            Debug.LogError(
-                "El prefab enemigo necesita ShipMovement."
-            );
-
+            Debug.LogError("El prefab enemigo necesita ShipMovement.");
             return false;
         }
 
@@ -713,27 +1010,15 @@ public class TutorialManager : MonoBehaviour
         tutorialEnemyShip.orbitSpeed = 0f;
         tutorialEnemyShip.path.Clear();
 
-        AIShipController enemyAI =
-            enemyObject.GetComponent<AIShipController>();
-
+        AIShipController enemyAI = enemyObject.GetComponent<AIShipController>();
         if (enemyAI != null)
-        {
             enemyAI.enabled = false;
-        }
 
-        ShipCombat enemyCombat =
-            enemyObject.GetComponent<ShipCombat>();
-
+        ShipCombat enemyCombat = enemyObject.GetComponent<ShipCombat>();
         if (enemyCombat != null)
-        {
-            enemyCombat.attackRange = Mathf.Max(
-                enemyCombat.attackRange,
-                enemyDemoAttackRange
-            );
-        }
+            enemyCombat.attackRange = Mathf.Max(enemyCombat.attackRange, enemyDemoAttackRange);
 
         enemySpawned = true;
-
         return true;
     }
 
@@ -748,11 +1033,8 @@ public class TutorialManager : MonoBehaviour
             if (ship == null)
                 continue;
 
-            if (ship.empireIndex == playerEmpireIndex &&
-                ship.isPlayerControlled)
-            {
+            if (ship.empireIndex == playerEmpireIndex && ship.isPlayerControlled)
                 count++;
-            }
         }
 
         return count;
@@ -768,17 +1050,11 @@ public class TutorialManager : MonoBehaviour
             if (ship == null)
                 continue;
 
-            if (ship.empireIndex != playerEmpireIndex ||
-                !ship.isPlayerControlled)
-            {
+            if (ship.empireIndex != playerEmpireIndex || !ship.isPlayerControlled)
                 continue;
-            }
 
-            if (ship.targetPlanet == planet ||
-                ship.currentPlanet == planet)
-            {
+            if (ship.targetPlanet == planet || ship.currentPlanet == planet)
                 return true;
-            }
         }
 
         return false;
@@ -823,7 +1099,10 @@ public class TutorialManager : MonoBehaviour
         }
         else if (currentStep == TutorialStep.ExplainShipTypes)
         {
-            BeginFleetSelectionStep();
+            if (shipBannersRoutine != null)
+                StopCoroutine(shipBannersRoutine);
+
+            shipBannersRoutine = StartCoroutine(PlayShipBannersSequence());
         }
         else if (currentStep == TutorialStep.ExplainSpecialPlanets)
         {
@@ -845,6 +1124,11 @@ public class TutorialManager : MonoBehaviour
 
     void OnDestroy()
     {
+        if (shipBannersRoutine != null)
+            StopCoroutine(shipBannersRoutine);
+
+        SetInputBlocked(false);
+
         if (actionButton != null)
             actionButton.onClick.RemoveListener(OnActionButtonPressed);
 
